@@ -1,0 +1,19 @@
+{
+  "_comment": "Boot-merged FIELD additions onto EXISTING objects (runtime/index.html), kept out of the large schema.json for the same sandbox reason as schema-wofp.json. Carries: PC-8 geolocation (WO is the controlling record; address-cascade.jsx propagates one-way to SA + lot Account), the WO→WOFP convenience lookup (FIX-1), and ServiceAppointment.ContactId as a Contact lookup (PC-9/FIX-7, so it renders as a lookup not a raw Id).",
+  "WorkOrder": {
+    "Latitude":  { "apiName": "Latitude",  "label": "Latitude",  "type": "Number", "precision": 10, "scale": 7, "description": "Service-location latitude. WO is the controlling record (PC-8); propagates to Service Appointments + the lot Account." },
+    "Longitude": { "apiName": "Longitude", "label": "Longitude", "type": "Number", "precision": 10, "scale": 7, "description": "Service-location longitude. WO is the controlling record (PC-8)." },
+    "Work_Order_Floor_Plan__c": { "apiName": "Work_Order_Floor_Plan__c", "label": "Work Order Floor Plan", "type": "Lookup", "referenceTo": "WorkOrder_Floor_Plan__c", "relationshipName": "Work_Order_Floor_Plan_Ref", "description": "The per-WO Work Order Floor Plan snapshot (one per WO), stamped from the assigned OFP by wofp-pipeline.jsx. [FIX-1]" }
+  },
+  "ServiceAppointment": {
+    "Latitude":  { "apiName": "Latitude",  "label": "Latitude",  "type": "Number", "precision": 10, "scale": 7, "description": "Inherited from the parent Work Order (PC-8)." },
+    "Longitude": { "apiName": "Longitude", "label": "Longitude", "type": "Number", "precision": 10, "scale": 7, "description": "Inherited from the parent Work Order (PC-8)." },
+    "ContactId": { "apiName": "ContactId", "label": "Contact", "type": "Lookup", "referenceTo": "Contact", "relationshipName": "Contact", "description": "Site / scheduling contact. Defined as a Lookup so it renders as a Contact record, not a raw Id (PC-9/FIX-7)." }
+  },
+  "Account": {
+    "BillingLatitude":   { "apiName": "BillingLatitude",   "label": "Billing Latitude",   "type": "Number", "precision": 10, "scale": 7, "description": "Lot geolocation; synced one-way from the controlling Work Order (PC-8)." },
+    "BillingLongitude":  { "apiName": "BillingLongitude",  "label": "Billing Longitude",  "type": "Number", "precision": 10, "scale": 7, "description": "Lot geolocation; synced one-way from the controlling Work Order (PC-8)." },
+    "ShippingLatitude":  { "apiName": "ShippingLatitude",  "label": "Shipping Latitude",  "type": "Number", "precision": 10, "scale": 7, "description": "Lot geolocation (shipping); synced from the WO (PC-8)." },
+    "ShippingLongitude": { "apiName": "ShippingLongitude", "label": "Shipping Longitude", "type": "Number", "precision": 10, "scale": 7, "description": "Lot geolocation (shipping); synced from the WO (PC-8)." }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `MaintenancePlan-Maintenance Plan Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "General Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "MaintenancePlanNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "StartDate"
+            },
+            {
+              "apiName": "WorkTypeId"
+            },
+            {
+              "apiName": "EndDate"
+            },
+            {
+              "apiName": "AccountId"
+            },
+            {
+              "apiName": "ServiceContractId"
+            }
+          ]
+        },
+        {
+          "heading": "Work Order Generation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "WorkOrderGenerationMethod"
+            },
+            {
+              "apiName": "SvcApptGenerationMethod"
+            },
+            {
+              "apiName": "MaintenanceWindowStartDays"
+            },
+            {
+              "apiName": "GenerationTimeframe"
+            },
+            {
+              "apiName": "MaintenanceWindowEndDays"
+            },
+            {
+              "apiName": "GenerationTimeframeType"
+            },
+            {
+              "apiName": "NextSuggestedMaintenanceDate"
+            },
+            {
+              "apiName": "WorkOrderGenerationStatus",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Automation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "DoesAutoGenerateWorkOrders"
+            },
+            {
+              "apiName": "DoesGenerateUponCompletion"
+            },
+            {
+              "apiName": "GenerationHorizon"
+            }
+          ]
+        },
+        {
+          "heading": "Description",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "MaintenancePlanTitle"
+            },
+            {
+              "apiName": "Description"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "WorkOrders",
+          "columns": [
+            "Name",
+            "Asset",
+            "Status",
+            "SuggestedMaintenanceDate"
+          ]
+        },
+        {
+          "object": "WorkOrderLineItems",
+          "columns": [
+            "Name",
+            "WorkOrder",
+            "Asset",
+            "Status",
+            "WorkType",
+            "SuggestedMaintenanceDate"
+          ]
+        },
+        {
+          "object": "MaintenanceAssets",
+          "columns": [
+            "Name",
+            "Asset",
+            "NextSuggestedMaintenanceDate",
+            "WorkType"
+          ]
+        },
+        {
+          "object": "MaintenanceWorkRules",
+          "columns": [
+            "Name",
+            "SortOrder",
+            "RecurrencePattern",
+            "NextSuggestedMaintenanceDate"
+          ]
+        },
+        {
+          "object": "EntityHistory"
+        },
+        {
+          "object": "ProcessHistory",
+          "columns": [
+            "CreatedDate",
+            "StepStatus",
+            "OriginalActor",
+            "Actor",
+            "Comments"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `ContactPointEmail-Contact Point Email Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "IsPrimary"
+            },
+            {
+              "apiName": "EmailAddress"
+            },
+            {
+              "apiName": "ParentId"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "ContactPointConsents",
+          "columns": [
+            "Name",
+            "ContactPoint",
+            "DataUsePurpose",
+            "PrivacyConsentStatus"
+          ]
+        },
+        {
+          "object": "EntityHistory"
+        }
+      ]
+    }
+  ]
+}

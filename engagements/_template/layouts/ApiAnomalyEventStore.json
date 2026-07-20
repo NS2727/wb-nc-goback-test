@@ -1,0 +1,98 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `ApiAnomalyEventStore-API Anomaly Event Store Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Event Details",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "ApiAnomalyEventNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "EventDate"
+            },
+            {
+              "apiName": "EventIdentifier"
+            },
+            {
+              "apiName": "Score"
+            },
+            {
+              "apiName": "Summary"
+            }
+          ]
+        },
+        {
+          "heading": "Event Data",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Operation"
+            },
+            {
+              "apiName": "QueriedEntities"
+            },
+            {
+              "apiName": "RequestIdentifier"
+            },
+            {
+              "apiName": "RowsProcessed"
+            },
+            {
+              "apiName": "Uri"
+            },
+            {
+              "apiName": "UserAgent"
+            },
+            {
+              "apiName": "SecurityEventData"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "UserId"
+            },
+            {
+              "apiName": "SourceIp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "RelatedFeedback",
+          "columns": [
+            "Name",
+            "Response"
+          ]
+        }
+      ]
+    }
+  ]
+}

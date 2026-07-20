@@ -1,0 +1,74 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Service_Resource__c"
+    },
+    {
+      "apiName": "Active__c"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Field Resource",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "Service_Resource__c"
+            },
+            {
+              "apiName": "Active__c"
+            },
+            {
+              "apiName": "OwnerId"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "relatedLists": [
+        {
+          "object": "Field_Resource_Appointment__c",
+          "relationship": "Field_Resource__c",
+          "label": "Time Entries",
+          "fields": [
+            "Name",
+            "Service_Appointment__c",
+            "Entry_Type__c",
+            "Travel_Time__c",
+            "Job_Time__c",
+            "Travel_Home__c"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "emptyMessage": "No time entries for this resource yet."
+        }
+      ]
+    }
+  ]
+}

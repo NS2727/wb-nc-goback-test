@@ -1,0 +1,169 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `CardPaymentMethod-Card Payment Method Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Card Payment Method",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "NickName"
+            },
+            {
+              "apiName": "CardCategory"
+            },
+            {
+              "apiName": "InputCardNumber"
+            },
+            {
+              "apiName": "DisplayCardNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "CardType"
+            },
+            {
+              "apiName": "AutoCardType"
+            },
+            {
+              "apiName": "ProcessingMode"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "CardHolderName"
+            },
+            {
+              "apiName": "ExpiryYear"
+            },
+            {
+              "apiName": "ExpiryMonth"
+            },
+            {
+              "apiName": "CardLastFour"
+            },
+            {
+              "apiName": "CardBin"
+            },
+            {
+              "apiName": "StartYear"
+            },
+            {
+              "apiName": "StartMonth"
+            },
+            {
+              "apiName": "CardHolderLastName"
+            },
+            {
+              "apiName": "CardHolderFirstName"
+            }
+          ]
+        },
+        {
+          "heading": "GatewayDetails",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "PaymentGatewayId"
+            },
+            {
+              "apiName": "GatewayDate"
+            },
+            {
+              "apiName": "GatewayTokenEncrypted"
+            },
+            {
+              "apiName": "GatewayTokenDetails"
+            },
+            {
+              "apiName": "GatewayResultCode"
+            },
+            {
+              "apiName": "GatewayResultCodeDescription"
+            }
+          ]
+        },
+        {
+          "heading": "AdditionalInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CompanyName"
+            },
+            {
+              "apiName": "AccountId"
+            },
+            {
+              "apiName": "PaymentMethodAddress"
+            },
+            {
+              "apiName": "Comments"
+            },
+            {
+              "apiName": "Email"
+            },
+            {
+              "apiName": "SfResultCode"
+            }
+          ]
+        },
+        {
+          "heading": "SystemInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "MacAddress"
+            },
+            {
+              "apiName": "IpAddress"
+            },
+            {
+              "apiName": "Phone"
+            },
+            {
+              "apiName": "AuditEmail"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

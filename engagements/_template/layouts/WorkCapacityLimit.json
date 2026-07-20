@@ -1,0 +1,124 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `WorkCapacityLimit-Work Capacity Limit Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "General Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "ServiceTerritoryId"
+            },
+            {
+              "apiName": "IsSvcTerrOnlyLimit"
+            },
+            {
+              "apiName": "Description"
+            },
+            {
+              "apiName": "SvcApptField"
+            },
+            {
+              "apiName": "SvcApptFieldValue"
+            },
+            {
+              "apiName": "SvcApptFieldValDplyNm"
+            }
+          ]
+        },
+        {
+          "heading": "Scheduling Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "TimePeriod"
+            },
+            {
+              "apiName": "StartDate"
+            },
+            {
+              "apiName": "EndDate"
+            },
+            {
+              "apiName": "LimitationValue"
+            },
+            {
+              "apiName": "LimitationUnits"
+            },
+            {
+              "apiName": "CapacityLimitRelaxation"
+            },
+            {
+              "apiName": "IsActive"
+            }
+          ]
+        },
+        {
+          "heading": "DaysOfWeek",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "IsMonday"
+            },
+            {
+              "apiName": "IsTuesday"
+            },
+            {
+              "apiName": "IsWednesday"
+            },
+            {
+              "apiName": "IsThursday"
+            },
+            {
+              "apiName": "IsFriday"
+            },
+            {
+              "apiName": "IsSaturday"
+            },
+            {
+              "apiName": "IsSunday"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

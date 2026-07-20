@@ -1,0 +1,172 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `Contact-Contact Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Contact Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "Phone"
+            },
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "HomePhone"
+            },
+            {
+              "apiName": "AccountId"
+            },
+            {
+              "apiName": "MobilePhone"
+            },
+            {
+              "apiName": "Title"
+            },
+            {
+              "apiName": "OtherPhone"
+            },
+            {
+              "apiName": "Department"
+            },
+            {
+              "apiName": "Fax"
+            },
+            {
+              "apiName": "Birthdate"
+            },
+            {
+              "apiName": "Email"
+            },
+            {
+              "apiName": "ReportsToId"
+            },
+            {
+              "apiName": "AssistantName"
+            },
+            {
+              "apiName": "LeadSource"
+            },
+            {
+              "apiName": "AssistantPhone"
+            }
+          ]
+        },
+        {
+          "heading": "Address Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "MailingAddress"
+            },
+            {
+              "apiName": "OtherAddress"
+            }
+          ]
+        },
+        {
+          "heading": "Additional Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Languages__c"
+            },
+            {
+              "apiName": "Level__c"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Description Information",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "Opportunity",
+          "columns": [
+            "Name",
+            "StageName",
+            "Amount",
+            "CloseDate"
+          ]
+        },
+        {
+          "object": "Case",
+          "columns": [
+            "CaseNumber",
+            "Subject",
+            "Priority",
+            "CreatedDate",
+            "Status",
+            "OwnerName"
+          ]
+        },
+        {
+          "object": "Campaign",
+          "columns": [
+            "Name",
+            "StartDate",
+            "CampaignType",
+            "Status",
+            "Responded",
+            "LastUpdate"
+          ]
+        },
+        {
+          "object": "EmailStatus",
+          "columns": [
+            "Subject",
+            "CreatedDate",
+            "FirstOpenDate",
+            "TimesOpened",
+            "LastOpenDate"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "_comment": "Configure HVAC System subflow — invoked by Custom_Bid_Flow_v4 from screen_systems via the + Add System and Edit Selected actions. Single-screen subflow with reactive cascade (Fuel → Manufacturer → Equipment Type → Selected Equipment) all on one screen via Record Choice Sets with reactive filter inputs. Returns outputSystem (an Apex-defined DTO) to the parent flow.",
+  "apiName": "Configure_HVAC_System",
+  "label": "Configure HVAC System",
+  "description": "Per-system configuration screen flow. One screen with reactive cascading picklists driven off Product2 classification fields (Manufacturer__c, Fuel__c, Equipment_Type__c, Bid_Role__c). Returns a populated BidSystemDTO to the parent.",
+  "processType": "Flow",
+  "triggerType": "None",
+  "triggerObject": null,
+  "variables": [
+    {"name": "inputSystemNumber", "dataType": "Number", "isInput": true, "description": "Pre-assigned system number from the parent (vSystems.size + 1 for adds, existing systemNumber for edits)."},
+    {"name": "inputSystem",       "dataType": "SObject", "objectType": "BidSystemDTO_Apex", "isInput": true, "description": "Existing system DTO when editing; null when adding."},
+    {"name": "outputSystem",      "dataType": "SObject", "objectType": "BidSystemDTO_Apex", "isOutput": true, "description": "The populated system DTO returned to the parent flow."},
+    {"name": "vSystemLabel",      "dataType": "String"},
+    {"name": "vSystemLocation",   "dataType": "String"},
+    {"name": "vSystemFuel",       "dataType": "String"},
+    {"name": "vSystemManufacturer", "dataType": "String"},
+    {"name": "vSystemEquipmentType", "dataType": "String"},
+    {"name": "vEquipmentProductId", "dataType": "String"},
+    {"name": "vEquipmentQty",       "dataType": "Number", "default": 1},
+    {"name": "vSupplyLines",        "dataType": "SObject", "isCollection": true, "objectType": "BidSupplyLineDTO_Apex", "description": "Editable supply lines. Pre-populated from Product2 where Bid_Role__c='System Supply' and Equipment_Type__c matches; user edits qty inline."}
+  ],
+  "start": "assign_initialize_from_input",
+  "nodes": {
+    "assign_initialize_from_input": {
+      "type": "assignment",
+      "_comment": "When inputSystem is non-null (Edit mode), copy its values into the screen-bound vars. When null (Add mode), defaults remain.",
+      "operations": [
+        {"operator": "Assign", "target": "vSystemLabel",         "value": "{!inputSystem.systemLabel}"},
+        {"operator": "Assign", "target": "vSystemLocation",      "value": "{!inputSystem.systemLocation}"},
+        {"operator": "Assign", "target": "vSystemFuel",          "value": "{!inputSystem.systemFuel}"},
+        {"operator": "Assign", "target": "vSystemManufacturer",  "value": "{!inputSystem.systemManufacturer}"},
+        {"operator": "Assign", "target": "vSystemEquipmentType", "value": "{!inputSystem.systemEquipmentType}"},
+        {"operator": "Assign", "target": "vEquipmentProductId",  "value": "{!inputSystem.equipmentProductId}"},
+        {"operator": "Assign", "target": "vEquipmentQty",        "value": "{!inputSystem.equipmentQty}"},
+        {"operator": "Assign", "target": "vSupplyLines",         "value": "{!inputSystem.supplyLines}"}
+      ],
+      "next": "screen_config_hvac"
+    },
+
+    "screen_config_hvac": {
+      "type": "screen",
+      "label": "Configure HVAC System",
+      "_comment": "Single screen, reactive cascade. Each picklist's choice set re-queries when its inputs change. Use Salesforce Reactive Screens (Spring '23 GA): Manufacturer/Type/Equipment picklists' filter formulas reference {!vSystemFuel}, {!vSystemManufacturer}, {!vSystemEquipmentType}.",
+      "fields": [
+        {"name": "SystemNumber", "type": "DisplayText", "value": "System #{!inputSystemNumber}"},
+        {"name": "SystemLabel",  "type": "TextInput", "boundVar": "vSystemLabel", "required": true},
+        {"name": "SystemLocation", "type": "Picklist", "boundVar": "vSystemLocation",
+         "choices": ["Main floor mechanical room","Upper floor mechanical room","Lower floor mechanical room","Garage","Closet","Attic","Outdoor"]},
+        {"name": "SystemFuel", "type": "Picklist", "boundVar": "vSystemFuel",
+         "choices": ["Electric","Gas","Dual Fuel"]},
+        {"name": "SystemManufacturer", "type": "RecordChoiceSet", "boundVar": "vSystemManufacturer",
+         "_comment": "Reactive Record Choice Set — filter re-evaluates on Fuel change. Returns distinct Manufacturer__c values.",
+         "object": "Product2",
+         "filter": "Bid_Role__c = 'System Equipment' AND IsActive = true AND Fuel__c = {!vSystemFuel}",
+         "displayField": "Manufacturer__c",
+         "valueField": "Manufacturer__c",
+         "distinct": true},
+        {"name": "SystemEquipmentType", "type": "RecordChoiceSet", "boundVar": "vSystemEquipmentType",
+         "_comment": "Reactive — filter re-evaluates on Fuel + Manufacturer change.",
+         "object": "Product2",
+         "filter": "Bid_Role__c = 'System Equipment' AND IsActive = true AND Fuel__c = {!vSystemFuel} AND Manufacturer__c = {!vSystemManufacturer}",
+         "displayField": "Equipment_Type__c",
+         "valueField": "Equipment_Type__c",
+         "distinct": true},
+        {"name": "SelectedEquipment", "type": "RecordChoiceSet", "boundVar": "vEquipmentProductId",
+         "_comment": "Reactive — filter re-evaluates on Fuel + Manufacturer + Equipment Type change. Final picklist; one row per matching Product2.",
+         "object": "Product2",
+         "filter": "Bid_Role__c = 'System Equipment' AND IsActive = true AND Fuel__c = {!vSystemFuel} AND Manufacturer__c = {!vSystemManufacturer} AND Equipment_Type__c = {!vSystemEquipmentType}",
+         "displayField": "Name",
+         "valueField": "Id",
+         "secondaryDisplay": "ProductCode"},
+        {"name": "EquipmentQty", "type": "NumberInput", "boundVar": "vEquipmentQty", "min": 1},
+        {"name": "SystemRulesBanner", "type": "DisplayText",
+         "_comment": "Reactive interpolation — re-renders as the cascade vars change.",
+         "value": "Equipment list filtered by Manufacturer={!vSystemManufacturer}, Type={!vSystemEquipmentType}, Fuel={!vSystemFuel}",
+         "showIf": "{!vSystemFuel} != null AND {!vSystemManufacturer} != null AND {!vSystemEquipmentType} != null"},
+        {"name": "SupplyLinesTable", "type": "Datatable",
+         "_comment": "Editable Datatable seeded from Product2 where Bid_Role='System Supply' and Equipment_Type matches the system's selection. User edits Qty inline.",
+         "source": "GetSupplyPool.records",
+         "editableColumns": ["Quantity"],
+         "boundVar": "vSupplyLines"}
+      ],
+      "preLoadGetRecords": [
+        {"name": "GetSupplyPool", "object": "Product2",
+         "filter": "Bid_Role__c = 'System Supply' AND IsActive = true AND (Equipment_Type__c = {!vSystemEquipmentType} OR Equipment_Type__c = 'Other' OR Fuel__c = {!vSystemFuel})"}
+      ],
+      "actions": [
+        {"label": "Cancel",      "next": "$end"},
+        {"label": "Save System", "next": "assign_build_output_system",
+         "enabledIf": "{!vSystemLabel} != null AND {!vEquipmentProductId} != null AND {!vEquipmentQty} > 0"}
+      ]
+    },
+
+    "assign_build_output_system": {
+      "type": "assignment",
+      "_comment": "Bundle the screen vars into the outputSystem DTO that the parent flow will receive.",
+      "operations": [
+        {"operator": "Assign", "target": "outputSystem.systemNumber",         "value": "{!inputSystemNumber}"},
+        {"operator": "Assign", "target": "outputSystem.systemLabel",          "value": "{!vSystemLabel}"},
+        {"operator": "Assign", "target": "outputSystem.systemLocation",       "value": "{!vSystemLocation}"},
+        {"operator": "Assign", "target": "outputSystem.systemFuel",           "value": "{!vSystemFuel}"},
+        {"operator": "Assign", "target": "outputSystem.systemManufacturer",   "value": "{!vSystemManufacturer}"},
+        {"operator": "Assign", "target": "outputSystem.systemEquipmentType",  "value": "{!vSystemEquipmentType}"},
+        {"operator": "Assign", "target": "outputSystem.equipmentProductId",   "value": "{!vEquipmentProductId}"},
+        {"operator": "Assign", "target": "outputSystem.equipmentQty",         "value": "{!vEquipmentQty}"},
+        {"operator": "Assign", "target": "outputSystem.supplyLines",          "value": "{!vSupplyLines}"}
+      ],
+      "next": "$end"
+    }
+  }
+}

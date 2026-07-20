@@ -1,0 +1,70 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `ConsumptionRate-Consumption Rate Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "ProcessingOrder"
+            },
+            {
+              "apiName": "Description"
+            },
+            {
+              "apiName": "LowerBound"
+            },
+            {
+              "apiName": "PricingMethod"
+            },
+            {
+              "apiName": "UpperBound"
+            },
+            {
+              "apiName": "ConsumptionScheduleId"
+            },
+            {
+              "apiName": "Price"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

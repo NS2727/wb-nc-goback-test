@@ -1,0 +1,346 @@
+/* SLDS 2 Community Design System — Tokens
+   Reconstructed from the Figma library "🆕 Components for Web _ Lightning Design System 2 (Community)".
+   Import this file from any artifact in the project to inherit the SLDS 2 visual language.
+*/
+
+/* ───────────── Fonts ───────────── */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap");
+
+@font-face {
+  font-family: "SegoeUI";
+  src: url("./fonts/segoeui.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AvantGardeSF";
+  /* Salesforce-licensed; substituted with Outfit on the web (similar geometric sans) */
+  src: local("ITC Avant Garde Gothic"), local("Avant Garde For Salesforce"),
+       local("Outfit");
+  font-display: swap;
+}
+
+:root {
+  /* ───────────── Color — full SLDS 2 palette ─────────────
+     Steps run light (95) → dark (5). 50 is the canonical "color" step.
+  */
+
+  /* Brand spine: Indigo */
+  --indigo-95: #f1f3fb;
+  --indigo-90: #e0e5f8;
+  --indigo-80: #bec7f6;
+  --indigo-70: #9ea9f1;
+  --indigo-65: #8e9bef;
+  --indigo-60: #7f8ced;
+  --indigo-50: #5867e8; /* primary brand */
+  --indigo-40: #3a49da;
+  --indigo-35: #343bc8;
+  --indigo-30: #2f2cb7;
+  --indigo-15: #1f0974;
+  --indigo-10: #200647;
+  --indigo-05: #060116;
+
+  /* Blue (legacy / informational) */
+  --blue-95: #eef4ff;
+  --blue-90: #d8e6fe;
+  --blue-85: #b6d9ff;
+  --blue-80: #aacbff;
+  --blue-70: #78b0fd;
+  --blue-65: #57a3fd;
+  --blue-60: #1b96ff;
+  --blue-50: #0176d3;
+  --blue-40: #0b5cab;
+  --blue-30: #014486;
+  --blue-20: #032d60;
+  --blue-05: #000310;
+
+  /* Cloud Blue (info accent) */
+  --cloud-95: #eaf5fe;
+  --cloud-90: #cfe9fe;
+  --cloud-80: #90d0fe;
+  --cloud-70: #1ab9ff;
+  --cloud-50: #107cad;
+  --cloud-40: #05628a;
+  --cloud-30: #084968;
+
+  /* Green (success) */
+  --green-95: #ebf7e6;
+  --green-90: #cdefc4;
+  --green-80: #91db8b;
+  --green-70: #45c65a;
+  --green-60: #3ba755;
+  --green-50: #2e844a;
+  --green-40: #22683e;
+  --green-30: #194e31;
+
+  /* Yellow (warning) */
+  --yellow-95: #fbf3e0;
+  --yellow-90: #f9e3b6;
+  --yellow-80: #fcc003;
+  --yellow-70: #e4a201;
+  --yellow-50: #a86403;
+  --yellow-40: #8c4b02;
+
+  /* Orange (Hot Orange — accent) */
+  --orange-95: #fff1ea;
+  --orange-90: #fedfd0;
+  --orange-80: #ffba90;
+  --orange-70: #fe9339;
+  --orange-65: #f38303;
+  --orange-50: #a96504;
+  --orange-30: #5f3e02;
+
+  /* Red (error) */
+  --red-95: #fef1ee;
+  --red-90: #feded8;
+  --red-80: #feb8ab;
+  --red-70: #fe8f7d;
+  --red-60: #fe5c4c;
+  --red-50: #ea001e;
+  --red-40: #ba0517;
+  --red-30: #8e030f;
+
+  /* Pink */
+  --pink-95: #fef0f3;
+  --pink-90: #fddde3;
+  --pink-80: #fdb6c5;
+  --pink-60: #ff538a;
+  --pink-50: #e3066a;
+  --pink-40: #b60554;
+  --pink-30: #8a033e;
+
+  /* Violet */
+  --violet-95: #f9f0ff;
+  --violet-90: #f2defe;
+  --violet-80: #e5b9fe;
+  --violet-50: #ba01ff;
+  --violet-40: #9602c7;
+
+  /* Teal */
+  --teal-95: #def9f3;
+  --teal-90: #acf3e4;
+  --teal-80: #04e1cb;
+  --teal-50: #0b827c;
+  --teal-40: #056764;
+
+  /* Electric Blue */
+  --eblue-95: #edf4ff;
+  --eblue-80: #a8cbff;
+  --eblue-50: #066afe;
+  --eblue-40: #0250d9;
+  --eblue-30: #022ac0;
+  --eblue-20: #002775;
+
+  /* Gray (neutrals) */
+  --gray-95: #f3f3f3;
+  --gray-90: #e5e5e5;
+  --gray-85: #d7d7d7;
+  --gray-80: #c9c9c9;
+  --gray-70: #aeaeae;
+  --gray-60: #939393;
+  --gray-50: #757575;
+  --gray-40: #5c5c5c;
+  --gray-30: #444444;
+  --gray-20: #2e2e2e;
+  --gray-15: #242424;
+  --gray-05: #020202;
+
+  /* ───────────── Semantic colors ───────────── */
+  --brand: var(--indigo-50);
+  --brand-hover: var(--indigo-40);
+  --brand-active: var(--indigo-30);
+  --brand-tint: var(--indigo-95);
+  --brand-tint-strong: var(--indigo-80);
+
+  --surface-1: #ffffff;        /* card / popover */
+  --surface-2: var(--gray-95); /* page background */
+  --surface-3: var(--gray-90); /* hover surface */
+
+  --border-subtle: var(--gray-90);
+  --border-default: var(--gray-80);
+  --border-strong: var(--gray-40);
+
+  --fg-1: #001642;             /* display/headlines — deep navy */
+  --fg-2: #3b4266;             /* body — desaturated indigo */
+  --fg-3: var(--gray-20);      /* primary UI text */
+  --fg-4: var(--gray-40);      /* secondary text */
+  --fg-5: var(--gray-50);      /* tertiary / placeholder */
+  --fg-disabled: var(--gray-80);
+  --fg-on-brand: #ffffff;
+
+  --link: var(--blue-50);
+  --link-hover: var(--blue-40);
+
+  --success: var(--green-50);
+  --success-bg: var(--green-95);
+  --warning: var(--yellow-70);
+  --warning-bg: var(--yellow-95);
+  --error: var(--red-50);
+  --error-bg: var(--red-95);
+  --error-text: #b60554; /* used in field validation */
+  --info: var(--cloud-50);
+  --info-bg: var(--cloud-95);
+
+  /* "Light leak" accent backgrounds — full-bleed soft tints */
+  --leak-indigo: var(--indigo-95);
+  --leak-red: var(--red-95);
+  --leak-orange: var(--orange-95);
+  --leak-violet: var(--violet-95);
+  --leak-teal: var(--teal-95);
+
+  /* ───────────── Typography ───────────── */
+  --font-display: "AvantGardeSF", "Outfit", "ITC Avant Garde Gothic", "Helvetica Neue", system-ui, sans-serif;
+  --font-ui: "SegoeUI", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", "SegoeUI", "SF Pro Text", -apple-system, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Display scale (marketing / hero) */
+  --text-hero: 80px;       /* Avant Garde, hero titles */
+  --text-display-1: 56px;  /* Avant Garde, section heads */
+  --text-display-2: 40px;  /* SF Pro Display Light */
+  --text-display-3: 32px;  /* SF Pro Medium */
+
+  /* Body / UI scale */
+  --text-eyebrow: 24px;    /* Inter 24 — eyebrow / lede */
+  --text-lg: 20px;
+  --text-md: 16px;
+  --text-sm: 14px;         /* primary UI body */
+  --text-xs: 13px;         /* dense UI body */
+  --text-2xs: 12px;        /* meta / labels */
+  --text-3xs: 10px;        /* fine print */
+
+  /* Tracking (letter-spacing) */
+  --track-hero: -0.018em;
+  --track-display: -0.012em;
+  --track-tight: -0.014em;
+  --track-snug: -0.010em;
+  --track-near: -0.005em;
+
+  /* Line height */
+  --lh-tight: 1.1;
+  --lh-snug: 1.14;
+  --lh-display: 1.3;
+  --lh-body: 1.5;
+
+  /* Font weights — SF Pro */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ───────────── Spacing ───────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-25: 100px;
+  --space-27: 108px;
+
+  /* ───────────── Radii ───────────── */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;       /* card */
+  --radius-xl: 40px;       /* alt cover */
+  --radius-2xl: 60px;      /* hero / cover panel */
+  --radius-pill: 9999px;   /* button, badge, chip */
+
+  /* ───────────── Borders ───────────── */
+  --border-1: 1px;
+  --border-2: 2px;
+
+  /* ───────────── Shadows / elevation ───────────── */
+  --shadow-tactile: 0 1px 0 0 rgba(0, 0, 0, 0.085);          /* resting button */
+  --shadow-card: 0 4px 24px 10px rgba(0, 0, 0, 0.06);        /* card / popover */
+  --shadow-modal: 0 8px 32px 0 rgba(0, 0, 0, 0.15);          /* modal / strong */
+  --shadow-screen: 0 3.7px 18.6px 9.3px rgba(0, 0, 0, 0.05); /* hero screen frame */
+  --shadow-hairline: 0 0 0 1px rgba(0, 0, 0, 0.07);
+
+  /* Focus ring — SLDS 2's bold accessibility-first focus */
+  --focus-ring: 0 0 0 2px var(--surface-1), 0 0 0 4px var(--brand);
+
+  /* ───────────── Motion ───────────── */
+  --easing: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 260ms;
+}
+
+/* ───────────── Semantic type rules ───────────── */
+.h1, .display-1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-hero);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--track-hero);
+  color: var(--fg-1);
+}
+.h2, .display-2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-display-1);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--track-display);
+  color: var(--fg-1);
+}
+.h3 {
+  font-family: var(--font-ui);
+  font-weight: var(--fw-medium);
+  font-size: var(--text-display-3);
+  line-height: var(--lh-display);
+  letter-spacing: var(--track-near);
+  color: var(--fg-1);
+}
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: var(--fw-regular);
+  font-size: var(--text-eyebrow);
+  line-height: var(--lh-body);
+  letter-spacing: var(--track-snug);
+  color: var(--fg-2);
+}
+.body {
+  font-family: var(--font-ui);
+  font-weight: var(--fw-regular);
+  font-size: var(--text-sm);
+  line-height: var(--lh-body);
+  color: var(--fg-3);
+}
+.body-md {
+  font-family: var(--font-ui);
+  font-weight: var(--fw-regular);
+  font-size: var(--text-md);
+  line-height: var(--lh-body);
+  color: var(--fg-3);
+}
+.label {
+  font-family: var(--font-ui);
+  font-weight: var(--fw-semibold);
+  font-size: var(--text-xs);
+  letter-spacing: var(--track-near);
+  color: var(--fg-3);
+}
+.button-label {
+  font-family: var(--font-ui);
+  font-weight: var(--fw-bold);
+  font-size: var(--text-sm);
+  letter-spacing: var(--track-tight);
+}
+.meta {
+  font-family: var(--font-ui);
+  font-size: var(--text-2xs);
+  color: var(--fg-5);
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  background: var(--surface-2);
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+}

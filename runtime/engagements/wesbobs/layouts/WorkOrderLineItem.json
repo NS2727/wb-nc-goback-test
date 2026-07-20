@@ -1,0 +1,92 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "WorkOrderId"
+    },
+    {
+      "apiName": "Product2Id"
+    },
+    {
+      "apiName": "Status"
+    },
+    {
+      "apiName": "Quantity"
+    },
+    {
+      "apiName": "UnitPrice"
+    },
+    {
+      "apiName": "TotalPrice"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Line Item",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "LineItemNumber"
+            },
+            {
+              "apiName": "Subject"
+            },
+            {
+              "apiName": "Product2Id"
+            },
+            {
+              "apiName": "WorkOrderId"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "Duration"
+            }
+          ]
+        },
+        {
+          "heading": "Pricing",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Quantity"
+            },
+            {
+              "apiName": "UnitPrice"
+            },
+            {
+              "apiName": "Discount"
+            },
+            {
+              "apiName": "TotalPrice"
+            }
+          ]
+        },
+        {
+          "heading": "Description",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

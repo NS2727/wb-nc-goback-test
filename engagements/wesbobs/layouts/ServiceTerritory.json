@@ -1,0 +1,172 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "OperatingHoursId"
+    },
+    {
+      "apiName": "City"
+    },
+    {
+      "apiName": "State"
+    },
+    {
+      "apiName": "IsActive"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "New Member",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Territory Details",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "OperatingHoursId"
+            },
+            {
+              "apiName": "ParentTerritoryId"
+            },
+            {
+              "apiName": "AccountId"
+            },
+            {
+              "apiName": "IsActive"
+            },
+            {
+              "apiName": "OwnerId"
+            }
+          ]
+        },
+        {
+          "heading": "Home Base Address",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Street"
+            },
+            {
+              "apiName": "City"
+            },
+            {
+              "apiName": "State"
+            },
+            {
+              "apiName": "PostalCode"
+            },
+            {
+              "apiName": "Country"
+            }
+          ]
+        },
+        {
+          "heading": "Notes",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "relatedLists": [
+        {
+          "object": "ServiceTerritoryMember",
+          "relationship": "ServiceTerritoryId",
+          "label": "Members",
+          "fields": [
+            "Name",
+            "ServiceResourceId",
+            "TerritoryType",
+            "EffectiveStartDate"
+          ],
+          "orderBy": [
+            {
+              "field": "TerritoryType",
+              "direction": "asc"
+            }
+          ],
+          "showNew": true,
+          "newActionLabel": "New Member",
+          "newRoute": "#/n/ServiceTerritoryMember?ServiceTerritoryId={Id}"
+        },
+        {
+          "object": "ServiceTerritory",
+          "relationship": "ParentTerritoryId",
+          "label": "Child Territories",
+          "fields": [
+            "Name",
+            "City",
+            "State",
+            "IsActive"
+          ],
+          "orderBy": [
+            {
+              "field": "Name",
+              "direction": "asc"
+            }
+          ]
+        },
+        {
+          "object": "WorkOrder",
+          "relationship": "ServiceTerritoryId",
+          "label": "Work Orders",
+          "fields": [
+            "WorkOrderNumber",
+            "Subject",
+            "Status",
+            "Priority",
+            "StartDate"
+          ],
+          "orderBy": [
+            {
+              "field": "StartDate",
+              "direction": "desc"
+            }
+          ]
+        },
+        {
+          "object": "ServiceAppointment",
+          "relationship": "ServiceTerritoryId",
+          "label": "Service Appointments",
+          "fields": [
+            "AppointmentNumber",
+            "Subject",
+            "Status",
+            "SchedStartTime"
+          ],
+          "orderBy": [
+            {
+              "field": "SchedStartTime",
+              "direction": "desc"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `FldSvcObjChg-Field Service Object Change Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Activity"
+            },
+            {
+              "apiName": "ActivityDetails"
+            },
+            {
+              "apiName": "ActivityTimeStamp"
+            },
+            {
+              "apiName": "TimeZone"
+            },
+            {
+              "apiName": "ServiceAppointmentId"
+            },
+            {
+              "apiName": "Transaction"
+            },
+            {
+              "apiName": "OriginalSvcAppointment"
+            },
+            {
+              "apiName": "IsPrimary"
+            },
+            {
+              "apiName": "UserId"
+            },
+            {
+              "apiName": "CreatedDate"
+            },
+            {
+              "apiName": "CreatedById"
+            },
+            {
+              "apiName": "LastModifiedDate"
+            },
+            {
+              "apiName": "LastModifiedById"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "FldSvcObjChgDtls",
+          "columns": [
+            "FieldChangedName",
+            "FieldChangedValue"
+          ]
+        }
+      ]
+    }
+  ]
+}

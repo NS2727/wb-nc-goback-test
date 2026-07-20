@@ -1,0 +1,179 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `ServiceResource-Service Resource Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "IsActive"
+            },
+            {
+              "apiName": "RelatedRecordId"
+            },
+            {
+              "apiName": "IsOptimizationCapable"
+            },
+            {
+              "apiName": "ResourceType"
+            },
+            {
+              "apiName": "IsCapacityBased"
+            },
+            {
+              "apiName": "Description"
+            },
+            {
+              "apiName": "SchedulingConstraintId"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "OwnerId"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "ServiceAppointments",
+          "columns": [
+            "ServiceAppointment"
+          ]
+        },
+        {
+          "object": "ServiceResourceSkills",
+          "columns": [
+            "SkillMasterLabel",
+            "SkillLevel",
+            "EffectiveStartDate",
+            "EffectiveEndDate"
+          ]
+        },
+        {
+          "object": "ServiceTerritoryRelatedList",
+          "columns": [
+            "Name",
+            "ServiceTerritory",
+            "TerritoryType",
+            "EffectiveStartDate",
+            "EffectiveEndDate"
+          ]
+        },
+        {
+          "object": "EntityHistory"
+        },
+        {
+          "object": "ResourceAbsences",
+          "columns": [
+            "Start",
+            "End",
+            "Type"
+          ]
+        },
+        {
+          "object": "ResourceCapacities",
+          "columns": [
+            "StartDate",
+            "EndDate",
+            "CapacityInHours",
+            "CapacityInWorkItems",
+            "TimePeriod"
+          ]
+        },
+        {
+          "object": "TimeSheets",
+          "columns": [
+            "Name",
+            "StartDate",
+            "EndDate"
+          ]
+        },
+        {
+          "object": "ServiceCrews",
+          "columns": [
+            "Name",
+            "ServiceCrew",
+            "IsLeader",
+            "StartDate",
+            "EndDate"
+          ]
+        },
+        {
+          "object": "ProcessHistory",
+          "columns": [
+            "CreatedDate",
+            "StepStatus",
+            "OriginalActor",
+            "Actor",
+            "Comments"
+          ]
+        },
+        {
+          "object": "ServiceResourceShifts",
+          "columns": [
+            "Name",
+            "StartTime",
+            "EndTime",
+            "Status",
+            "Label"
+          ]
+        },
+        {
+          "object": "ServiceResourcePreferences",
+          "columns": [
+            "OperatingHours",
+            "StartDate",
+            "EndDate"
+          ]
+        },
+        {
+          "object": "DynamicDataCaptures",
+          "columns": [
+            "Name",
+            "StatusCategory",
+            "ActionDefinition",
+            "IsRequired",
+            "ExecutionOrder"
+          ]
+        }
+      ]
+    }
+  ]
+}

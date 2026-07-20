@@ -1,0 +1,151 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "ResourceType"
+    },
+    {
+      "apiName": "Location_City__c"
+    },
+    {
+      "apiName": "Location_State__c"
+    },
+    {
+      "apiName": "IsActive"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Add Skill",
+      "handler": "noop"
+    },
+    {
+      "label": "Add to Territory",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Resource Details",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "ResourceType"
+            },
+            {
+              "apiName": "RelatedRecordId"
+            },
+            {
+              "apiName": "IsActive"
+            },
+            {
+              "apiName": "Location_City__c"
+            },
+            {
+              "apiName": "Location_State__c"
+            },
+            {
+              "_comment": "T8.M — Inventory home. Drives the consuming Location for WOLI Complete → ProductItemTransaction (Consumed).",
+              "apiName": "Default_Warehouse__c"
+            },
+            {
+              "_comment": "T8.N Item F — Pricebook routing for FS Mobile Quoting flow. Falls back to WO.Brand__c when null.",
+              "apiName": "Default_Pricebook__c"
+            },
+            {
+              "apiName": "OwnerId"
+            }
+          ]
+        },
+        {
+          "heading": "Notes",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "relatedLists": [
+        {
+          "object": "ServiceResourceSkill",
+          "relationship": "ServiceResourceId",
+          "label": "Skills",
+          "fields": [
+            "Name",
+            "SkillId",
+            "EffectiveStartDate",
+            "EffectiveEndDate"
+          ],
+          "orderBy": [
+            {
+              "field": "EffectiveStartDate",
+              "direction": "desc"
+            }
+          ],
+          "showNew": true,
+          "newActionLabel": "New Skill",
+          "newRoute": "#/n/ServiceResourceSkill?ServiceResourceId={Id}"
+        },
+        {
+          "object": "ServiceTerritoryMember",
+          "relationship": "ServiceResourceId",
+          "label": "Territory Memberships",
+          "fields": [
+            "Name",
+            "ServiceTerritoryId",
+            "TerritoryType",
+            "EffectiveStartDate"
+          ],
+          "orderBy": [
+            {
+              "field": "TerritoryType",
+              "direction": "asc"
+            }
+          ],
+          "showNew": true,
+          "newActionLabel": "New Membership",
+          "newRoute": "#/n/ServiceTerritoryMember?ServiceResourceId={Id}"
+        },
+        {
+          "object": "AssignedResource",
+          "relationship": "ServiceResourceId",
+          "label": "Appointments Assigned",
+          "fields": [
+            "Name",
+            "ServiceAppointmentId",
+            "EstimatedTravelTime",
+            "ActualTravelTime"
+          ],
+          "orderBy": [
+            {
+              "field": "Name",
+              "direction": "desc"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `WorkPlan-Work Plan Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "ExecutionOrder"
+            },
+            {
+              "apiName": "ParentRecordId"
+            },
+            {
+              "apiName": "ParentRecordType",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Description",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "WorkSteps",
+          "columns": [
+            "Name",
+            "WorkPlan",
+            "ExecutionOrder"
+          ]
+        },
+        {
+          "object": "ProcessHistory",
+          "columns": [
+            "CreatedDate",
+            "StepStatus",
+            "OriginalActor",
+            "Actor",
+            "Comments"
+          ]
+        },
+        {
+          "object": "EntityHistory"
+        }
+      ]
+    }
+  ]
+}

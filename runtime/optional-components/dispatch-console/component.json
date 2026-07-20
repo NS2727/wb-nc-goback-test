@@ -1,0 +1,45 @@
+{
+  "id": "dispatch-console",
+  "label": "Dispatch Console",
+  "icon": "🗓️",
+  "category": "Field Service",
+  "description": "Salesforce-style FSL Dispatcher Console. Two-pane workspace: list of Service Appointments on the left (filters, multi-select, Dispatch / Unschedule actions, drag handles); resource swimlane Gantt on the right grouped by Service Territory, with drag-to-assign, drag-to-reschedule, and resize. Reads assignments from the standard AssignedResource SObject; engagements that maintain a denormalized shortcut field can wire that locally on top of the standard pattern.",
+  "files": [
+    {
+      "src": "DispatchConsole.jsx",
+      "dest": "components/DispatchConsole.jsx"
+    }
+  ],
+  "manifestPatch": {
+    "components": {
+      "DispatchConsole": "components/DispatchConsole.jsx"
+    },
+    "apps": {
+      "Console": {
+        "customNavItems": [
+          {
+            "id": "DispatchConsole",
+            "label": "Field Service Dispatch",
+            "iconInitials": "FS",
+            "iconBg": "#e07b00",
+            "component": "DispatchConsole",
+            "route": "#/c/DispatchConsole",
+            "salesforceEquivalent": "LWC"
+          }
+        ]
+      }
+    }
+  },
+  "requiresObjects": [
+    "ServiceAppointment",
+    "AssignedResource",
+    "ServiceResource",
+    "ServiceTerritory",
+    "ServiceTerritoryMember",
+    "WorkOrder",
+    "WorkType",
+    "Account",
+    "Contact",
+    "OperatingHours"
+  ]
+}

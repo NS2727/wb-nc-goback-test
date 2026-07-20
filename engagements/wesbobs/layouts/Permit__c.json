@@ -1,0 +1,112 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Account__c"
+    },
+    {
+      "apiName": "Work_Order__c"
+    },
+    {
+      "apiName": "Permit_Type__c"
+    },
+    {
+      "apiName": "Status__c"
+    },
+    {
+      "apiName": "Permit_Number__c"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Permit",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "Account__c"
+            },
+            {
+              "apiName": "Work_Order__c"
+            },
+            {
+              "apiName": "Permit_Type__c"
+            },
+            {
+              "apiName": "Jurisdiction__c"
+            },
+            {
+              "apiName": "Permit_Number__c"
+            },
+            {
+              "apiName": "Status__c"
+            },
+            {
+              "apiName": "Permit_Fee__c"
+            },
+            {
+              "apiName": "OwnerId"
+            }
+          ]
+        },
+        {
+          "heading": "Dates",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Applied_Date__c"
+            },
+            {
+              "apiName": "Date_Scheduled__c"
+            },
+            {
+              "apiName": "Issued_Date__c"
+            },
+            {
+              "apiName": "Wait_Time_Days__c",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Comments",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Comments__c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_comment": "§2.9 — SharinPix Forms launcher.",
+      "id": "forms",
+      "label": "Forms",
+      "blocks": [
+        {
+          "type": "component",
+          "component": "SharinPixFormLauncher",
+          "salesforceEquivalent": "LWC"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "recordType": "Default",
+  "_mobileHideHighlights_comment": "Hide $ highlights on the Field Service Mobile shell (all users). Desktop still shows them.",
+  "mobileHideHighlights": ["UnitPrice", "TotalPrice"],
+  "highlights": [
+    {
+      "apiName": "WorkOrderId"
+    },
+    {
+      "apiName": "Product2Id"
+    },
+    {
+      "apiName": "Status"
+    },
+    {
+      "apiName": "Quantity"
+    },
+    {
+      "apiName": "UnitPrice"
+    },
+    {
+      "apiName": "TotalPrice"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Convert to Asset",
+      "variant": "primary",
+      "handler": "customAction",
+      "name": "convertWoliToAsset",
+      "showIf": "Asset__c == null"
+    },
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "blocks": [
+        {
+          "type": "section",
+          "heading": "Line Item",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "LineItemNumber"
+            },
+            {
+              "apiName": "Subject"
+            },
+            {
+              "apiName": "Product2Id"
+            },
+            {
+              "apiName": "WorkOrderId"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "Duration"
+            },
+            {
+              "apiName": "Asset__c"
+            },
+            {
+              "apiName": "WorkTypeId"
+            },
+            {
+              "apiName": "Type__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "Pricing",
+          "_mobileHideFields_comment": "Hide $ fields on the Field Service Mobile shell (all users). Desktop still shows them.",
+          "mobileHideFields": ["UnitPrice", "TotalPrice"],
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Quantity"
+            },
+            {
+              "apiName": "TotalPrice"
+            },
+            {
+              "apiName": "Discount"
+            },
+            {
+              "apiName": "UnitPrice"
+            },
+            {
+              "apiName": "Installed_Qty__c"
+            },
+            {
+              "apiName": "Returned_Qty__c"
+            },
+            {
+              "apiName": "Is_Asset__c"
+            },
+            {
+              "apiName": "Serial_Number__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "Description",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "T8.L Item L + G — Change Order lineage at the line level. Change_Order_Type__c identifies which path created or modified this WOLI. Opportunity_Product__c links back to the source OLI. T8.M Item G dropped Change_Order_Justification__c (back-office reporting field per Hannah; still in schema, can re-surface if W/B asks).",
+          "heading": "Change Order",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Change_Order_Type__c",
+              "readOnly": true
+            },
+            {
+              "apiName": "Opportunity_Product__c",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "blocks": [
+        {
+          "type": "relatedList",
+          "_comment": "Products Required scoped to this WOLI as parent via the Parent_Line_Item__c lookup. For a Parent-type WOLI, this is the payoff surface: the crew/warehouse working this appointment's parent line sees only the equipment attached to it via the Add Required Products flow (Service Appointment header action), not the whole Work Order's equipment.",
+          "object": "ProductRequired",
+          "relationship": "Parent_Line_Item__c",
+          "label": "Products Required",
+          "fields": [
+            "Name",
+            "Product2Id",
+            "QuantityRequired"
+          ],
+          "emptyMessage": "No products required yet. On a Parent line, use the Add Required Products action on its Service Appointment to attach equipment."
+        },
+        {
+          "type": "relatedList",
+          "_comment": "T8.L Item H + J — Products Consumed scoped to this WOLI. Auto-created when this line's Status flips to Completed.",
+          "object": "ProductConsumed",
+          "relationship": "WorkOrderLineItemId",
+          "label": "Products Consumed",
+          "fields": [
+            "Name",
+            "Product2Id",
+            "ProductItemId",
+            "QuantityConsumed",
+            "CreatedDate"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "orderBy": [
+            {
+              "field": "CreatedDate",
+              "direction": "desc"
+            }
+          ],
+          "emptyMessage": "No products consumed on this line yet."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "sharinpix__Form_Template__c"
+    },
+    {
+      "apiName": "sharinpix__Element_Type__c"
+    },
+    {
+      "apiName": "sharinpix__Order__c"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Element",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "sharinpix__Form_Template__c"
+            },
+            {
+              "apiName": "sharinpix__Element_Api_Name__c"
+            },
+            {
+              "apiName": "sharinpix__Element_Type__c"
+            },
+            {
+              "apiName": "sharinpix__Question_Type__c"
+            },
+            {
+              "apiName": "sharinpix__Action_Type__c"
+            },
+            {
+              "apiName": "sharinpix__Required__c"
+            },
+            {
+              "apiName": "sharinpix__Order__c"
+            }
+          ]
+        },
+        {
+          "heading": "Configuration",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "sharinpix__Options__c"
+            },
+            {
+              "apiName": "sharinpix__Guidance__c"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

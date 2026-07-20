@@ -1,0 +1,121 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `PaymentLineInvoice-Payment Line Invoice Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "PaymentLineInvoiceNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "Type"
+            },
+            {
+              "apiName": "PaymentId"
+            },
+            {
+              "apiName": "InvoiceId"
+            },
+            {
+              "apiName": "HasBeenUnapplied"
+            },
+            {
+              "apiName": "Comments"
+            }
+          ]
+        },
+        {
+          "heading": "Balances",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Amount"
+            },
+            {
+              "apiName": "EffectiveImpactAmount",
+              "readOnly": true
+            },
+            {
+              "apiName": "ImpactAmount",
+              "readOnly": true
+            },
+            {
+              "apiName": "PaymentBalance",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "AdditionalInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "AssociatedAccountId"
+            },
+            {
+              "apiName": "AssociatedPaymentLineId"
+            },
+            {
+              "apiName": "Date"
+            },
+            {
+              "apiName": "EffectiveDate"
+            },
+            {
+              "apiName": "AppliedDate"
+            },
+            {
+              "apiName": "UnappliedDate"
+            }
+          ]
+        },
+        {
+          "heading": "SystemInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedDate",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

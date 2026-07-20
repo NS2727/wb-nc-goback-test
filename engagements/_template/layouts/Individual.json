@@ -1,0 +1,132 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `Individual-Individual Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "BirthDate"
+            },
+            {
+              "apiName": "HasOptedOutGeoTracking"
+            },
+            {
+              "apiName": "HasOptedOutProcessing"
+            },
+            {
+              "apiName": "HasOptedOutProfiling"
+            },
+            {
+              "apiName": "HasOptedOutSolicit"
+            },
+            {
+              "apiName": "HasOptedOutTracking"
+            },
+            {
+              "apiName": "SendIndividualData"
+            },
+            {
+              "apiName": "ShouldForget"
+            },
+            {
+              "apiName": "CanStorePiiElsewhere"
+            },
+            {
+              "apiName": "IndividualsAge"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedDate",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "EntityHistory"
+        },
+        {
+          "object": "RelatedContactListIndividual",
+          "columns": [
+            "FullName",
+            "Title",
+            "Email",
+            "Phone1"
+          ]
+        },
+        {
+          "object": "RelatedLeadListIndividual",
+          "columns": [
+            "FullName",
+            "Title",
+            "Email",
+            "Phone"
+          ]
+        },
+        {
+          "object": "ContactPointEmails",
+          "columns": [
+            "EmailAddress",
+            "EmailMailBox",
+            "EmailDomain"
+          ]
+        },
+        {
+          "object": "ContactPointPhones",
+          "columns": [
+            "TelephoneNumber",
+            "PhoneType",
+            "FormattedNationalPhoneNumber",
+            "IsPersonalPhone"
+          ]
+        }
+      ]
+    }
+  ]
+}

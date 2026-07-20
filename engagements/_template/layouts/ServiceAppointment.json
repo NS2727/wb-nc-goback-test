@@ -1,0 +1,249 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `ServiceAppointment-Service Appointment Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "General Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "AppointmentNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "Description"
+            },
+            {
+              "apiName": "AccountId",
+              "readOnly": true
+            },
+            {
+              "apiName": "EarliestStartTime"
+            },
+            {
+              "apiName": "ContactId"
+            },
+            {
+              "apiName": "DueDate"
+            },
+            {
+              "apiName": "ParentRecordId"
+            },
+            {
+              "apiName": "ParentRecordType",
+              "readOnly": true
+            },
+            {
+              "apiName": "Duration"
+            },
+            {
+              "apiName": "Address"
+            },
+            {
+              "apiName": "DurationType"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "Subject"
+            },
+            {
+              "apiName": "StatusCategory",
+              "readOnly": true
+            },
+            {
+              "apiName": "WorkTypeId"
+            }
+          ]
+        },
+        {
+          "heading": "Scheduled Times",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "ArrivalWindowStartTime"
+            },
+            {
+              "apiName": "SchedStartTime"
+            },
+            {
+              "apiName": "ArrivalWindowEndTime"
+            },
+            {
+              "apiName": "SchedEndTime"
+            }
+          ]
+        },
+        {
+          "heading": "Actual Times",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "ActualStartTime"
+            },
+            {
+              "apiName": "TravelTimeBuffer"
+            },
+            {
+              "apiName": "ActualEndTime"
+            },
+            {
+              "apiName": "ActualDuration"
+            }
+          ]
+        },
+        {
+          "heading": "Bundler Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "RelatedBundleId",
+              "readOnly": true
+            },
+            {
+              "apiName": "IsManuallyBundled",
+              "readOnly": true
+            },
+            {
+              "apiName": "IsBundleMember",
+              "readOnly": true
+            },
+            {
+              "apiName": "IsBundle",
+              "readOnly": true
+            },
+            {
+              "apiName": "BundlePolicyId",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "DynamicDataCapture",
+          "columns": [
+            "Name",
+            "StatusCategory",
+            "IsRequired"
+          ]
+        },
+        {
+          "object": "EntityHistory"
+        },
+        {
+          "object": "ProcessHistory",
+          "columns": [
+            "CreatedDate",
+            "StepStatus",
+            "OriginalActor",
+            "Actor",
+            "Comments"
+          ]
+        },
+        {
+          "object": "AssignedResources",
+          "columns": [
+            "ServiceResource"
+          ]
+        },
+        {
+          "object": "ServiceAppointmentCapacityUsages",
+          "columns": [
+            "WorkCapacityUsage",
+            "EstimatedUsageInMinutes",
+            "UsageDate"
+          ]
+        },
+        {
+          "object": "ServiceReportRelatedList",
+          "columns": [
+            "Name",
+            "CreatedBy",
+            "CreatedDate"
+          ]
+        },
+        {
+          "object": "BundledServiceAppointments",
+          "columns": [
+            "Subject",
+            "Status",
+            "LatestEndTime"
+          ]
+        },
+        {
+          "object": "EngagementTopic",
+          "columns": [
+            "Engagement"
+          ]
+        },
+        {
+          "object": "Swarm",
+          "columns": [
+            "Name",
+            "OwnerName",
+            "Status",
+            "CollaborationUrl",
+            "StartedDateTime",
+            "EndedDateTime"
+          ]
+        },
+        {
+          "object": "SwarmMember",
+          "columns": [
+            "Name",
+            "OwnerName",
+            "Status",
+            "CreatedDate",
+            "AssignedDateTime",
+            "CompletedDateTime"
+          ]
+        },
+        {
+          "object": "GeolocationBasedActions",
+          "columns": [
+            "Name"
+          ]
+        }
+      ]
+    }
+  ]
+}

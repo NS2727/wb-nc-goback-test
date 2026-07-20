@@ -1,0 +1,60 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `ExpressionSet-Expression Set Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "UsageType"
+            },
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "ExpressionSetVersions",
+          "columns": [
+            "Name",
+            "IsActive",
+            "Rank",
+            "StartDateTime",
+            "EndDateTime",
+            "VersionNumber"
+          ]
+        }
+      ]
+    }
+  ]
+}

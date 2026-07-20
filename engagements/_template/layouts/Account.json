@@ -1,0 +1,184 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `Account-Account Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Account Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "Rating"
+            },
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "Phone"
+            },
+            {
+              "apiName": "ParentId"
+            },
+            {
+              "apiName": "Fax"
+            },
+            {
+              "apiName": "AccountNumber"
+            },
+            {
+              "apiName": "Website"
+            },
+            {
+              "apiName": "Site"
+            },
+            {
+              "apiName": "TickerSymbol"
+            },
+            {
+              "apiName": "Type"
+            },
+            {
+              "apiName": "Ownership"
+            },
+            {
+              "apiName": "Industry"
+            },
+            {
+              "apiName": "NumberOfEmployees"
+            },
+            {
+              "apiName": "AnnualRevenue"
+            },
+            {
+              "apiName": "Sic"
+            }
+          ]
+        },
+        {
+          "heading": "Address Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "BillingAddress"
+            },
+            {
+              "apiName": "ShippingAddress"
+            }
+          ]
+        },
+        {
+          "heading": "Additional Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CustomerPriority__c"
+            },
+            {
+              "apiName": "SLA__c"
+            },
+            {
+              "apiName": "SLAExpirationDate__c"
+            },
+            {
+              "apiName": "SLASerialNumber__c"
+            },
+            {
+              "apiName": "NumberofLocations__c"
+            },
+            {
+              "apiName": "UpsellOpportunity__c"
+            },
+            {
+              "apiName": "Active__c"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Description Information",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "Contact",
+          "columns": [
+            "FullName",
+            "Title",
+            "Email",
+            "Phone1"
+          ]
+        },
+        {
+          "object": "Opportunity",
+          "columns": [
+            "Name",
+            "StageName",
+            "Amount",
+            "CloseDate"
+          ]
+        },
+        {
+          "object": "Case",
+          "columns": [
+            "CaseNumber",
+            "Name",
+            "Subject",
+            "Priority",
+            "CreatedDateDateOnly",
+            "Status",
+            "OwnerName"
+          ]
+        },
+        {
+          "object": "Partner",
+          "columns": [
+            "Name",
+            "Name",
+            "Role"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "_comment": "T8.L Item H — Product Item layout. Highlights show stock at a glance. Related list = ProductItemTransactions ledger for this PI.",
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Product2Id"
+    },
+    {
+      "apiName": "LocationId"
+    },
+    {
+      "apiName": "QuantityOnHand"
+    },
+    {
+      "apiName": "QuantityUnitOfMeasure"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "blocks": [
+        {
+          "type": "section",
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name",
+              "readOnly": true
+            },
+            {
+              "apiName": "Product2Id"
+            },
+            {
+              "apiName": "LocationId"
+            },
+            {
+              "apiName": "QuantityOnHand"
+            },
+            {
+              "apiName": "QuantityUnitOfMeasure"
+            },
+            {
+              "apiName": "OwnerId"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedDate"
+            },
+            {
+              "apiName": "LastModifiedDate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "blocks": [
+        {
+          "type": "relatedList",
+          "_comment": "T8.M Item A — Renamed 'Transaction History' → 'Product Item Transactions' to match the real SFS object label. PIT.RelatedRecordId points back to a ProductConsumed; the runtime resolves via the Type__c sidecar.",
+          "object": "ProductItemTransaction",
+          "relationship": "ProductItemId",
+          "label": "Product Item Transactions",
+          "fields": [
+            "Name",
+            "TransactionType",
+            "QuantityChange",
+            "RelatedRecord_Type__c",
+            "Description",
+            "CreatedDate"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "orderBy": [
+            {
+              "field": "CreatedDate",
+              "direction": "desc"
+            }
+          ],
+          "emptyMessage": "No transactions against this Product Item yet."
+        },
+        {
+          "type": "relatedList",
+          "_comment": "Pass 3 — Product Transfers sourced from this Product Item (stock moved out of this location).",
+          "object": "ProductTransfer",
+          "relationship": "SourceProductItemId",
+          "label": "Product Transfers",
+          "fields": [
+            "Name",
+            "SourceLocationId",
+            "DestinationLocationId",
+            "QuantityReceived"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "orderBy": [
+            {
+              "field": "CreatedDate",
+              "direction": "desc"
+            }
+          ],
+          "emptyMessage": "No transfers from this Product Item yet."
+        }
+      ]
+    }
+  ]
+}

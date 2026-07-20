@@ -1,0 +1,71 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `DuplicateRecordSet-Duplicate Record Set Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "DuplicateRecordSet Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "DuplicateRuleId"
+            },
+            {
+              "apiName": "LastModifiedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "RecordCount",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedDate",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "DuplicateRecordItem",
+          "columns": [
+            "Name",
+            "Record",
+            "CreatedDate"
+          ]
+        }
+      ]
+    }
+  ]
+}

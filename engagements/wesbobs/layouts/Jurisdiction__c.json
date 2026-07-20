@@ -1,0 +1,232 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Name"
+    },
+    {
+      "apiName": "Type__c"
+    },
+    {
+      "apiName": "City__c"
+    },
+    {
+      "apiName": "Permit_Required__c"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Deactivate",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "blocks": [
+        {
+          "type": "section",
+          "heading": "Jurisdiction Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "Type__c"
+            },
+            {
+              "apiName": "Active__c"
+            },
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "Tax_Rate__c"
+            },
+            {
+              "blank": true
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "Geography",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "City__c"
+            },
+            {
+              "apiName": "County__c"
+            },
+            {
+              "apiName": "State__c"
+            },
+            {
+              "apiName": "Zipcode__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "Permitting",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Permit_Required__c"
+            },
+            {
+              "apiName": "Pre_Inspection_Required__c"
+            },
+            {
+              "apiName": "Permit_Lead_Time_Days__c"
+            },
+            {
+              "apiName": "Permit_Fee__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "§2.5 — Agency contact + online portal reference.",
+          "heading": "Agency Contact",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Agency_Contact__c"
+            },
+            {
+              "apiName": "Title__c"
+            },
+            {
+              "apiName": "Agency_Email__c"
+            },
+            {
+              "apiName": "Agency_Phone__c"
+            },
+            {
+              "apiName": "Agency_Fax__c"
+            },
+            {
+              "apiName": "Agency_Portal__c"
+            },
+            {
+              "apiName": "Link__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "§2.5 — Portal access (POC stores password as plain text; production should use Encrypted Text).",
+          "heading": "Portal Access",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Portal_Login_Notes__c"
+            },
+            {
+              "blank": true
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "§2.5 — Per-permit-type requirements. Each pair is a Needed checkbox + Notes. Business License added per request (Jun 9).",
+          "heading": "Permit Requirements",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Mechanical_Permit_Needed__c"
+            },
+            {
+              "apiName": "Mechanical_Permit_Notes__c"
+            },
+            {
+              "apiName": "Gas_Piping_Permit_Needed__c"
+            },
+            {
+              "apiName": "Gas_Piping_Permit_Notes__c"
+            },
+            {
+              "apiName": "Electrical_Permit_Needed__c"
+            },
+            {
+              "apiName": "Electrical_Permit_Notes__c"
+            },
+            {
+              "apiName": "Site_Plan_Needed__c"
+            },
+            {
+              "apiName": "Site_Plan_Notes__c"
+            },
+            {
+              "apiName": "Equipment_Specs_Needed__c"
+            },
+            {
+              "apiName": "Equipment_Specs_Notes__c"
+            },
+            {
+              "apiName": "Business_License_Needed__c"
+            },
+            {
+              "apiName": "Business_License_Notes__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "§2.5 — Jurisdiction-specific install details + submission guidance.",
+          "heading": "Install Details & Instructions",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "AC_Unit_Location_Requirements__c"
+            },
+            {
+              "apiName": "Inspection_Timeslots__c"
+            },
+            {
+              "apiName": "Instructions__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "Notes",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Notes_Block__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedDate",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

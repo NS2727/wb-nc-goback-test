@@ -1,0 +1,58 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Bundle_Product__c"
+    },
+    {
+      "apiName": "Component_Product__c"
+    },
+    {
+      "apiName": "Component_Role__c"
+    },
+    {
+      "apiName": "Quantity__c"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "blocks": [
+        {
+          "type": "section",
+          "heading": "Bundle Component",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "Bundle_Product__c"
+            },
+            {
+              "apiName": "Component_Product__c"
+            },
+            {
+              "apiName": "Component_Role__c"
+            },
+            {
+              "apiName": "Quantity__c"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

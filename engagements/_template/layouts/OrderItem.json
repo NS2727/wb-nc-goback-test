@@ -1,0 +1,83 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `OrderItem-Order Product Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Product Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "OrderId"
+            },
+            {
+              "apiName": "TotalPrice",
+              "readOnly": true
+            },
+            {
+              "apiName": "Product2Id",
+              "readOnly": true
+            },
+            {
+              "apiName": "ProductCode",
+              "readOnly": true
+            },
+            {
+              "apiName": "ListPrice",
+              "readOnly": true
+            },
+            {
+              "apiName": "UnitPrice"
+            },
+            {
+              "apiName": "Quantity"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Description Information",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

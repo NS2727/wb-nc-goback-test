@@ -1,0 +1,69 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `WorkCapacityAvailability-Work Capacity Availability Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "General Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "WorkCapacityAvailNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "ServiceTerritoryId",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Availability Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "TimePeriod",
+              "readOnly": true
+            },
+            {
+              "apiName": "StartDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "AvailCapacityMinutes",
+              "readOnly": true
+            },
+            {
+              "apiName": "EndDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "AvailCapacityHours",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

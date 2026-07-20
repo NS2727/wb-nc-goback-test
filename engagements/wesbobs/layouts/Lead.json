@@ -1,0 +1,186 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Name"
+    },
+    {
+      "apiName": "Company"
+    },
+    {
+      "apiName": "Status"
+    },
+    {
+      "apiName": "Rating"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Convert",
+      "handler": "noop"
+    },
+    {
+      "label": "Disqualify",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Lead Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Salutation"
+            },
+            {
+              "apiName": "FirstName"
+            },
+            {
+              "apiName": "LastName"
+            },
+            {
+              "apiName": "Title"
+            },
+            {
+              "apiName": "Company"
+            },
+            {
+              "apiName": "Industry"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "LeadSource"
+            },
+            {
+              "apiName": "Rating"
+            },
+            {
+              "apiName": "OwnerId"
+            }
+          ]
+        },
+        {
+          "heading": "Contact",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Phone"
+            },
+            {
+              "apiName": "MobilePhone"
+            },
+            {
+              "apiName": "Email"
+            },
+            {
+              "apiName": "Website"
+            }
+          ]
+        },
+        {
+          "heading": "Address",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Street"
+            },
+            {
+              "apiName": "City"
+            },
+            {
+              "apiName": "State"
+            },
+            {
+              "apiName": "PostalCode"
+            },
+            {
+              "apiName": "Country"
+            }
+          ]
+        },
+        {
+          "heading": "Description",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        },
+        {
+          "heading": "Communication Preferences",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "DoNotCall"
+            },
+            {
+              "apiName": "HasOptedOutOfEmail"
+            },
+            {
+              "apiName": "HasOptedOutOfFax"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedDate",
+              "readOnly": true
+            }
+          ]
+        }
+      ],
+      "relatedLists": [
+        {
+          "object": "Task",
+          "relationship": "WhoId",
+          "label": "Tasks",
+          "fields": [
+            "Subject",
+            "Status",
+            "Priority",
+            "ActivityDate",
+            "OwnerId"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "showNew": true
+        }
+      ]
+    }
+  ]
+}

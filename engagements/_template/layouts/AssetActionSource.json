@@ -1,0 +1,101 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `AssetActionSource-Asset Action Source Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "AssetActionSourceNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "AssetActionId"
+            },
+            {
+              "apiName": "ReferenceEntityItemId"
+            },
+            {
+              "apiName": "ExternalReferenceDataSource"
+            },
+            {
+              "apiName": "ExternalReference"
+            },
+            {
+              "apiName": "AdjustmentAmount"
+            },
+            {
+              "apiName": "ProductAmount"
+            },
+            {
+              "apiName": "ActualTax"
+            },
+            {
+              "apiName": "EstimatedTax"
+            },
+            {
+              "apiName": "EndDate"
+            },
+            {
+              "apiName": "Subtotal",
+              "readOnly": true
+            },
+            {
+              "apiName": "TransactionDate"
+            },
+            {
+              "apiName": "StartDate"
+            },
+            {
+              "apiName": "Quantity"
+            }
+          ]
+        },
+        {
+          "heading": "SystemInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedDate",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

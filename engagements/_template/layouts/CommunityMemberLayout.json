@@ -1,0 +1,86 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `CommunityMemberLayout-Community Member Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Basic Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "Email"
+            },
+            {
+              "apiName": "Alias"
+            },
+            {
+              "apiName": "CommunityNickname"
+            },
+            {
+              "apiName": "Username"
+            },
+            {
+              "apiName": "ContactId"
+            },
+            {
+              "apiName": "ProfileId"
+            }
+          ]
+        },
+        {
+          "heading": "Language And Locale Settings",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "TimeZoneSidKey"
+            },
+            {
+              "apiName": "LocaleSidKey"
+            },
+            {
+              "apiName": "EmailEncodingKey"
+            },
+            {
+              "apiName": "LanguageLocaleKey"
+            }
+          ]
+        },
+        {
+          "heading": "Chatter Settings",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "DigestFrequency"
+            },
+            {
+              "apiName": "DefaultGroupNotificationFrequency"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `ShiftTemplate-Shift Template Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "IsActive"
+            },
+            {
+              "apiName": "Description"
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Shift Template Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "StartTime"
+            },
+            {
+              "apiName": "ShiftTemplateDurationType"
+            },
+            {
+              "apiName": "JobProfileId"
+            },
+            {
+              "apiName": "Duration"
+            },
+            {
+              "apiName": "IsNonStandard"
+            },
+            {
+              "apiName": "RecordsetFilterCriteriaId"
+            },
+            {
+              "apiName": "BackgroundColor"
+            },
+            {
+              "apiName": "TimeSlotType"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "ShiftPatternEntries",
+          "columns": [
+            "Name",
+            "DayOrder",
+            "ShiftPattern"
+          ]
+        }
+      ]
+    }
+  ]
+}

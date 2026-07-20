@@ -1,0 +1,98 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `WorkCapacityUsage-Work Capacity Usage Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "General Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "ServiceTerritoryId"
+            },
+            {
+              "apiName": "IsSvcTerrOnlyLimit"
+            },
+            {
+              "apiName": "SvcApptField"
+            },
+            {
+              "apiName": "SvcApptFieldValDplyNm"
+            }
+          ]
+        },
+        {
+          "heading": "Consumption Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "TimePeriod"
+            },
+            {
+              "apiName": "StartDate"
+            },
+            {
+              "apiName": "EndDate"
+            },
+            {
+              "apiName": "LimitationPercentage"
+            },
+            {
+              "apiName": "LimitationValue"
+            },
+            {
+              "apiName": "TimeConsumedInHours"
+            },
+            {
+              "apiName": "TimeConsumedInMinutes"
+            },
+            {
+              "apiName": "AvailCapacityHours",
+              "readOnly": true
+            },
+            {
+              "apiName": "CapacityLimitRelaxation"
+            },
+            {
+              "apiName": "ConsumptionToLimitRatio"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

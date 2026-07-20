@@ -1,0 +1,59 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Type"
+    },
+    {
+      "apiName": "CreatedById"
+    },
+    {
+      "apiName": "CreatedDate"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Post",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Body"
+            }
+          ]
+        },
+        {
+          "heading": "Metadata",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Type"
+            },
+            {
+              "apiName": "CreatedById"
+            },
+            {
+              "apiName": "CreatedDate"
+            },
+            {
+              "apiName": "ParentId"
+            },
+            {
+              "apiName": "ParentType__c"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ]
+}

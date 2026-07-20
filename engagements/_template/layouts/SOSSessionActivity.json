@@ -1,0 +1,48 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `SOSSessionActivity-SOS Session Activity Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "SOS Session Activity Information",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Name",
+              "readOnly": true
+            },
+            {
+              "apiName": "SessionId"
+            },
+            {
+              "apiName": "Type"
+            },
+            {
+              "apiName": "ActivityTime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

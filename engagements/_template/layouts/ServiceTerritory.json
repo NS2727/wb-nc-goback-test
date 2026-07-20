@@ -1,0 +1,82 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `ServiceTerritory-Service Territory Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "ParentTerritoryId"
+            },
+            {
+              "apiName": "OperatingHoursId"
+            },
+            {
+              "apiName": "SchedulingConstraintId"
+            },
+            {
+              "apiName": "TravelTimeBuffer"
+            },
+            {
+              "apiName": "AvgTravelTime"
+            },
+            {
+              "apiName": "IsActive"
+            },
+            {
+              "apiName": "Address"
+            },
+            {
+              "apiName": "Description"
+            },
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "PricebookId"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

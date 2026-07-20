@@ -1,0 +1,148 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `Employee-Employee Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Basic Info",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "FirstName"
+            },
+            {
+              "apiName": "ManagerId"
+            },
+            {
+              "apiName": "PreferredFirstName"
+            },
+            {
+              "apiName": "InternalOrganizationUnitId"
+            },
+            {
+              "apiName": "MiddleName"
+            },
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "LastName"
+            },
+            {
+              "apiName": "IndividualId"
+            },
+            {
+              "apiName": "NameSuffix"
+            },
+            {
+              "apiName": "PreferredPronoun"
+            },
+            {
+              "apiName": "EmployeeNumber"
+            },
+            {
+              "apiName": "Gender"
+            }
+          ]
+        },
+        {
+          "heading": "Employment Status",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "EmployeeStatus"
+            },
+            {
+              "apiName": "WorkerType"
+            },
+            {
+              "apiName": "JobProfile"
+            },
+            {
+              "apiName": "EmploymentType"
+            },
+            {
+              "apiName": "StatusAsOf"
+            },
+            {
+              "apiName": "CurrentWellnessStatus"
+            },
+            {
+              "apiName": "StatusEndDate"
+            },
+            {
+              "apiName": "LocationId"
+            }
+          ]
+        },
+        {
+          "heading": "Contact Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Email"
+            },
+            {
+              "apiName": "AlternateEmail"
+            },
+            {
+              "apiName": "WorkPhone"
+            }
+          ]
+        },
+        {
+          "heading": "Personal Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "HomeAddress"
+            },
+            {
+              "apiName": "DateOfBirth"
+            },
+            {
+              "apiName": "HomePhone"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

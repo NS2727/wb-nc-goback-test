@@ -1,0 +1,53 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `QuoteLineItemRelatedObject-%5F%5FMISSING LABEL%5F%5F PropertyFile - val QuoteLineItemRelatedObject not found in section StandardLayouts.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "QuoteLineItemRelatedObjectInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name",
+              "readOnly": true
+            },
+            {
+              "apiName": "RelatedRecordObjectName",
+              "readOnly": true
+            },
+            {
+              "apiName": "RelatedRecordIdentifier"
+            },
+            {
+              "apiName": "QuoteLineItemId"
+            },
+            {
+              "apiName": "UsageType",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

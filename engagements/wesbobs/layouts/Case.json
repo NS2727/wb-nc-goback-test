@@ -1,0 +1,240 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Name"
+    },
+    {
+      "apiName": "Subject"
+    },
+    {
+      "apiName": "Priority"
+    },
+    {
+      "apiName": "Status"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Close Case",
+      "handler": "noop"
+    },
+    {
+      "label": "Create Work Order",
+      "variant": "primary",
+      "handler": "customAction",
+      "name": "createWorkOrderFromCase"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Case Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name",
+              "readOnly": true
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "Priority"
+            },
+            {
+              "apiName": "Type"
+            },
+            {
+              "apiName": "Reason"
+            },
+            {
+              "apiName": "Origin"
+            },
+            {
+              "apiName": "Brand__c"
+            },
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "AccountId"
+            },
+            {
+              "apiName": "Opportunity_Id__c"
+            },
+            {
+              "apiName": "ParentId"
+            }
+          ]
+        },
+        {
+          "heading": "Customer & Equipment",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "ContactId"
+            },
+            {
+              "apiName": "AssetId"
+            },
+            {
+              "apiName": "ContactPhone"
+            },
+            {
+              "apiName": "ContactEmail"
+            }
+          ]
+        },
+        {
+          "heading": "Service Address (from Account)",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "ShippingStreet",
+              "relatedFrom": "AccountId",
+              "label": "Shipping Street"
+            },
+            {
+              "apiName": "ShippingCity",
+              "relatedFrom": "AccountId",
+              "label": "Shipping City"
+            },
+            {
+              "apiName": "ShippingState",
+              "relatedFrom": "AccountId",
+              "label": "Shipping State"
+            },
+            {
+              "apiName": "ShippingPostalCode",
+              "relatedFrom": "AccountId",
+              "label": "Shipping Zip"
+            }
+          ]
+        },
+        {
+          "heading": "Description",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Subject"
+            },
+            {
+              "apiName": "Description"
+            }
+          ]
+        },
+        {
+          "heading": "Resolution",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "ClosedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "IsEscalated"
+            },
+            {
+              "apiName": "IsStopped"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedDate",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "relatedLists": [
+        {
+          "object": "WorkOrder",
+          "relationship": "CaseId",
+          "label": "Work Orders",
+          "fields": [
+            "WorkOrderNumber",
+            "Subject",
+            "Status",
+            "Priority",
+            "OwnerId"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ]
+        },
+        {
+          "object": "Task",
+          "relationship": "WhatId",
+          "label": "Tasks",
+          "fields": [
+            "Subject",
+            "Status",
+            "Priority",
+            "ActivityDate",
+            "OwnerId"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "showNew": true
+        },
+        {
+          "object": "ContentDocumentLink",
+          "relationship": "LinkedEntityId",
+          "label": "Files",
+          "fields": [
+            "ContentDocumentId",
+            "ShareType",
+            "Visibility"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "emptyMessage": "No files attached to this Case."
+        }
+      ]
+    }
+  ]
+}

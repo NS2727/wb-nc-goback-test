@@ -1,0 +1,101 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `ShiftSchedulingOperation-Shift Scheduling Operation Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "ShiftSchedulingOperationInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name",
+              "readOnly": true
+            },
+            {
+              "apiName": "JobStartTime"
+            },
+            {
+              "apiName": "TotalShiftsToSchedule"
+            },
+            {
+              "apiName": "JobEndTime"
+            },
+            {
+              "apiName": "TotalShiftsProcessed",
+              "readOnly": true
+            },
+            {
+              "apiName": "TotalShiftsExcluded",
+              "readOnly": true
+            },
+            {
+              "apiName": "TotalShiftsScheduled"
+            },
+            {
+              "apiName": "TotalShiftsLeftUnassigned"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "SelectedAction"
+            },
+            {
+              "apiName": "CurrentShiftsStatus"
+            },
+            {
+              "apiName": "UpdatedShiftsStatus"
+            },
+            {
+              "apiName": "ShiftsStartDateTime"
+            },
+            {
+              "apiName": "ShiftsEndDateTime"
+            },
+            {
+              "apiName": "ServiceTerritories"
+            },
+            {
+              "apiName": "JobProfiles"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById"
+            },
+            {
+              "apiName": "LastModifiedById"
+            },
+            {
+              "apiName": "OwnerId"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

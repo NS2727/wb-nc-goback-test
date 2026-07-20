@@ -1,0 +1,121 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Title"
+    },
+    {
+      "apiName": "AccountId"
+    },
+    {
+      "apiName": "Email"
+    },
+    {
+      "apiName": "Phone"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Email",
+      "handler": "noop"
+    },
+    {
+      "label": "Call",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Contact Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "FirstName"
+            },
+            {
+              "apiName": "LastName"
+            },
+            {
+              "apiName": "Title"
+            },
+            {
+              "apiName": "Role__c"
+            },
+            {
+              "apiName": "AccountId"
+            },
+            {
+              "apiName": "OwnerId"
+            }
+          ]
+        },
+        {
+          "heading": "Communication",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Email"
+            },
+            {
+              "apiName": "Phone"
+            },
+            {
+              "apiName": "MobilePhone"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "relatedLists": [
+        {
+          "label": "Open Tasks",
+          "childSobj": "Task",
+          "relationshipField": "WhatId",
+          "columns": [
+            {
+              "apiName": "Subject"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "ActivityDate"
+            }
+          ]
+        },
+        {
+          "label": "Recent Events",
+          "childSobj": "Event",
+          "relationshipField": "WhatId",
+          "columns": [
+            {
+              "apiName": "Subject"
+            },
+            {
+              "apiName": "StartDateTime"
+            },
+            {
+              "apiName": "Location"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

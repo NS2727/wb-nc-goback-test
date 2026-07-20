@@ -1,0 +1,79 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Status"
+    },
+    {
+      "apiName": "Priority"
+    },
+    {
+      "apiName": "ActivityDate"
+    },
+    {
+      "apiName": "OwnerId"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Mark Complete",
+      "handler": "taskComplete"
+    },
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Task Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Subject"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "Type"
+            },
+            {
+              "apiName": "Priority"
+            },
+            {
+              "apiName": "ActivityDate"
+            },
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "WhoId"
+            },
+            {
+              "apiName": "WhatId"
+            }
+          ]
+        },
+        {
+          "heading": "Description",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

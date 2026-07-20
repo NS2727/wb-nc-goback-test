@@ -1,0 +1,91 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Program_Health__c"
+    },
+    {
+      "apiName": "Program_Owner__c"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "New Project",
+      "handler": "noop",
+      "overflow": true
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "blocks": [
+        {
+          "type": "section",
+          "heading": "Program Details",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "Program_Owner__c"
+            },
+            {
+              "apiName": "Program_Health__c"
+            },
+            {
+              "apiName": "Program_Health_Icon__c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Projects",
+      "blocks": [
+        {
+          "type": "relatedList",
+          "object": "PMT_Project__c",
+          "relationship": "Program__c",
+          "label": "Projects",
+          "fields": [
+            "Name",
+            "Project_Status__c",
+            "Project_Health__c",
+            "Level_of_Effort__c",
+            "Go_Live_Date__c"
+          ],
+          "orderBy": [
+            {
+              "field": "Go_Live_Date__c",
+              "direction": "asc"
+            }
+          ],
+          "rowActions": [
+            {
+              "label": "Edit",
+              "handler": "noop"
+            }
+          ],
+          "showNew": true,
+          "newActionLabel": "New Project",
+          "newRoute": "#/n/PMT_Project__c?Program__c={Id}"
+        }
+      ]
+    }
+  ]
+}

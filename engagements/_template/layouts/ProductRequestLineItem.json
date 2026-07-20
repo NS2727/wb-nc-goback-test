@@ -1,0 +1,126 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `ProductRequestLineItem-Product Request Line Item Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "ProductRequestLineItemNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "ParentId"
+            },
+            {
+              "apiName": "Product2Id"
+            },
+            {
+              "apiName": "NeedByDate"
+            },
+            {
+              "apiName": "QuantityRequested"
+            },
+            {
+              "apiName": "QuantityUnitOfMeasure"
+            }
+          ]
+        },
+        {
+          "heading": "Shipping Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "SourceLocationId"
+            },
+            {
+              "apiName": "DestinationLocationId"
+            },
+            {
+              "apiName": "ShipmentType"
+            },
+            {
+              "apiName": "ShipToAddress"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "EntityHistory"
+        },
+        {
+          "object": "ProcessHistory",
+          "columns": [
+            "CreatedDate",
+            "StepStatus",
+            "OriginalActor",
+            "Actor",
+            "Comments"
+          ]
+        },
+        {
+          "object": "ProductTransfers",
+          "columns": [
+            "Name",
+            "Product2",
+            "SourceProductItem",
+            "QuantityReceived",
+            "DestinationLocation",
+            "IsReceived",
+            "ReceivedBy",
+            "Shipment",
+            "ShipmentExpectedDeliveryDate",
+            "ShipmentTrackingNumber",
+            "ShipmentTrackingUrl"
+          ]
+        },
+        {
+          "object": "ReturnOrderLineItems",
+          "columns": [
+            "Name",
+            "ReturnOrder",
+            "DestinationLocation",
+            "SourceLocation",
+            "CreatedBy"
+          ]
+        }
+      ]
+    }
+  ]
+}

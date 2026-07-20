@@ -1,0 +1,70 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `CaseInteraction-Case Feed Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Details",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "ContactId"
+            },
+            {
+              "apiName": "AccountId"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "Priority"
+            },
+            {
+              "apiName": "ContactPhone",
+              "readOnly": true
+            },
+            {
+              "apiName": "ContactEmail",
+              "readOnly": true
+            },
+            {
+              "apiName": "Origin"
+            },
+            {
+              "apiName": "Subject"
+            },
+            {
+              "apiName": "Description"
+            },
+            {
+              "apiName": "SuppliedEmail"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

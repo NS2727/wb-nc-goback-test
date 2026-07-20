@@ -1,0 +1,78 @@
+{
+  "recordType": "Default",
+  "_comment": "FS Combined Retail Process V2 -> Inside Sales / Outside Sales -> 'Email Estimate PDFs'. Record page for the logged outbound estimate email. Message tab renders the HTML body (EmailMessageView component) with Reply/Reply All/Forward; Details tab is the standard EmailMessage field layout matching the native object.",
+  "highlights": [
+    { "apiName": "Subject" },
+    { "apiName": "Status" },
+    { "apiName": "MessageDate" },
+    { "apiName": "RelatedToId" }
+  ],
+  "headerActions": [
+    { "label": "Delete", "handler": "delete" }
+  ],
+  "tabs": [
+    {
+      "id": "message",
+      "label": "Message",
+      "blocks": [
+        {
+          "type": "component",
+          "component": "EmailMessageView",
+          "label": "Message",
+          "salesforceEquivalent": "EmailMessage record 'Message' view"
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Subject",
+          "columns": 1,
+          "fields": [ { "apiName": "Subject" } ]
+        },
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            { "apiName": "RelatedToId" },
+            { "apiName": "Status" },
+            { "apiName": "MessageDate" },
+            { "apiName": "HasAttachment" },
+            { "apiName": "IsExternallyVisible" },
+            { "apiName": "Incoming" },
+            { "apiName": "Is_Estimate__c" }
+          ]
+        },
+        {
+          "heading": "Address Information",
+          "columns": 2,
+          "fields": [
+            { "apiName": "FromAddress" },
+            { "apiName": "ToAddress" },
+            { "apiName": "FromName" },
+            { "apiName": "CcAddress" },
+            { "apiName": "BccAddress" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "blocks": [
+        {
+          "type": "relatedList",
+          "_comment": "Attachments — ContentDocumentLink rows whose LinkedEntityId is this EmailMessage (the generated estimate PDF).",
+          "object": "ContentDocumentLink",
+          "relationship": "LinkedEntityId",
+          "label": "Attachments",
+          "fields": [ "ContentDocumentId", "ShareType" ],
+          "emptyMessage": "No attachments."
+        }
+      ]
+    }
+  ]
+}

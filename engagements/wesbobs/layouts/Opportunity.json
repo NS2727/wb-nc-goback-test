@@ -1,0 +1,464 @@
+{
+  "recordType": "Default",
+  "path": {
+    "field": "StageName",
+    "excludeValues": []
+  },
+  "highlights": [
+    {
+      "apiName": "AccountId"
+    },
+    {
+      "apiName": "Amount"
+    },
+    {
+      "apiName": "CloseDate"
+    },
+    {
+      "apiName": "Type"
+    },
+    {
+      "apiName": "Project__c"
+    }
+  ],
+  "headerActions": [
+    {
+      "_comment": "C6/C23: Hidden for NC Opps (RecordTypeId in NC_Production/NC_Custom) — WO creation happens via Create-Work-Orders (C7 SpawnWorkOrdersModal), not this action.",
+      "label": "New Work Order",
+      "variant": "primary",
+      "handler": "customAction",
+      "name": "newWorkOrderFromOpp",
+      "showIfNot": "RecordTypeId in ('012000000000001','012000000000002')"
+    },
+    {
+      "_comment": "§1.6 regression — Create Quote is hidden on NC record types (RecordTypeId in NC_Production 012000000000001 / NC_Custom 012000000000002); NC bids are finalized from the Floor Plans tab Bid LWC. Anchored on RecordType (canonical SF pattern), not Type. Non-NC keep the classic opp-products Create Quote action.",
+      "label": "Create Quote",
+      "handler": "customAction",
+      "name": "createQuote",
+      "showIfNot": "RecordTypeId in ('012000000000001','012000000000002')"
+    },
+    {
+      "_comment": "T8.M Item D — Sync to Work Order. Only meaningful on Change Order Opps. C6/C23: hidden for NC (no WO sync for NC Opps). Screenflow gates internally on Work_Order__c + StageName=Closed Won.",
+      "label": "Sync to Work Order",
+      "handler": "customAction",
+      "name": "syncChangeOrderToWO",
+      "showIfNot": "RecordTypeId in ('012000000000001','012000000000002')"
+    },
+    {
+      "_comment": "R2-19 / CC-5 — NC Change Order. Deep-clones this Closed-Won NC opportunity + its floor plans into a NEW opportunity (Type set to 'Change Order'; record type preserved so the NC layout still applies; stage reset to New; Parent_Opportunity__c linked; files NOT copied). Visible only when the source opp is Closed Won and NC (NC_Production 012000000000001 / NC_Custom 012000000000002).",
+      "label": "Change Order",
+      "handler": "customAction",
+      "name": "createNcChangeOrder",
+      "showIf": "RecordTypeId in ('012000000000001','012000000000002') && StageName == 'Closed Won'"
+    },
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "blocks": [
+        {
+          "type": "section",
+          "_comment": "T8.H — Customer + Sales Numbers folded into a single Information section per Bobby. Keeps the page denser at a glance. Install Complexity + Bid Hours pulled up here per Bobby (Jun 2026); Bid Hours sits across from Amount in the 2-col grid.",
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "RecordTypeId"
+            },
+            {
+              "apiName": "Parent_Opportunity__c"
+            },
+            {
+              "apiName": "StageName"
+            },
+            {
+              "apiName": "AccountId"
+            },
+            {
+              "apiName": "ContactId"
+            },
+            {
+              "apiName": "Brand__c"
+            },
+            {
+              "apiName": "Department__c"
+            },
+            {
+              "apiName": "Type"
+            },
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "Inquiry_Type__c",
+              "showIf": "Department__c == 'New Construction'"
+            },
+            {
+              "apiName": "Bid_Hours__c"
+            },
+            {
+              "apiName": "Amount"
+            },
+            {
+              "apiName": "Install_Complexity__c"
+            },
+            {
+              "apiName": "CloseDate"
+            },
+            {
+              "apiName": "Probability"
+            },
+            {
+              "apiName": "LeadSource"
+            },
+            {
+              "blank": true
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "NC-only — switched from Type-based showIf to RecordType filter (T8.F) so it tracks the canonical SF record-type pattern. RT.DeveloperName must be NC_Production or NC_Custom. Moved directly below Information per Bobby (Jun 2026).",
+          "heading": "New Construction Details",
+          "columns": 2,
+          "recordTypes": [
+            "NC_Production",
+            "NC_Custom"
+          ],
+          "fields": [
+            {
+              "apiName": "Project__c"
+            },
+            {
+              "apiName": "Code_Year__c"
+            },
+            {
+              "apiName": "Plat__c"
+            },
+            {
+              "apiName": "Jurisdiction__c"
+            },
+            {
+              "apiName": "Estimated_Lot_Count__c"
+            },
+            {
+              "apiName": "Builder_Contact__c"
+            },
+            {
+              "apiName": "SharePoint_URL__c"
+            },
+            {
+              "apiName": "Payment_Terms__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "CC-2/CC-3 — NC billing % (Rough-In / Trim / Retention) + Wrap Insurance % on the Opportunity. Stamped from the builder account at create (Default_*_Billing_Pct__c / Wrap_Insurance_Pct__c) by opp-nc-bid-boilerplate.jsx and editable per job; the billing % push down to the spawned Work Orders. NC-only (NC_Production / NC_Custom).",
+          "heading": "Billing & Insurance",
+          "columns": 2,
+          "recordTypes": [
+            "NC_Production",
+            "NC_Custom"
+          ],
+          "fields": [
+            {
+              "apiName": "Rough_In_Billing_Pct__c"
+            },
+            {
+              "apiName": "Trim_Billing_Pct__c"
+            },
+            {
+              "apiName": "Retention_Billing_Pct__c"
+            },
+            {
+              "apiName": "Wrap_Insurance_Pct__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "T8.L Item L + T8.M — Change Order lineage. On a Change Order Opp, Parent_Opportunity__c links up to the original Opp that this CO derived from; Work_Order__c links across to the original WO this CO modifies. Both blank on regular Opps; populated by the desktop Change Order flow. Hidden on NC Opps (NC_Production / NC_Custom) per Bobby (Jun 2026) — Change Orders don't apply to New Construction.",
+          "heading": "Change Order",
+          "columns": 2,
+          "excludeRecordTypes": [
+            "NC_Production",
+            "NC_Custom"
+          ],
+          "fields": [
+            {
+              "apiName": "Parent_Opportunity__c",
+              "readOnly": true
+            },
+            {
+              "apiName": "Work_Order__c",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "T8.K.F — Deposit. Required Deposit % is editable; Deposit Amount is a Formula = pct × Amount (read-only). Both retail and NC. Trusted Builder accounts set Account.Default_Deposit_Pct__c=0 → Opp inherits 0 → Deposit Amount = $0.",
+          "heading": "Deposit",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Required_Deposit_Pct__c"
+            },
+            {
+              "apiName": "Deposit_Amount__c",
+              "readOnly": true
+            },
+            {
+              "apiName": "Deposit_Received_Date__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "R2-14/15/16 — Builder Discount. Apply Builder Discount is auto-checked; uncheck to exclude this opp. Applied Builder Discount % is resolved from the Account's builder discount (window-gated) by opp-builder-discount.jsx and is read-only.",
+          "heading": "Builder Discount",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Apply_Builder_Discount__c"
+            },
+            {
+              "apiName": "Applied_Builder_Discount_Pct__c",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "Description",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "blocks": [
+        {
+          "type": "relatedList",
+          "object": "OpportunityLineItem",
+          "relationship": "OpportunityId",
+          "label": "Products",
+          "fields": [
+            "Name",
+            "Quantity",
+            "UnitPrice",
+            "Discount",
+            "TotalPrice",
+            "ServiceDate"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            },
+            {
+              "label": "Remove",
+              "handler": "delete",
+              "danger": true,
+              "cascade": []
+            }
+          ],
+          "footer": [
+            {
+              "kind": "sum",
+              "field": "TotalPrice",
+              "label": "Total"
+            }
+          ],
+          "showNew": true,
+          "newActionLabel": "Add Products",
+          "newVariant": "primary",
+          "newHandler": "customAction",
+          "newActionName": "addProductsToOpp",
+          "emptyMessage": "No products on this Opportunity yet."
+        },
+        {
+          "type": "relatedList",
+          "_comment": "T8.H — Floor Plans related list is NC-only, anchored on RecordType (NC_Production / NC_Custom). Hidden on Retail / Commercial / Solar / Solutions Opps where the OFP→Bid Matrix flow doesn't apply.",
+          "showIf": "$parent.RecordTypeId in ('012000000000001','012000000000002')",
+          "object": "Opportunity_Floor_Plan__c",
+          "relationship": "Opportunity__c",
+          "label": "Opportunity Floor Plans",
+          "fields": [
+            "Name",
+            "Floor_Plan__c",
+            "Plan_Number__c",
+            "System_Size__c",
+            "Equipment_Subtotal__c",
+            "Total_Per_Lot__c",
+            "Status__c"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            },
+            {
+              "label": "Remove",
+              "handler": "customAction",
+              "name": "removeOfp",
+              "danger": true
+            }
+          ],
+          "showNew": true,
+          "newActionLabel": "Add Floor Plan",
+          "newHandler": "customAction",
+          "newActionName": "addOfp",
+          "newShowIf": "$parent.Type == 'Builder - Production' && $parentAccount.Type == 'Builder'",
+          "emptyMessage": {
+            "ifBuilderProd": "No floor plans on this Opportunity yet. Add one from the builder's catalog.",
+            "else": "No floor plans on this Opportunity. Custom / Retrofit opportunities build the quote from scratch in the 6-screen configurator."
+          }
+        },
+        {
+          "type": "relatedList",
+          "_comment": "6/11 review — Quotes hidden for NC record types (NC produces no Quote/QLI; bids live on the Floor Plans tab). Related lists only support showIf, and evalExpr has no 'not in' — hence the != pair.",
+          "showIf": "$parent.RecordTypeId != '012000000000001' && $parent.RecordTypeId != '012000000000002'",
+          "object": "Quote",
+          "relationship": "OpportunityId",
+          "label": "Quotes",
+          "fields": [
+            "Name",
+            "Version__c",
+            "Quote_Type__c",
+            "Status",
+            "GrandTotal"
+          ],
+          "showNew": true,
+          "newActionLabel": "New Quote",
+          "newVariant": "primary",
+          "newHandler": "customAction",
+          "newActionName": "createQuote",
+          "orderBy": [
+            {
+              "field": "Version__c",
+              "direction": "desc"
+            }
+          ]
+        },
+        {
+          "type": "relatedList",
+          "_comment": "6/11 review — Related Cases hidden for NC record types (cases don't ride on NC opportunities).",
+          "showIf": "$parent.RecordTypeId != '012000000000001' && $parent.RecordTypeId != '012000000000002'",
+          "object": "Case",
+          "relationship": "Opportunity_Id__c",
+          "label": "Related Cases",
+          "fields": [
+            "Name",
+            "Subject",
+            "Status",
+            "Priority",
+            "OwnerId"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "orderBy": [
+            {
+              "field": "CreatedDate",
+              "direction": "desc"
+            }
+          ],
+          "emptyMessage": "No cases linked to this opportunity."
+        },
+        {
+          "type": "relatedList",
+          "object": "WorkOrder",
+          "relationship": "Opportunity_Id__c",
+          "label": "Work Orders",
+          "fields": [
+            "WorkOrderNumber",
+            "Subject",
+            "Status",
+            "Priority",
+            "OwnerId"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "emptyMessage": "No work orders spawned from this opportunity yet."
+        },
+        {
+          "type": "relatedList",
+          "object": "Task",
+          "relationship": "WhatId",
+          "label": "Open Activities",
+          "fields": [
+            "Subject",
+            "Status",
+            "Priority",
+            "ActivityDate"
+          ],
+          "where": "Status != 'Completed'"
+        },
+        {
+          "type": "relatedList",
+          "_comment": "T8.I.H — Files via ContentDocumentLink, mirrors Case/WO Files lists.",
+          "object": "ContentDocumentLink",
+          "relationship": "LinkedEntityId",
+          "label": "Files",
+          "fields": [
+            "ContentDocumentId",
+            "ShareType",
+            "Visibility"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "emptyMessage": "No files attached to this opportunity."
+        }
+      ]
+    },
+    {
+      "_comment": "§1.0/§1.2 — NC-only Floor Plans tab hosting the Bid LWC. recordTypes gate (T8.E) shows it only for NC_Production / NC_Custom; non-NC Opportunities never see it. The component receives the Opportunity record + customActions via the slot contract. Ordered last per Bobby (Jun 2026).",
+      "id": "floorplans",
+      "label": "Floor Plans",
+      "recordTypes": [
+        "NC_Production",
+        "NC_Custom"
+      ],
+      "blocks": [
+        {
+          "type": "component",
+          "component": "FloorPlanBid",
+          "label": "New Construction Bid",
+          "salesforceEquivalent": "LWC"
+        }
+      ]
+    }
+  ]
+}

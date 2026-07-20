@@ -1,0 +1,168 @@
+{
+  "_comment": "Hand-curated POC-schema-shape supplements for things describeSObject genuinely missed in our Partner Org pull. Two reasons something lands here: (a) the object is a metadata type the REST describe doesn't expose by default (Skill in some org configurations), or (b) the auth user's FLS hid universal standard fields like DoNotCall / HasOptedOut* family from the describe output. Sourced from the Salesforce SObject Reference (Spring '26).",
+  "_sources": [
+    "https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_skill.htm",
+    "https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_contact.htm",
+    "https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_lead.htm",
+    "https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_workorder.htm",
+    "https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_opportunity.htm"
+  ],
+  "objects": {
+    "_comment_objects": "Skill was previously hand-curated here; now captured via the FSL targeted describe (scripts/object-describes-fsl.json) after the user assigned Field Service Admin Permissions to a System Administrator. Add net-new objects here only when describe genuinely can't return them."
+  },
+  "fieldSupplements": {
+    "Contact": {
+      "DoNotCall": {
+        "apiName": "DoNotCall",
+        "label": "Do Not Call",
+        "type": "Checkbox",
+        "standard": true,
+        "defaultValue": false,
+        "inlineHelpText": "If true, the contact has asked not to be called."
+      },
+      "HasOptedOutOfEmail": {
+        "apiName": "HasOptedOutOfEmail",
+        "label": "Email Opt Out",
+        "type": "Checkbox",
+        "standard": true,
+        "defaultValue": false
+      },
+      "HasOptedOutOfFax": {
+        "apiName": "HasOptedOutOfFax",
+        "label": "Fax Opt Out",
+        "type": "Checkbox",
+        "standard": true,
+        "defaultValue": false
+      }
+    },
+    "Lead": {
+      "DoNotCall": {
+        "apiName": "DoNotCall",
+        "label": "Do Not Call",
+        "type": "Checkbox",
+        "standard": true,
+        "defaultValue": false
+      },
+      "HasOptedOutOfCall": {
+        "apiName": "HasOptedOutOfCall",
+        "label": "Call Opt Out",
+        "type": "Checkbox",
+        "standard": true,
+        "defaultValue": false
+      },
+      "HasOptedOutOfEmail": {
+        "apiName": "HasOptedOutOfEmail",
+        "label": "Email Opt Out",
+        "type": "Checkbox",
+        "standard": true,
+        "defaultValue": false
+      },
+      "HasOptedOutOfFax": {
+        "apiName": "HasOptedOutOfFax",
+        "label": "Fax Opt Out",
+        "type": "Checkbox",
+        "standard": true,
+        "defaultValue": false
+      },
+      "HasOptedOutOfMail": {
+        "apiName": "HasOptedOutOfMail",
+        "label": "Mail Opt Out",
+        "type": "Checkbox",
+        "standard": true,
+        "defaultValue": false
+      },
+      "HasOptedOutOfText": {
+        "apiName": "HasOptedOutOfText",
+        "label": "Text Opt Out",
+        "type": "Checkbox",
+        "standard": true,
+        "defaultValue": false
+      },
+      "GenderIdentity": {
+        "apiName": "GenderIdentity",
+        "label": "Gender Identity",
+        "type": "Picklist",
+        "standard": true,
+        "picklistValues": [
+          {
+            "fullName": "Female",
+            "label": "Female"
+          },
+          {
+            "fullName": "Male",
+            "label": "Male"
+          },
+          {
+            "fullName": "Non-Binary",
+            "label": "Non-Binary"
+          },
+          {
+            "fullName": "Prefer not to say",
+            "label": "Prefer not to say"
+          }
+        ]
+      },
+      "Pronouns": {
+        "apiName": "Pronouns",
+        "label": "Pronouns",
+        "type": "Picklist",
+        "standard": true,
+        "picklistValues": [
+          {
+            "fullName": "She/Her",
+            "label": "She/Her"
+          },
+          {
+            "fullName": "He/Him",
+            "label": "He/Him"
+          },
+          {
+            "fullName": "They/Them",
+            "label": "They/Them"
+          }
+        ]
+      },
+      "LastTransferDate": {
+        "apiName": "LastTransferDate",
+        "label": "Last Transfer Date",
+        "type": "Date",
+        "standard": true,
+        "inlineHelpText": "Date when ownership was last reassigned."
+      }
+    },
+    "WorkOrder": {
+      "RecordTypeId": {
+        "apiName": "RecordTypeId",
+        "label": "Record Type ID",
+        "type": "Lookup",
+        "referenceTo": "RecordType",
+        "relationshipName": "RecordType",
+        "deleteConstraint": "SetNull",
+        "standard": true,
+        "inlineHelpText": "Salesforce Record Type \u2014 gates layout, picklist subsets, business process."
+      }
+    },
+    "Opportunity": {
+      "RecordTypeId": {
+        "apiName": "RecordTypeId",
+        "label": "Record Type ID",
+        "type": "Lookup",
+        "referenceTo": "RecordType",
+        "relationshipName": "RecordType",
+        "deleteConstraint": "SetNull",
+        "standard": true
+      }
+    },
+    "Asset": {
+      "OwnerId": {
+        "apiName": "OwnerId",
+        "label": "Owner ID",
+        "type": "Lookup",
+        "referenceTo": "User",
+        "relationshipName": "Owner",
+        "deleteConstraint": "SetNull",
+        "standard": true
+      }
+    }
+  }
+}

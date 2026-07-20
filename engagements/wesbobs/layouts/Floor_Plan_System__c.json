@@ -1,0 +1,191 @@
+{
+  "_comment": "Template-side mirror of Opp_FP_System__c.json — same organized sections (System / Component Products / Equipment Specifics / AHRI Match) so a Floor Plan System reads with the same level of detail as an Opportunity Floor Plan System. No System Options related list: the template has no per-system option child object.",
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Floor_Plan__c"
+    },
+    {
+      "apiName": "Tonnage__c"
+    },
+    {
+      "apiName": "Fuel_Source__c"
+    },
+    {
+      "apiName": "Equipment_Brand__c"
+    },
+    {
+      "apiName": "Line_Total__c"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "blocks": [
+        {
+          "type": "section",
+          "heading": "System",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "Floor_Plan__c"
+            },
+            {
+              "apiName": "System_Number__c"
+            },
+            {
+              "apiName": "Tonnage__c"
+            },
+            {
+              "apiName": "Air_Handler_Location__c"
+            },
+            {
+              "apiName": "Air_Handler_Location_Custom__c"
+            },
+            {
+              "apiName": "Fuel_Source__c"
+            },
+            {
+              "apiName": "Equipment_Brand__c"
+            },
+            {
+              "apiName": "Equipment_Type__c"
+            },
+            {
+              "apiName": "Qty__c"
+            },
+            {
+              "apiName": "Equip_Markup_Pct__c"
+            },
+            {
+              "apiName": "Labor_Markup_Pct__c"
+            },
+            {
+              "apiName": "Line_Total__c",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "_comment": "Components live on the selected equipment bundle (Bundle_Component__c junction) — surfaced as a related list off the Selected Equipment bundle (via Equipment_Selection__c) rather than blank per-system lookup fields.",
+          "type": "relatedList",
+          "object": "Bundle_Component__c",
+          "relationship": "Bundle_Product__c",
+          "via": "Equipment_Selection__c",
+          "label": "Bundle Components",
+          "fields": [
+            "Component_Product__c",
+            "Component_Role__c",
+            "Quantity__c"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "emptyMessage": "No bundle components — the selected equipment has no mapped components, or no equipment is selected yet."
+        },
+        {
+          "_comment": "Build C/C-4: Equipment Specifics now leads with Selected Equipment (moved down from the System section, atop its exploded components — Bobby), uses the Product2 LOOKUP fields (asset-worthy → WOLIs), drops Filter & Thermostat (not equipment), and adds the ductless head lookups (1-5) + locations. Lockstep mirror of Opp_FP_System__c.json.",
+          "type": "section",
+          "heading": "Equipment Specifics",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Equipment_Selection__c"
+            },
+            {
+              "apiName": "Outdoor_Unit_Product__c"
+            },
+            {
+              "apiName": "Air_Handler_Product__c"
+            },
+            {
+              "apiName": "Coil_Product__c"
+            },
+            {
+              "apiName": "Furnace_Product__c"
+            },
+            {
+              "apiName": "Strip_Heat_Product__c"
+            },
+            {
+              "apiName": "Supply_Return_Ratio__c"
+            },
+            {
+              "apiName": "Ductless_Head_Count__c"
+            },
+            {
+              "apiName": "Head_1_Product__c"
+            },
+            {
+              "apiName": "Head_1_Location__c"
+            },
+            {
+              "apiName": "Head_2_Product__c"
+            },
+            {
+              "apiName": "Head_2_Location__c"
+            },
+            {
+              "apiName": "Head_3_Product__c"
+            },
+            {
+              "apiName": "Head_3_Location__c"
+            },
+            {
+              "apiName": "Head_4_Product__c"
+            },
+            {
+              "apiName": "Head_4_Location__c"
+            },
+            {
+              "apiName": "Head_5_Product__c"
+            },
+            {
+              "apiName": "Head_5_Location__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "AHRI Match",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "AHRI_Ref__c"
+            },
+            {
+              "apiName": "AHRI_Verified__c"
+            },
+            {
+              "apiName": "SEER2__c"
+            },
+            {
+              "apiName": "EER2__c"
+            },
+            {
+              "apiName": "HSPF2__c"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `RecordsetFilterCriteriaRule-Recordset Filter Criteria Rule Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "RecordsetFilterCriteriaId"
+            },
+            {
+              "apiName": "Type"
+            },
+            {
+              "apiName": "CriteriaField"
+            },
+            {
+              "apiName": "NextOccurrenceField"
+            },
+            {
+              "apiName": "Operator"
+            },
+            {
+              "apiName": "Value"
+            },
+            {
+              "apiName": "Frequency"
+            },
+            {
+              "apiName": "FirstOccurrence"
+            },
+            {
+              "apiName": "LastOccurrence"
+            },
+            {
+              "apiName": "RecordsetFilterCriteriaRuleNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "Index"
+            },
+            {
+              "apiName": "UsageRateField"
+            },
+            {
+              "apiName": "UsageRateUnit"
+            }
+          ]
+        },
+        {
+          "heading": "SystemInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedDate",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

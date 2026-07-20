@@ -1,0 +1,65 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `CalculationProcedureVariable-Calculation Procedure Variable Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "CalculationProcedureVersionId"
+            },
+            {
+              "apiName": "DataType"
+            },
+            {
+              "apiName": "DisplayName"
+            },
+            {
+              "apiName": "UiDisplayOrder"
+            },
+            {
+              "apiName": "CalculationMatrixName"
+            },
+            {
+              "apiName": "DefaultValue"
+            },
+            {
+              "apiName": "IsEditable"
+            },
+            {
+              "apiName": "Precision"
+            },
+            {
+              "apiName": "IsUserDefined"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

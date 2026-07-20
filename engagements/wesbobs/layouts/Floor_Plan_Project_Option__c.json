@@ -1,0 +1,82 @@
+{
+  "_comment": "Template-side mirror of Opp_FP_Project_Option__c.json.",
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Floor_Plan__c"
+    },
+    {
+      "apiName": "Option_Group__c"
+    },
+    {
+      "apiName": "Qty__c"
+    },
+    {
+      "apiName": "Unit_Price__c"
+    },
+    {
+      "apiName": "Line_Total__c"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "blocks": [
+        {
+          "type": "section",
+          "heading": "Project Option",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "Floor_Plan__c"
+            },
+            {
+              "apiName": "Option_Group__c"
+            },
+            {
+              "apiName": "Item__c"
+            },
+            {
+              "apiName": "Qty__c"
+            },
+            {
+              "apiName": "Pricing_Type__c"
+            },
+            {
+              "apiName": "Unit_Price__c"
+            },
+            {
+              "apiName": "Line_Total__c",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "Note",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Note__c"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

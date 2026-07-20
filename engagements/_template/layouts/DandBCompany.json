@@ -1,0 +1,299 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `DandBCompany-D%26B Company Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "DandBDescription",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        },
+        {
+          "heading": "DandBPrimary",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "URL"
+            },
+            {
+              "apiName": "Address"
+            },
+            {
+              "apiName": "MailingAddress"
+            },
+            {
+              "apiName": "Phone"
+            },
+            {
+              "apiName": "Fax"
+            },
+            {
+              "apiName": "CountryAccessCode"
+            },
+            {
+              "apiName": "YearStarted"
+            },
+            {
+              "apiName": "SalesVolume"
+            },
+            {
+              "apiName": "SalesVolumeReliability"
+            },
+            {
+              "apiName": "CurrencyCode"
+            },
+            {
+              "apiName": "LocationStatus"
+            },
+            {
+              "apiName": "PublicIndicator"
+            },
+            {
+              "apiName": "OutOfBusiness"
+            },
+            {
+              "apiName": "StockExchange"
+            },
+            {
+              "apiName": "StockSymbol"
+            },
+            {
+              "apiName": "FipsMsaCode"
+            },
+            {
+              "apiName": "FipsMsaDesc"
+            },
+            {
+              "apiName": "TradeStyle1"
+            },
+            {
+              "apiName": "DunsNumber"
+            },
+            {
+              "apiName": "PrimarySic"
+            },
+            {
+              "apiName": "PrimarySicDesc"
+            },
+            {
+              "apiName": "PrimaryNaics"
+            },
+            {
+              "apiName": "PrimaryNaicsDesc"
+            },
+            {
+              "apiName": "Longitude"
+            },
+            {
+              "apiName": "Latitude"
+            }
+          ]
+        },
+        {
+          "heading": "DandBAdditionaClassification",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "SecondSic"
+            },
+            {
+              "apiName": "SecondSicDesc"
+            },
+            {
+              "apiName": "ThirdSic"
+            },
+            {
+              "apiName": "ThirdSicDesc"
+            },
+            {
+              "apiName": "FourthSic"
+            },
+            {
+              "apiName": "FourthSicDesc"
+            },
+            {
+              "apiName": "FifthSic"
+            },
+            {
+              "apiName": "FifthSicDesc"
+            },
+            {
+              "apiName": "SixthSic"
+            },
+            {
+              "apiName": "SixthSicDesc"
+            },
+            {
+              "apiName": "SecondNaics"
+            },
+            {
+              "apiName": "SecondNaicsDesc"
+            },
+            {
+              "apiName": "ThirdNaics"
+            },
+            {
+              "apiName": "ThirdNaicsDesc"
+            },
+            {
+              "apiName": "FourthNaics"
+            },
+            {
+              "apiName": "FourthNaicsDesc"
+            },
+            {
+              "apiName": "FifthNaics"
+            },
+            {
+              "apiName": "FifthNaicsDesc"
+            },
+            {
+              "apiName": "SixthNaics"
+            },
+            {
+              "apiName": "SixthNaicsDesc"
+            }
+          ]
+        },
+        {
+          "heading": "DandBFirmographic",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "EmployeesTotal"
+            },
+            {
+              "apiName": "EmployeesTotalReliability"
+            },
+            {
+              "apiName": "EmployeesHere"
+            },
+            {
+              "apiName": "EmployeesHereReliability"
+            },
+            {
+              "apiName": "FamilyMembers"
+            },
+            {
+              "apiName": "GlobalUltimateTotalEmployees"
+            },
+            {
+              "apiName": "LegalStatus"
+            },
+            {
+              "apiName": "Subsidiary"
+            },
+            {
+              "apiName": "ImportExportAgent"
+            },
+            {
+              "apiName": "SmallBusiness"
+            },
+            {
+              "apiName": "WomenOwned"
+            },
+            {
+              "apiName": "MinorityOwned"
+            },
+            {
+              "apiName": "OwnOrRent"
+            },
+            {
+              "apiName": "UsTaxId"
+            },
+            {
+              "apiName": "NationalId"
+            },
+            {
+              "apiName": "NationalIdType"
+            },
+            {
+              "apiName": "GeoCodeAccuracy"
+            },
+            {
+              "apiName": "MarketingPreScreen"
+            },
+            {
+              "apiName": "TradeStyle2"
+            },
+            {
+              "apiName": "TradeStyle3"
+            },
+            {
+              "apiName": "TradeStyle4"
+            },
+            {
+              "apiName": "TradeStyle5"
+            },
+            {
+              "apiName": "MarketingSegmentationCluster"
+            }
+          ]
+        },
+        {
+          "heading": "DandBAdditionalParentCompany",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "GlobalUltimateBusinessName"
+            },
+            {
+              "apiName": "GlobalUltimateDunsNumber"
+            },
+            {
+              "apiName": "ParentOrHqBusinessName"
+            },
+            {
+              "apiName": "ParentOrHqDunsNumber"
+            },
+            {
+              "apiName": "DomesticUltimateBusinessName"
+            },
+            {
+              "apiName": "DomesticUltimateDunsNumber"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "Account",
+          "columns": [
+            "Name",
+            "Site",
+            "Address1State",
+            "Phone1",
+            "Type",
+            "Users.alias"
+          ]
+        }
+      ]
+    }
+  ]
+}

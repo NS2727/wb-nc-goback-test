@@ -1,0 +1,128 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `MaintenanceWorkRule-Maintenance Work Rule Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Description",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Title"
+            },
+            {
+              "apiName": "Type"
+            }
+          ]
+        },
+        {
+          "heading": "General Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name",
+              "readOnly": true
+            },
+            {
+              "apiName": "WorkTypeId"
+            },
+            {
+              "apiName": "ParentMaintenanceRecordId"
+            },
+            {
+              "apiName": "ParentMaintenancePlanId"
+            }
+          ]
+        },
+        {
+          "heading": "Work Order Generation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "SortOrder"
+            },
+            {
+              "apiName": "NextSuggestedMaintenanceDate"
+            }
+          ]
+        },
+        {
+          "heading": "Criteria Definition",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "RecordsetFilterCriteriaId"
+            }
+          ]
+        },
+        {
+          "heading": "RecurrencePattern",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "RecurrencePattern"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "WorkOrders",
+          "columns": [
+            "Name",
+            "Asset",
+            "Status",
+            "SuggestedMaintenanceDate"
+          ]
+        },
+        {
+          "object": "WorkOrderLineItems",
+          "columns": [
+            "Name",
+            "WorkOrder",
+            "Asset",
+            "Status",
+            "WorkType",
+            "SuggestedMaintenanceDate"
+          ]
+        },
+        {
+          "object": "EntityHistory"
+        }
+      ]
+    }
+  ]
+}

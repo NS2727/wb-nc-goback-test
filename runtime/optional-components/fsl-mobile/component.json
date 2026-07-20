@@ -1,0 +1,53 @@
+{
+  "id": "fsl-mobile",
+  "label": "Field Service Mobile",
+  "icon": "🔧",
+  "category": "Mobile shells",
+  "description": "Phone-form-factor Field Service experience. Schedule home, Work Order record screen (Overview tab), Actions drawer with En Route / Check In / Check Out, and bottom-nav stubs for Inventory / Notifications / Profile. Mirrors the FSL Mobile app navigation pattern. Extend by adding engagement-specific flows (status update, change orders, quoting) as additional components.",
+  "files": [
+    {
+      "src": "FieldServiceMobileApp.jsx",
+      "dest": "components/FieldServiceMobileApp.jsx"
+    }
+  ],
+  "manifestPatch": {
+    "components": {
+      "FieldServiceMobileApp": "components/FieldServiceMobileApp.jsx"
+    },
+    "shells": {
+      "mobile-field": "FieldServiceMobileApp"
+    }
+  },
+  "requiresObjects": [
+    "WorkOrder",
+    "WorkOrderLineItem",
+    "ServiceAppointment",
+    "ServiceTerritory",
+    "ServiceResource",
+    "AssignedResource",
+    "Account",
+    "Contact",
+    "User"
+  ],
+  "addedFields": [
+    {
+      "object": "ServiceAppointment",
+      "field": "EnRouteStartTime__c",
+      "type": "DateTime",
+      "label": "En Route Start Time",
+      "note": "Stamped by the FSL Mobile Actions drawer when the tech taps En Route. Add this to your engagement's schema if you want the timestamp to persist."
+    },
+    {
+      "object": "ServiceAppointment",
+      "field": "CheckInTime__c",
+      "type": "DateTime",
+      "label": "Check-In Time"
+    },
+    {
+      "object": "ServiceAppointment",
+      "field": "CheckOutTime__c",
+      "type": "DateTime",
+      "label": "Check-Out Time"
+    }
+  ]
+}

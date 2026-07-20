@@ -1,0 +1,6 @@
+{
+  "_comment": "Static index of engagement slugs. The static-site runtime can't enumerate directories, so this file is the source of truth for which engagements exist. The Schema Picker auto-updates it on new-engagement scaffold. Hand-edit when an engagement is renamed or removed.",
+  "engagements": [
+    "wesbobs"
+  ]
+}

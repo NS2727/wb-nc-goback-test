@@ -1,0 +1,66 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "StartDateTime"
+    },
+    {
+      "apiName": "Location"
+    },
+    {
+      "apiName": "OwnerId"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Event Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Subject"
+            },
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "StartDateTime"
+            },
+            {
+              "apiName": "EndDateTime"
+            },
+            {
+              "apiName": "Location"
+            },
+            {
+              "apiName": "WhatId"
+            }
+          ]
+        },
+        {
+          "heading": "Description",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

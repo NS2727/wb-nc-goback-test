@@ -1,0 +1,106 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `AssetAction-Asset Action Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CategoryEnum"
+            },
+            {
+              "apiName": "AssetId"
+            },
+            {
+              "apiName": "AssetActionNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "Category",
+              "readOnly": true
+            },
+            {
+              "apiName": "Type"
+            },
+            {
+              "apiName": "Amount"
+            },
+            {
+              "apiName": "ActionDate"
+            },
+            {
+              "apiName": "AdjustmentAmountChange",
+              "readOnly": true
+            },
+            {
+              "apiName": "ProductAmountChange",
+              "readOnly": true
+            },
+            {
+              "apiName": "ActualTaxChange",
+              "readOnly": true
+            },
+            {
+              "apiName": "EstimatedTaxChange",
+              "readOnly": true
+            },
+            {
+              "apiName": "MrrChange"
+            },
+            {
+              "apiName": "QuantityChange"
+            },
+            {
+              "apiName": "SubtotalChange",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "SystemInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedDate",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

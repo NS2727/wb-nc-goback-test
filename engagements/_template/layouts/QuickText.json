@@ -1,0 +1,50 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `QuickText-Quick Text Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Details",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "Message"
+            },
+            {
+              "apiName": "Category"
+            },
+            {
+              "apiName": "Channel"
+            },
+            {
+              "apiName": "IsInsertable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

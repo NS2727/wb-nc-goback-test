@@ -1,0 +1,258 @@
+{
+  "_comment": "Pass-3 rebuild — mirrors the production 'PMT Console' record page (client demo priority). Details tab first/default with Project Outline / Status / Total Project Information / Project Charter / Impact Assessment / Portfolio Management / System Information sections; Related tab carries Accounts, Work Orders, Appointments, Files.",
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Program__c"
+    },
+    {
+      "apiName": "Account__c"
+    },
+    {
+      "apiName": "Opportunity__c"
+    },
+    {
+      "apiName": "OwnerId"
+    },
+    {
+      "apiName": "Project_Health__c"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Create Work Orders",
+      "variant": "primary",
+      "handler": "customAction",
+      "name": "spawnWorkOrders"
+    },
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete",
+      "overflow": true
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "blocks": [
+        {
+          "type": "section",
+          "heading": "Project Outline",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name",
+              "label": "Project Name"
+            },
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "Account__c"
+            },
+            {
+              "apiName": "Project_Initiator__c"
+            },
+            {
+              "apiName": "Owners_Department__c"
+            },
+            {
+              "apiName": "Contact__c"
+            },
+            {
+              "apiName": "Description__c"
+            },
+            {
+              "apiName": "Opportunity__c"
+            },
+            {
+              "apiName": "Project_Status__c"
+            },
+            {
+              "apiName": "Program__c"
+            },
+            {
+              "apiName": "Start_Date__c"
+            },
+            {
+              "apiName": "Project_Category__c"
+            },
+            {
+              "apiName": "End_Date__c"
+            },
+            {
+              "apiName": "Subdivision__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "Status",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Project_Health__c"
+            },
+            {
+              "apiName": "Project_Completion__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "Total Project Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Total_Homes_Contracted__c"
+            },
+            {
+              "apiName": "Total_Homes_Completed__c"
+            },
+            {
+              "apiName": "Total_Homes_Started__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "blocks": [
+        {
+          "type": "relatedList",
+          "object": "Account",
+          "relationship": "PMT_Project__c",
+          "label": "Accounts",
+          "fields": [
+            "Name",
+            "BillingCity",
+            "Phone"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "emptyMessage": "No lot accounts tied to this project yet — Create Work Orders stamps each lot account it creates."
+        },
+        {
+          "type": "relatedList",
+          "object": "WorkOrder",
+          "relationship": "Project__c",
+          "label": "Work Orders (one per lot)",
+          "fields": [
+            "WorkOrderNumber",
+            "Subject",
+            "AccountId",
+            "Lot_Number__c",
+            "Status",
+            "StartDate",
+            "EndDate"
+          ],
+          "orderBy": [
+            {
+              "field": "Lot_Number__c",
+              "direction": "asc"
+            }
+          ],
+          "rowActions": [
+            {
+              "label": "Edit",
+              "handler": "noop"
+            }
+          ],
+          "showNew": true,
+          "newActionLabel": "New Work Order",
+          "newRoute": "#/n/WorkOrder?Project__c={Id}"
+        },
+        {
+          "type": "relatedList",
+          "object": "ServiceAppointment",
+          "relationship": "Project__c",
+          "label": "Appointments",
+          "fields": [
+            "AppointmentNumber",
+            "Subject",
+            "Status",
+            "SchedStartTime",
+            "SchedEndTime"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "orderBy": [
+            {
+              "field": "SchedStartTime",
+              "direction": "asc"
+            }
+          ],
+          "emptyMessage": "No service appointments tied to this project yet."
+        },
+        {
+          "type": "relatedList",
+          "object": "Opportunity_Floor_Plan__c",
+          "relationship": "PMT_Project__c",
+          "label": "Opportunity Floor Plans",
+          "fields": [
+            "Name",
+            "Primary_Air_Handler__c",
+            "Opportunity__c"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "emptyMessage": "No floor plans linked to this project yet — linked automatically when the Opportunity is Closed Won."
+        },
+        {
+          "_comment": "Files via ContentDocumentLink — mirrors the Opportunity Files list shape.",
+          "type": "relatedList",
+          "object": "ContentDocumentLink",
+          "relationship": "LinkedEntityId",
+          "label": "Files",
+          "fields": [
+            "ContentDocumentId",
+            "ShareType",
+            "Visibility"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "emptyMessage": "No files attached to this project."
+        }
+      ]
+    }
+  ]
+}

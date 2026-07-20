@@ -1,0 +1,27 @@
+{
+  "slug": "REPLACE-ME",
+  "displayName": "REPLACE ME",
+  "client": "REPLACE ME",
+  "industry": "REPLACE ME",
+  "seedVersion": 1,
+  "runtimeVersion": "0.1.x",
+  "defaultProfile": "System_Administrator",
+  "activeModules": {
+    "schema": true,
+    "seed": true,
+    "layouts": true,
+    "flows": false,
+    "automations": false,
+    "permissions": false
+  },
+  "components": {},
+  "apps": {
+    "Console": {
+      "label": "Console",
+      "navItems": [],
+      "customNavItems": []
+    }
+  },
+  "defaultApp": "Console",
+  "description": "One-sentence summary of what this POC demonstrates."
+}

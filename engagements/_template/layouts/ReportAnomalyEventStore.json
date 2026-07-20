@@ -1,0 +1,83 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `ReportAnomalyEventStore-Report Anomaly Event Store Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Event Details",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "ReportAnomalyEventNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "EventDate"
+            },
+            {
+              "apiName": "EventIdentifier"
+            },
+            {
+              "apiName": "Score"
+            },
+            {
+              "apiName": "Report"
+            },
+            {
+              "apiName": "Summary"
+            }
+          ]
+        },
+        {
+          "heading": "Event Data",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "SecurityEventData"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "UserId"
+            },
+            {
+              "apiName": "SourceIp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "RelatedFeedback",
+          "columns": [
+            "Name",
+            "Response"
+          ]
+        }
+      ]
+    }
+  ]
+}

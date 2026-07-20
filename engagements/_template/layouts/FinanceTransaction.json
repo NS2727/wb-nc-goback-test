@@ -1,0 +1,222 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `FinanceTransaction-Finance Transaction Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Details",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "AccountId"
+            },
+            {
+              "apiName": "LegalEntityId"
+            },
+            {
+              "apiName": "ReferenceEntityId"
+            },
+            {
+              "apiName": "ParentReferenceEntityId"
+            },
+            {
+              "apiName": "ReferenceEntityType"
+            },
+            {
+              "apiName": "OriginalReferenceEntityType",
+              "readOnly": true
+            },
+            {
+              "apiName": "EventAction"
+            },
+            {
+              "apiName": "OriginalEventAction",
+              "readOnly": true
+            },
+            {
+              "apiName": "EventType"
+            },
+            {
+              "apiName": "OriginalEventType",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "AmountInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "TotalAmountWithTax"
+            },
+            {
+              "apiName": "ResultingBalance"
+            },
+            {
+              "apiName": "ChargeAmount"
+            },
+            {
+              "apiName": "AdjustmentAmount"
+            },
+            {
+              "apiName": "Subtotal"
+            },
+            {
+              "apiName": "TaxAmount"
+            },
+            {
+              "apiName": "ImpactAmount"
+            }
+          ]
+        },
+        {
+          "heading": "DateInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "TransactionDate"
+            },
+            {
+              "apiName": "EffectiveDate"
+            },
+            {
+              "apiName": "DueDate"
+            }
+          ]
+        },
+        {
+          "heading": "Allocations",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "SourceEntityId"
+            },
+            {
+              "apiName": "DestinationEntityId"
+            }
+          ]
+        },
+        {
+          "heading": "GlInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "OriginalDebitGlAccountName",
+              "readOnly": true
+            },
+            {
+              "apiName": "OriginalDebitGlAccountNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "OriginalCreditGlAccountName",
+              "readOnly": true
+            },
+            {
+              "apiName": "OriginalCreditGlAccountNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "OriginalGlTreatmentName",
+              "readOnly": true
+            },
+            {
+              "apiName": "OriginalGlRuleName",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "FinancePeriodInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "OriginalFinancePeriodName",
+              "readOnly": true
+            },
+            {
+              "apiName": "OriginalFinancePeriodStatus",
+              "readOnly": true
+            },
+            {
+              "apiName": "OriginalFinancePeriodStartDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "OriginalFinancePeriodEndDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "OriginalFinanceBookName",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "FinanceSystemIntegrationInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "FinanceSystemName"
+            },
+            {
+              "apiName": "FinanceSystemTransactionNumber"
+            },
+            {
+              "apiName": "FinanceSystemIntegrationMode"
+            },
+            {
+              "apiName": "FinanceSystemIntegrationStatus"
+            }
+          ]
+        },
+        {
+          "heading": "SystemInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreationMode",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

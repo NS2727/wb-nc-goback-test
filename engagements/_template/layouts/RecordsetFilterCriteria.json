@@ -1,0 +1,97 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `RecordsetFilterCriteria-Recordset Filter Criteria Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "IsActive"
+            },
+            {
+              "apiName": "SourceObject"
+            },
+            {
+              "apiName": "FilteredObject"
+            },
+            {
+              "apiName": "Description"
+            },
+            {
+              "apiName": "LogicalOperator"
+            },
+            {
+              "apiName": "CustomLogic"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedDate",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "RecordsetFilterCriteriaRules",
+          "columns": [
+            "Name"
+          ]
+        },
+        {
+          "object": "EntityHistory"
+        },
+        {
+          "object": "RecordsetFltrCritMonitors",
+          "columns": [
+            "Name",
+            "RecordsetFilterCriteria",
+            "Asset",
+            "IsWithinThreshold"
+          ]
+        }
+      ]
+    }
+  ]
+}

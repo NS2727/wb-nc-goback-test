@@ -1,0 +1,75 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Product2Id"
+    },
+    {
+      "apiName": "Pricebook2Id"
+    },
+    {
+      "apiName": "UnitPrice"
+    },
+    {
+      "apiName": "IsActive"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Pricebook Entry",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name",
+              "readOnly": true
+            },
+            {
+              "apiName": "Product2Id"
+            },
+            {
+              "apiName": "Pricebook2Id"
+            },
+            {
+              "apiName": "UnitPrice"
+            },
+            {
+              "apiName": "IsActive"
+            },
+            {
+              "apiName": "UseStandardPrice"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedDate",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `WarrantyTerm-Warranty Term Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "WarrantyTermName"
+            },
+            {
+              "apiName": "IsActive"
+            },
+            {
+              "apiName": "WarrantyDuration"
+            },
+            {
+              "apiName": "EffectiveStartDate"
+            },
+            {
+              "apiName": "WarrantyUnitOfTime"
+            },
+            {
+              "apiName": "Pricebook2Id"
+            }
+          ]
+        },
+        {
+          "heading": "Description",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Description"
+            },
+            {
+              "apiName": "Code"
+            },
+            {
+              "apiName": "WarrantyType"
+            },
+            {
+              "apiName": "Exclusions"
+            },
+            {
+              "apiName": "ExchangeType"
+            },
+            {
+              "apiName": "IsTransferable"
+            }
+          ]
+        },
+        {
+          "heading": "Coverage",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "LaborCovered"
+            },
+            {
+              "apiName": "LaborCoveredDuration"
+            },
+            {
+              "apiName": "PartsCovered"
+            },
+            {
+              "apiName": "PartsCoveredDuration"
+            },
+            {
+              "apiName": "ExpensesCovered"
+            },
+            {
+              "apiName": "ExpensesCoveredDuration"
+            },
+            {
+              "apiName": "LaborCoveredUnitOfTime"
+            },
+            {
+              "apiName": "PartsCoveredUnitOfTime"
+            },
+            {
+              "apiName": "ExpensesCoveredUnitOfTime"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "ProductWarrantyTerm",
+          "columns": [
+            "Name",
+            "CoveredProductFamily",
+            "CoveredProduct"
+          ]
+        },
+        {
+          "object": "AssetWarranties",
+          "columns": [
+            "Name",
+            "Asset"
+          ]
+        },
+        {
+          "object": "ProcessHistory",
+          "columns": [
+            "CreatedDate",
+            "StepStatus",
+            "OriginalActor",
+            "Actor",
+            "Comments"
+          ]
+        },
+        {
+          "object": "EntityHistory"
+        },
+        {
+          "object": "DocumentChecklistItem",
+          "columns": [
+            "Name",
+            "DocumentType",
+            "Status",
+            "CreatedDate"
+          ]
+        }
+      ]
+    }
+  ]
+}

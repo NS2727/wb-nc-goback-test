@@ -1,0 +1,177 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `Payment-Payment Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "PaymentNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "AccountId"
+            },
+            {
+              "apiName": "Type"
+            },
+            {
+              "apiName": "Amount"
+            },
+            {
+              "apiName": "PaymentGroupId"
+            },
+            {
+              "apiName": "PaymentAuthorizationId"
+            },
+            {
+              "apiName": "EffectiveDate"
+            },
+            {
+              "apiName": "PaymentMethodId"
+            },
+            {
+              "apiName": "Comments"
+            },
+            {
+              "apiName": "ProcessingMode"
+            },
+            {
+              "apiName": "TotalRefundUnapplied",
+              "readOnly": true
+            },
+            {
+              "apiName": "Balance",
+              "readOnly": true
+            },
+            {
+              "apiName": "NetRefundApplied",
+              "readOnly": true
+            },
+            {
+              "apiName": "TotalRefundApplied",
+              "readOnly": true
+            },
+            {
+              "apiName": "Date"
+            }
+          ]
+        },
+        {
+          "heading": "AdditionalInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "ImpactAmount",
+              "readOnly": true
+            },
+            {
+              "apiName": "CancellationEffectiveDate"
+            },
+            {
+              "apiName": "CancellationDate"
+            },
+            {
+              "apiName": "SfResultCode"
+            },
+            {
+              "apiName": "CancellationSfResultCode"
+            }
+          ]
+        },
+        {
+          "heading": "GatewayDetails",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "PaymentGatewayId"
+            },
+            {
+              "apiName": "GatewayDate"
+            },
+            {
+              "apiName": "GatewayResultCode"
+            },
+            {
+              "apiName": "GatewayResultCodeDescription"
+            },
+            {
+              "apiName": "GatewayRefNumber"
+            },
+            {
+              "apiName": "GatewayRefDetails"
+            },
+            {
+              "apiName": "CancellationGatewayDate"
+            },
+            {
+              "apiName": "CancellationGatewayResultCode"
+            },
+            {
+              "apiName": "CancellationGatewayRefNumber"
+            }
+          ]
+        },
+        {
+          "heading": "SystemInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "MacAddress"
+            },
+            {
+              "apiName": "IpAddress"
+            },
+            {
+              "apiName": "Phone"
+            },
+            {
+              "apiName": "Email"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

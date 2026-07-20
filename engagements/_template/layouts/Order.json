@@ -1,0 +1,116 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `Order-Order Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Order Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "OrderNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "ContractId"
+            },
+            {
+              "apiName": "AccountId"
+            },
+            {
+              "apiName": "TotalAmount",
+              "readOnly": true
+            },
+            {
+              "apiName": "EffectiveDate"
+            },
+            {
+              "apiName": "Type"
+            },
+            {
+              "apiName": "CustomerAuthorizedById"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "CompanyAuthorizedById"
+            },
+            {
+              "apiName": "ShippingAddress"
+            },
+            {
+              "apiName": "BillingAddress"
+            },
+            {
+              "apiName": "ActivatedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "ActivatedById",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Description Information",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "OrderItem",
+          "columns": [
+            "Product2",
+            "ProductCode",
+            "Quantity",
+            "UnitPrice",
+            "TotalPrice",
+            "Description"
+          ]
+        },
+        {
+          "object": "EntityHistory"
+        }
+      ]
+    }
+  ]
+}

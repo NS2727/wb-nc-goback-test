@@ -1,0 +1,244 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Opportunity__c"
+    },
+    {
+      "apiName": "Floor_Plan__c"
+    },
+    {
+      "apiName": "Plan_Number__c"
+    },
+    {
+      "apiName": "System_Count__c"
+    },
+    {
+      "apiName": "Bid_Total__c"
+    },
+    {
+      "apiName": "Status__c"
+    }
+  ],
+  "headerActions": [
+    {
+      "_comment": "§1.6 — Create Quote is hidden on NC (parent opp RecordTypeId in NC_Production/NC_Custom); NC plans finalize from the Opportunity Floor Plans tab. Retained for legacy non-NC OFPs.",
+      "label": "Create Custom Quote",
+      "variant": "primary",
+      "handler": "customAction",
+      "name": "createQuote",
+      "showIfNot": "$parentOpp.RecordTypeId in ('012000000000001','012000000000002')"
+    },
+    {
+      "_comment": "§1.6 — Resync/overwrite-from-base-plan removed for NC: NC OFP/System/Option edits are editable copies that must NOT mutate the base Floor_Plan__c template. Resync stays only for legacy non-NC OFPs.",
+      "label": "Resync from Plan",
+      "handler": "customAction",
+      "name": "resyncFromPlan",
+      "showIfNot": "$parentOpp.RecordTypeId in ('012000000000001','012000000000002')"
+    },
+    {
+      "label": "Approve",
+      "handler": "customAction",
+      "name": "approveOfp"
+    },
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "_comment": "Pass 3 — Details is the FIRST and default tab (client: details first on Opportunity + OFP).",
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "blocks": [
+        {
+          "type": "section",
+          "heading": "Project Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "Opportunity__c"
+            },
+            {
+              "apiName": "Floor_Plan__c"
+            },
+            {
+              "apiName": "Plan_Number__c"
+            },
+            {
+              "apiName": "Building_Type__c"
+            },
+            {
+              "apiName": "Trip_Charge__c"
+            },
+            {
+              "apiName": "Estimator__c"
+            },
+            {
+              "apiName": "Square_Footage__c"
+            },
+            {
+              "apiName": "Job_Number__c"
+            },
+            {
+              "apiName": "Attention__c"
+            },
+            {
+              "apiName": "Bid_Date__c"
+            },
+            {
+              "apiName": "Estimated_Start_Date__c"
+            },
+            {
+              "apiName": "Status__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "Roll-up Totals (stamped by the Bid LWC)",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "System_Count__c",
+              "readOnly": true
+            },
+            {
+              "apiName": "Systems_Subtotal__c",
+              "readOnly": true
+            },
+            {
+              "apiName": "Project_Options_Subtotal__c",
+              "readOnly": true
+            },
+            {
+              "apiName": "Bid_Total__c",
+              "readOnly": true
+            },
+            {
+              "apiName": "Total_Per_Lot__c",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "Notes",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Copy_Notes__c"
+            },
+            {
+              "apiName": "System_Options_Text__c"
+            },
+            {
+              "apiName": "Project_Options_Text__c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_comment": "§1.2 — plan-scoped Bid LWC. Mounted on the OFP it preselects this plan and shows the full Project Information / HVAC Systems / Project Options / Bid Matrix surface.",
+      "id": "bid",
+      "label": "Floor Plan",
+      "blocks": [
+        {
+          "type": "component",
+          "component": "FloorPlanBid",
+          "label": "Floor Plan Bid",
+          "salesforceEquivalent": "LWC"
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "label": "Related",
+      "blocks": [
+        {
+          "type": "relatedList",
+          "object": "Opp_FP_System__c",
+          "relationship": "Opportunity_Floor_Plan__c",
+          "label": "HVAC Systems",
+          "fields": [
+            "Name",
+            "System_Number__c",
+            "Tonnage__c",
+            "Fuel_Source__c",
+            "Equipment_Brand__c",
+            "Equipment_Type__c",
+            "Pricing_Type__c",
+            "Line_Total__c"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            },
+            {
+              "label": "Remove",
+              "handler": "delete",
+              "danger": true,
+              "cascade": [
+                {
+                  "object": "Opp_FP_System_Option__c",
+                  "via": "Opp_FP_System__c"
+                }
+              ]
+            }
+          ],
+          "footer": [
+            {
+              "kind": "sum",
+              "field": "Line_Total__c",
+              "label": "Systems Subtotal"
+            }
+          ]
+        },
+        {
+          "type": "relatedList",
+          "object": "Opp_FP_Project_Option__c",
+          "relationship": "Opportunity_Floor_Plan__c",
+          "label": "Project-Level Options",
+          "fields": [
+            "Name",
+            "Option_Group__c",
+            "Item__c",
+            "Qty__c",
+            "Pricing_Type__c",
+            "Line_Total__c"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            },
+            {
+              "label": "Remove",
+              "handler": "delete",
+              "danger": true,
+              "cascade": []
+            }
+          ],
+          "footer": [
+            {
+              "kind": "sum",
+              "field": "Line_Total__c",
+              "label": "Options Subtotal"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

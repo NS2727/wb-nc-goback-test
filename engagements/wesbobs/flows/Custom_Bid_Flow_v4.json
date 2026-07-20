@@ -1,0 +1,180 @@
+{
+  "_comment": "NC Custom Bid v4 main Screen Flow — designed 2026-05-06 with Adam Barhan + Matt to replace the legacy 6-screen CustomQuoteFlow. JSX renderer at engagements/wesbobs/components/quote-flows.jsx (CustomBidFlowV4 + helpers). This JSON is the conversion-target source-of-truth: a converter will emit .flow-meta.xml from this shape. Subflow at flows/Configure_HVAC_System.json.",
+  "apiName": "Custom_Bid_Flow_v4",
+  "label": "NC Custom Bid v4",
+  "description": "4-screen New Construction Custom Bid flow. Replaces 6-screen CustomQuoteFlow when manifest.featureFlags.ncCustomBidV4 is true. Markup baked into QuoteLineItem.UnitPrice at flow-save (Cost+Markup, Labor, Fixed pricing modes); Internal_Cost__c stamped as anchor on every line. Quote.Markup_Percent__c left at 0; the legacy retail markup formula (Subtotal × (1 + Markup_Percent__c/100) + Tax) computes GrandTotal as Subtotal+Tax for v4 bids.",
+  "processType": "Flow",
+  "triggerType": "None",
+  "triggerObject": null,
+  "entryConditions": [],
+  "variables": [
+    {"name": "recordId", "dataType": "String", "isInput": true, "description": "Opportunity Id passed in via the Create Quote header action on the Opportunity layout."},
+    {"name": "vBuilderId",          "dataType": "String",   "description": "Builder Account Id; pre-populated from Opportunity.AccountId."},
+    {"name": "vAttention",          "dataType": "String"},
+    {"name": "vStreet",             "dataType": "String"},
+    {"name": "vCity",               "dataType": "String"},
+    {"name": "vState",              "dataType": "String"},
+    {"name": "vZip",                "dataType": "String"},
+    {"name": "vPlan",               "dataType": "String"},
+    {"name": "vJobNumber",          "dataType": "String"},
+    {"name": "vSqFt",               "dataType": "Number"},
+    {"name": "vBuildingType",       "dataType": "String"},
+    {"name": "vBidDate",            "dataType": "Date"},
+    {"name": "vEquipMarkupPct",     "dataType": "Number",   "description": "Defaulted from Account.Default_Equipment_Markup_Pct__c on Builder pick; user-overridable."},
+    {"name": "vLaborMarkupPct",     "dataType": "Number",   "description": "Defaulted from Account.Default_Labor_Markup_Pct__c on Builder pick; user-overridable."},
+    {"name": "vInternalNotes",      "dataType": "String"},
+    {"name": "vSystems",            "dataType": "SObject",  "isCollection": true, "objectType": "BidSystemDTO_Apex", "_comment": "Apex-defined data type; one entry per HVAC system. Round-tripped through subflow."},
+    {"name": "vProjectOptions",     "dataType": "SObject",  "isCollection": true, "objectType": "BidProjectOptionDTO_Apex", "_comment": "{productId, qty} per Project Option row with qty>0."},
+    {"name": "vProjectLaborHours",  "dataType": "Number"},
+    {"name": "vDescriptionForPresenter", "dataType": "String"}
+  ],
+  "start": "screen_project_info",
+  "nodes": {
+    "screen_project_info": {
+      "type": "screen",
+      "label": "Project Information",
+      "_comment": "Screen 1 — header fields. Builder lookup pre-populates from Opportunity.AccountId; on Builder pick, an Assignment + Get Records lookup defaults the two markup fields from Account.Default_*_Markup_Pct__c.",
+      "fields": [
+        {"name": "Builder", "type": "RecordChoiceSet", "object": "Account", "filter": "Type = 'Builder' AND IsActive != false", "boundVar": "vBuilderId"},
+        {"name": "Attention",       "type": "TextInput", "boundVar": "vAttention"},
+        {"name": "Street",          "type": "TextInput", "boundVar": "vStreet"},
+        {"name": "City",            "type": "TextInput", "boundVar": "vCity"},
+        {"name": "State",           "type": "TextInput", "boundVar": "vState"},
+        {"name": "Zip",             "type": "TextInput", "boundVar": "vZip"},
+        {"name": "Plan",            "type": "TextInput", "boundVar": "vPlan"},
+        {"name": "JobNumber",       "type": "TextInput", "boundVar": "vJobNumber"},
+        {"name": "SqFt",            "type": "NumberInput", "boundVar": "vSqFt"},
+        {"name": "BuildingType",    "type": "Picklist", "boundVar": "vBuildingType",
+         "choices": ["Custom Single Family", "Production Single Family", "Multi-Family", "Commercial"]},
+        {"name": "BidDate",         "type": "DateInput", "boundVar": "vBidDate", "default": "TODAY()"},
+        {"name": "EquipMarkupPct",  "type": "NumberInput", "boundVar": "vEquipMarkupPct"},
+        {"name": "LaborMarkupPct",  "type": "NumberInput", "boundVar": "vLaborMarkupPct"},
+        {"name": "InternalNotes",   "type": "LongTextInput", "boundVar": "vInternalNotes"}
+      ],
+      "next": "screen_systems"
+    },
+
+    "screen_systems": {
+      "type": "screen",
+      "label": "HVAC Systems",
+      "_comment": "Screen 2 — Datatable of vSystems with three navigation actions: + Add System / Edit Selected / Remove Selected. Add and Edit launch the subflow with inputSystem context. Decision element on subflow exit routes back here.",
+      "components": [
+        {"type": "Datatable", "name": "SystemsTable",
+         "source": "vSystems",
+         "selectionMode": "single",
+         "columns": ["systemNumber","systemLabel","systemLocation","systemFuel","systemManufacturer","systemEquipmentType","equipmentProductCode","equipmentQty","systemSubtotal"]},
+        {"type": "DisplayText", "value": "{!vSystems.size} systems configured"}
+      ],
+      "actions": [
+        {"label": "+ Add System",      "next": "subflow_config_hvac_system_add"},
+        {"label": "Edit Selected",     "next": "subflow_config_hvac_system_edit", "enabledIf": "{!SystemsTable.selectedRows.size} > 0"},
+        {"label": "Remove Selected",   "next": "assign_remove_selected_system",   "enabledIf": "{!SystemsTable.selectedRows.size} > 0"},
+        {"label": "Next",              "next": "screen_project_options"},
+        {"label": "Back",              "next": "screen_project_info"},
+        {"label": "Cancel",            "next": "$end"}
+      ]
+    },
+
+    "subflow_config_hvac_system_add": {
+      "type": "subflow",
+      "flow": "Configure_HVAC_System",
+      "_comment": "Calls the Configure HVAC System subflow with inputSystemNumber = vSystems.size + 1 (new). The subflow returns outputSystem, which we append to vSystems before looping back to screen_systems.",
+      "inputs": {"inputSystemNumber": "{!vSystems.size} + 1", "inputSystem": null},
+      "outputs": {"outputSystem": "newSystem"},
+      "next": "assign_append_new_system"
+    },
+    "subflow_config_hvac_system_edit": {
+      "type": "subflow",
+      "flow": "Configure_HVAC_System",
+      "inputs": {"inputSystemNumber": "{!SystemsTable.selectedRows[0].systemNumber}",
+                 "inputSystem": "{!SystemsTable.selectedRows[0]}"},
+      "outputs": {"outputSystem": "editedSystem"},
+      "next": "assign_replace_edited_system"
+    },
+    "assign_append_new_system": {
+      "type": "assignment",
+      "_comment": "Append the subflow's outputSystem to vSystems. Loop back to screen_systems.",
+      "operations": [{"operator": "Add", "target": "vSystems", "value": "{!newSystem}"}],
+      "next": "screen_systems"
+    },
+    "assign_replace_edited_system": {
+      "type": "assignment",
+      "_comment": "Replace vSystems entry at the matching systemNumber with the edited DTO. Loop back to screen_systems.",
+      "operations": [{"operator": "ReplaceWhere", "target": "vSystems",
+                       "where": "systemNumber == {!editedSystem.systemNumber}",
+                       "value": "{!editedSystem}"}],
+      "next": "screen_systems"
+    },
+    "assign_remove_selected_system": {
+      "type": "assignment",
+      "operations": [{"operator": "RemoveWhere", "target": "vSystems",
+                       "where": "systemNumber == {!SystemsTable.selectedRows[0].systemNumber}"}],
+      "next": "screen_systems"
+    },
+
+    "screen_project_options": {
+      "type": "screen",
+      "label": "Project-Level Options",
+      "_comment": "Screen 3 — six grouped editable Datatables (Gas Piping / Bath Fan Upgrade / Permits Insurance Service / Fans Venting Misc / Tankless HWT / Bundled Add-On) plus a Project Labor (hours) input. Each datatable's source is a Get Records on Product2 filtered by Bid_Role__c='Project Option' AND Project_Section__c=<section>.",
+      "components": [
+        {"type": "Datatable", "name": "GasPiping",      "source": "GetGasPiping.records",     "editableColumns": ["Quantity"]},
+        {"type": "Datatable", "name": "BathFanUpgrade", "source": "GetBathFanUpgrade.records","editableColumns": ["Quantity"]},
+        {"type": "Datatable", "name": "Permits",        "source": "GetPermits.records",       "editableColumns": ["Quantity"]},
+        {"type": "Datatable", "name": "FansVenting",    "source": "GetFansVenting.records",   "editableColumns": ["Quantity"]},
+        {"type": "Datatable", "name": "TanklessHWT",    "source": "GetTanklessHWT.records",   "editableColumns": ["Quantity"]},
+        {"type": "Datatable", "name": "BundledAddOn",   "source": "GetBundledAddOn.records",  "editableColumns": ["Quantity"]},
+        {"type": "NumberInput", "name": "ProjectLaborHours", "boundVar": "vProjectLaborHours", "label": "Labor Hours (Bid-level)"}
+      ],
+      "preLoadGetRecords": [
+        {"name": "GetGasPiping",      "object": "Product2", "filter": "Bid_Role__c = 'Project Option' AND Project_Section__c = 'Gas Piping' AND IsActive = true"},
+        {"name": "GetBathFanUpgrade", "object": "Product2", "filter": "Bid_Role__c = 'Project Option' AND Project_Section__c = 'Bath Fan Upgrade' AND IsActive = true"},
+        {"name": "GetPermits",        "object": "Product2", "filter": "Bid_Role__c = 'Project Option' AND Project_Section__c = 'Permits Insurance Service' AND IsActive = true"},
+        {"name": "GetFansVenting",    "object": "Product2", "filter": "Bid_Role__c = 'Project Option' AND Project_Section__c = 'Fans Venting Misc' AND IsActive = true"},
+        {"name": "GetTanklessHWT",    "object": "Product2", "filter": "Bid_Role__c = 'Project Option' AND Project_Section__c = 'Tankless HWT' AND IsActive = true"},
+        {"name": "GetBundledAddOn",   "object": "Product2", "filter": "Bid_Role__c = 'Project Option' AND Project_Section__c = 'Bundled Add-On' AND IsActive = true"}
+      ],
+      "actions": [
+        {"label": "Back", "next": "screen_systems"},
+        {"label": "Next", "next": "screen_review"},
+        {"label": "Cancel", "next": "$end"}
+      ]
+    },
+
+    "screen_review": {
+      "type": "screen",
+      "label": "Review & Save",
+      "_comment": "Screen 4 — read-only summary, warning if zero systems, Save Bid button. Save fires apex_save_bid then ends the flow.",
+      "components": [
+        {"type": "DisplayText", "name": "WarningZeroSystems", "showIf": "{!vSystems.size} == 0",
+         "value": "⚠ No HVAC systems configured. Confirm this is intentional (retrofit / add-on-only bid) before saving."},
+        {"type": "DisplayText", "name": "SystemsSummary", "value": "Systems: {!vSystems.size}"},
+        {"type": "DisplayText", "name": "GrandTotal", "value": "Grand Total: {!ComputedTotals.grandTotal}"},
+        {"type": "LongTextInput", "name": "DescriptionForPresenter", "boundVar": "vDescriptionForPresenter", "label": "Notes for presenter (saves to Quote.Description)"}
+      ],
+      "actions": [
+        {"label": "Back",     "next": "screen_project_options"},
+        {"label": "Cancel",   "next": "$end"},
+        {"label": "Save Bid", "next": "apex_save_bid"}
+      ]
+    },
+
+    "apex_save_bid": {
+      "type": "apexAction",
+      "_comment": "Calls CustomBidV4Service.saveBid (Apex). The Apex method: (1) writes Plan/Job#/Sq Ft/Building Type onto the Opportunity, (2) supersedes any open Quote on the Opp, (3) creates a new Quote with Status='Draft' Quote_Type__c='Custom - Itemized v4' + the two snapshot markup percentages, (4) creates QuoteLineItems with markup baked into UnitPrice and Internal_Cost__c stamped. The flow ends after this Apex call; user clicks Sync to Opportunity on the Quote header to flip Status to 'Synced' (T8.G/T8.I.I pattern).",
+      "apexClass": "CustomBidV4Service",
+      "apexMethod": "saveBid",
+      "inputs": {
+        "oppId": "{!recordId}",
+        "vBuilderId": "{!vBuilderId}",
+        "vPlan": "{!vPlan}", "vJobNumber": "{!vJobNumber}",
+        "vSqFt": "{!vSqFt}", "vBuildingType": "{!vBuildingType}",
+        "vBidDate": "{!vBidDate}",
+        "vEquipMarkupPct": "{!vEquipMarkupPct}", "vLaborMarkupPct": "{!vLaborMarkupPct}",
+        "vInternalNotes": "{!vInternalNotes}", "vDescriptionForPresenter": "{!vDescriptionForPresenter}",
+        "vSystems": "{!vSystems}", "vProjectOptions": "{!vProjectOptions}", "vProjectLaborHours": "{!vProjectLaborHours}"
+      },
+      "outputs": {"createdQuoteId": "newQuoteId"},
+      "next": "$end"
+    }
+  }
+}

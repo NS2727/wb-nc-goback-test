@@ -1,0 +1,73 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "sharinpix__Form_Template__c"
+    },
+    {
+      "apiName": "sharinpix__Parent_Type__c"
+    },
+    {
+      "apiName": "sharinpix__Status__c"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Form In Progress",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "sharinpix__Form_Template__c"
+            },
+            {
+              "apiName": "sharinpix__Parent_Type__c"
+            },
+            {
+              "apiName": "sharinpix__Work_Order__c"
+            },
+            {
+              "apiName": "sharinpix__Service_Appointment__c"
+            },
+            {
+              "apiName": "sharinpix__Permit__c"
+            },
+            {
+              "apiName": "sharinpix__Status__c"
+            },
+            {
+              "apiName": "sharinpix__Form_Response__c"
+            }
+          ]
+        },
+        {
+          "heading": "Draft Answers",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "sharinpix__Draft_Answers__c",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "_comment": "WOFP record layout — per-WO editable snapshot of the OFP. Mirrors the Opportunity Floor Plan layout (Details / Related), swapping the Opportunity parent for the Work Order parent + the Source OFP provenance lookup. The editor-only 'Floor Plan' tab (embedding FloorPlanBid in WOFP context) lands with WOFP-2 (editor save-on-Save refactor); Details + Related are live now.",
+  "recordType": "Default",
+  "highlights": [
+    { "apiName": "Work_Order__c" },
+    { "apiName": "Source_Opportunity_Floor_Plan__c" },
+    { "apiName": "Plan_Number__c" },
+    { "apiName": "System_Count__c" },
+    { "apiName": "Bid_Total__c" },
+    { "apiName": "Status__c" }
+  ],
+  "headerActions": [
+    { "label": "Edit", "handler": "noop" },
+    { "label": "Delete", "handler": "delete" }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "blocks": [
+        {
+          "type": "section",
+          "heading": "Plan Information",
+          "columns": 2,
+          "fields": [
+            { "apiName": "Name" },
+            { "apiName": "Work_Order__c" },
+            { "apiName": "Source_Opportunity_Floor_Plan__c" },
+            { "apiName": "Floor_Plan__c" },
+            { "apiName": "Plan_Number__c" },
+            { "apiName": "Building_Type__c" },
+            { "apiName": "Trip_Charge__c" },
+            { "apiName": "Estimator__c" },
+            { "apiName": "Square_Footage__c" },
+            { "apiName": "Job_Number__c" },
+            { "apiName": "Attention__c" },
+            { "apiName": "Status__c" }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "Roll-up Totals (stamped by the Bid LWC)",
+          "columns": 2,
+          "fields": [
+            { "apiName": "System_Count__c", "readOnly": true },
+            { "apiName": "Systems_Subtotal__c", "readOnly": true },
+            { "apiName": "Project_Options_Subtotal__c", "readOnly": true },
+            { "apiName": "Bid_Total__c", "readOnly": true },
+            { "apiName": "Total_Per_Lot__c", "readOnly": true }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "Notes",
+          "columns": 1,
+          "fields": [
+            { "apiName": "Copy_Notes__c" },
+            { "apiName": "System_Options_Text__c" },
+            { "apiName": "Project_Options_Text__c" }
+          ]
+        }
+      ]
+    },
+    {
+      "_comment": "WOFP-2 — the plan-scoped Bid editor in WOFP context (save-on-Save). Same LWC as the OFP editor, parameterized to the WO_FP_* family; edits buffer until Save, which regenerates the WO line items from the snapshot.",
+      "id": "bid",
+      "label": "Floor Plan",
+      "blocks": [
+        {
+          "type": "component",
+          "component": "FloorPlanBid",
+          "label": "Work Order Floor Plan",
+          "salesforceEquivalent": "LWC"
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "label": "Related",
+      "blocks": [
+        {
+          "type": "relatedList",
+          "object": "WO_FP_System__c",
+          "relationship": "WorkOrder_Floor_Plan__c",
+          "label": "HVAC Systems",
+          "fields": [
+            "Name",
+            "System_Number__c",
+            "Tonnage__c",
+            "Fuel_Source__c",
+            "Equipment_Brand__c",
+            "Equipment_Type__c",
+            "Pricing_Type__c",
+            "Line_Total__c"
+          ],
+          "rowActions": [
+            { "label": "View", "handler": "view" },
+            {
+              "label": "Remove",
+              "handler": "delete",
+              "danger": true,
+              "cascade": [
+                { "object": "WO_FP_System_Option__c", "via": "WO_FP_System__c" }
+              ]
+            }
+          ],
+          "footer": [
+            { "kind": "sum", "field": "Line_Total__c", "label": "Systems Subtotal" }
+          ]
+        },
+        {
+          "type": "relatedList",
+          "object": "WO_FP_Project_Option__c",
+          "relationship": "WorkOrder_Floor_Plan__c",
+          "label": "Project-Level Options",
+          "fields": [
+            "Name",
+            "Option_Group__c",
+            "Item__c",
+            "Qty__c",
+            "Pricing_Type__c",
+            "Line_Total__c"
+          ],
+          "rowActions": [
+            { "label": "View", "handler": "view" },
+            { "label": "Remove", "handler": "delete", "danger": true, "cascade": [] }
+          ],
+          "footer": [
+            { "kind": "sum", "field": "Line_Total__c", "label": "Options Subtotal" }
+          ]
+        }
+      ]
+    }
+  ]
+}

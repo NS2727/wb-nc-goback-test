@@ -1,0 +1,86 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `CalculationMatrixVersion-Decision Matrix Version Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "IsEnabled"
+            },
+            {
+              "apiName": "VersionNumber"
+            },
+            {
+              "apiName": "StartDateTime"
+            },
+            {
+              "apiName": "MatrixType",
+              "readOnly": true
+            },
+            {
+              "apiName": "EndDateTime"
+            },
+            {
+              "apiName": "CalculationMatrixId"
+            },
+            {
+              "apiName": "Rank"
+            },
+            {
+              "apiName": "LoadProcessStatus",
+              "readOnly": true
+            },
+            {
+              "apiName": "ApiName",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Configuration",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "GroupKey"
+            },
+            {
+              "apiName": "SubGroupKey"
+            },
+            {
+              "apiName": "GroupKeyValue"
+            },
+            {
+              "apiName": "SubGroupKeyValue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

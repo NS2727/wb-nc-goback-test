@@ -1,0 +1,4 @@
+{
+  "_comment": "See /docs/CONVENTIONS.md §1 for the full authoring rules. Every object needs apiName, label, pluralLabel, description, and nameField. Every field needs apiName, label, type. Lookups/master-details need referenceTo + relationshipName + deleteConstraint.",
+  "objects": {}
+}

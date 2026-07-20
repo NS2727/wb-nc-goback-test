@@ -1,0 +1,1364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>POC Cloud — Salesforce Demo</title>
+
+<!-- SLDS 2 — pinned. Do NOT switch to unpkg. -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/design-system/2.28.0/styles/salesforce-lightning-design-system.min.css" />
+
+<!-- React + Babel: legacy-demo proved this pattern works well for POCs of this scope.
+     Pinned to specific versions w/ integrity hashes — Design convention. -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<!-- Chrome + record page styles lifted from legacy-demo.html verbatim. Keeping
+     them as-is preserves visual parity with Matt's v2 snapshot while the
+     renderers swing to a metadata-driven source. -->
+<style>
+  html,body,#root{height:100%;margin:0;background:#f3f3f3;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+  .gh{height:48px;background:#032d60;display:flex;align-items:center;padding:0 8px;color:#fff;position:relative;z-index:50;}
+  .gh-launcher{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:4px;cursor:pointer;margin-right:8px;position:relative;}
+  .gh-launcher:hover{background:rgba(255,255,255,.12);}
+  .gh-launcher .dots{display:grid;grid-template-columns:repeat(3,4px);gap:2px;}
+  .gh-launcher .dots span{width:4px;height:4px;background:#fff;border-radius:1px;display:block;}
+  .al-overlay{position:fixed;inset:0;background:rgba(0,0,0,.24);z-index:200;display:flex;align-items:flex-start;justify-content:flex-start;}
+  .al-panel{margin:56px 0 0 8px;background:#fff;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.25);width:560px;max-height:72vh;overflow:hidden;display:flex;flex-direction:column;color:#16325c;}
+  /* Mini app-launcher flyout (default state, anchored under the waffle) */
+  .al-mini{position:fixed;top:48px;left:8px;z-index:200;width:380px;max-height:calc(100vh - 72px);background:#fff;border:1px solid #dddbda;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.22);display:flex;flex-direction:column;color:#181818;overflow:hidden;}
+  .al-mini-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 8px;border-bottom:1px solid #ecebea;}
+  .al-mini-title{margin:0;font-size:15px;font-weight:700;color:#080707;}
+  .al-mini-close{background:transparent;border:0;color:#706e6b;font-size:18px;line-height:1;cursor:pointer;padding:0 4px;}
+  .al-mini-close:hover{color:#181818;}
+  .al-mini-search-wrap{display:flex;align-items:center;gap:6px;margin:10px 14px 0;padding:0 10px;border:1px solid #c9c7c5;border-radius:18px;background:#fff;transition:border-color .1s,box-shadow .1s;}
+  .al-mini-search-wrap:focus-within{border-color:#1b96ff;box-shadow:0 0 0 1px #1b96ff;}
+  .al-mini-search-wrap svg{color:#706e6b;flex-shrink:0;}
+  .al-mini-search{flex:1;border:0;outline:0;padding:7px 4px;font-size:13px;font-family:inherit;background:transparent;color:#181818;}
+  .al-mini-search::placeholder{color:#706e6b;}
+  .al-mini-body{flex:1;overflow-y:auto;padding:8px 6px;}
+  .al-mini-section-name{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#706e6b;font-weight:700;padding:8px 14px 4px;}
+  .al-mini-section-divider{border-top:1px solid #ecebea;margin-top:6px;}
+  .al-mini-empty{padding:10px 14px;color:#706e6b;font-size:13px;font-style:italic;}
+  .al-mini-apps{padding:4px 0;}
+  .al-mini-row{display:flex;align-items:center;gap:10px;padding:7px 14px;cursor:pointer;}
+  .al-mini-row:hover{background:#f3f7ff;}
+  .al-mini-row.active{background:#eef6ff;}
+  .al-mini-row.active:hover{background:#e2efff;}
+  .al-mini-row-icon{width:30px;height:30px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:11px;flex-shrink:0;}
+  .al-mini-row-label{flex:1;font-size:13px;color:#080707;}
+  .al-mini-row-current{color:#04844b;font-size:9px;line-height:1;}
+  .al-mini-items{padding:4px 0;}
+  .al-mini-item{padding:6px 26px;font-size:13px;color:#080707;cursor:pointer;}
+  .al-mini-item:hover{background:#f3f7ff;}
+  .al-mini-footer{border-top:1px solid #ecebea;padding:10px 14px;}
+  .al-mini-view-all{font-size:13px;color:#0070d2;cursor:pointer;font-weight:600;}
+  .al-mini-view-all:hover{text-decoration:underline;}
+  .al-mini mark{background:#fff1c2;color:inherit;padding:0;font-weight:600;}
+  /* New full-screen App Launcher (Salesforce-aligned) */
+  .al-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:200;display:flex;align-items:center;justify-content:center;padding:12px;}
+  .al-modal{background:#fff;border-radius:8px;box-shadow:0 16px 48px rgba(0,0,0,.28);width:min(1600px,calc(100vw - 24px));max-height:calc(100vh - 24px);display:flex;flex-direction:column;color:#181818;overflow:hidden;}
+  .al-modal-head{display:flex;align-items:center;gap:16px;padding:18px 24px;border-bottom:1px solid #ecebea;}
+  .al-modal-title{font-size:18px;font-weight:700;color:#080707;margin:0;flex-shrink:0;}
+  .al-search-wrap{flex:1;max-width:520px;margin:0 auto;position:relative;display:flex;align-items:center;gap:6px;border:1px solid #c9c7c5;border-radius:18px;padding:0 12px;background:#fff;transition:border-color .1s,box-shadow .1s;}
+  .al-search-wrap:focus-within{border-color:#1b96ff;box-shadow:0 0 0 1px #1b96ff;}
+  .al-search-wrap svg{color:#706e6b;flex-shrink:0;}
+  .al-search-input{flex:1;border:0;outline:0;padding:8px 4px;font-size:13px;font-family:inherit;background:transparent;color:#181818;}
+  .al-search-input::placeholder{color:#706e6b;}
+  .al-search-clear{background:#dddbda;color:#706e6b;border:0;border-radius:50%;width:16px;height:16px;font-size:11px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;padding:0;}
+  .al-search-clear:hover{background:#a8a8a8;color:#fff;}
+  .al-appexchange{font-size:13px;padding:6px 16px;border:1px solid #1b96ff;color:#0070d2;border-radius:16px;text-decoration:none;background:#fff;font-weight:600;flex-shrink:0;}
+  .al-appexchange:hover{background:#eaf5ff;}
+  .al-modal-close{background:transparent;border:0;color:#706e6b;font-size:24px;line-height:1;cursor:pointer;padding:0 4px;flex-shrink:0;}
+  .al-modal-close:hover{color:#181818;}
+  .al-modal-body{flex:1;overflow-y:auto;padding:16px 24px 28px;}
+  .al-section{margin-bottom:24px;}
+  .al-section-head{display:flex;align-items:center;gap:6px;padding:8px 0;cursor:pointer;font-size:14px;font-weight:600;color:#181818;border-bottom:1px solid #ecebea;user-select:none;}
+  .al-section-head:hover .al-section-name{color:#0070d2;}
+  .al-caret{color:#706e6b;font-size:11px;width:16px;text-align:center;}
+  .al-section-name{flex:1;}
+  .al-empty{padding:18px 4px;color:#706e6b;font-size:13px;font-style:italic;}
+  /* Apps grid — large tiles with icon, title, description, drag handle.
+     Auto-fill at ~360px minimum so apps with longer descriptions stay
+     readable; column count drops on narrower viewports automatically. */
+  .al-apps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px;padding:14px 0 4px;}
+  .al-app-tile{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #ecebea;border-radius:6px;background:#fff;cursor:pointer;}
+  .al-app-tile:hover{background:#f3f7ff;border-color:#1b96ff;}
+  .al-app-tile.active{border-color:#04844b;border-width:2px;padding:13px;background:#f4fbf6;}
+  .al-app-tile.active .al-app-tile-title{color:#04844b;}
+  .al-app-tile-current{color:#04844b;font-size:11px;line-height:1;margin-left:2px;}
+  .al-app-tile-icon{width:40px;height:40px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;flex-shrink:0;}
+  .al-app-tile-text{flex:1;min-width:0;}
+  .al-app-tile-title{font-size:14px;font-weight:600;color:#0070d2;cursor:pointer;display:block;line-height:1.2;}
+  .al-app-tile:hover .al-app-tile-title{text-decoration:underline;}
+  .al-app-tile-desc{font-size:12px;color:#706e6b;margin-top:3px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .al-app-tile-handle{color:#a8a8a8;cursor:grab;padding:4px;flex-shrink:0;}
+  .al-app-tile-handle:hover{color:#706e6b;}
+  .al-dots-grid{display:grid;grid-template-columns:repeat(2,4px);gap:3px;}
+  .al-dots-grid span{width:4px;height:4px;background:currentColor;border-radius:1px;display:block;}
+  /* Items — flat list when searching, compact tile grid by default */
+  .al-items-list{padding:8px 0;}
+  .al-item-row{padding:8px 26px;font-size:13px;color:#080707;cursor:pointer;background:#fef9e7;border-radius:3px;margin:1px 0;}
+  .al-item-row:hover{background:#fdf3c4;}
+  /* Auto-fill grid: column count derives from the wider of (label-min, 240px).
+     At ~1600px container → ~6 cols; ~1280px → 5 cols; ~960px → 4 cols;
+     narrower viewports drop to 3 then 2 automatically. Long labels still
+     ellipsis-truncate but inside a wider cell so the truncation is rare. */
+  .al-items-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;padding:14px 0 4px;}
+  .al-item-tile{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid #ecebea;border-radius:4px;background:#fff;cursor:pointer;}
+  .al-item-tile:hover{background:#f3f7ff;border-color:#1b96ff;}
+  .al-item-tile-label{font-size:12px;color:#080707;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .al-modal-body mark{background:#fff1c2;color:inherit;padding:0;font-weight:600;}
+  .al-head{padding:12px 16px;border-bottom:1px solid #dddbda;display:flex;align-items:center;gap:8px;}
+  .al-head h3{margin:0;font-size:14px;font-weight:700;flex:1;}
+  .al-close{border:none;background:transparent;font-size:18px;cursor:pointer;color:#706e6b;line-height:1;padding:4px 8px;}
+  .al-close:hover{color:#16325c;}
+  .al-body{padding:12px;overflow-y:auto;}
+  .al-section-title{font-size:11px;text-transform:uppercase;color:#706e6b;letter-spacing:.4px;font-weight:700;margin:0 4px 8px;}
+  .al-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+  .al-tile{border:1px solid #dddbda;border-radius:6px;padding:10px;display:flex;gap:8px;align-items:center;cursor:pointer;background:#fff;}
+  .al-tile:hover{background:#f3f3f3;border-color:#1b96ff;}
+  .al-tile .oi{width:28px;height:28px;font-size:11px;border-radius:4px;}
+  .al-tile-label{font-size:12px;font-weight:600;color:#16325c;line-height:1.2;}
+  .gh-app{display:flex;align-items:center;gap:8px;padding:0 8px;}
+  .gh-app-badge{background:#0d9488;color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:3px;letter-spacing:.2px;}
+  .gh-app-name{font-size:14px;font-weight:600;}
+  .gh-search-wrap{flex:1;max-width:680px;margin:0 16px;position:relative;}
+  .gh-search{width:100%;height:32px;background:rgba(255,255,255,.12);border:1px solid transparent;color:#fff;padding:0 12px 0 34px;border-radius:4px;font-size:13px;}
+  .gh-search::placeholder{color:rgba(255,255,255,.65);}
+  .gh-search:focus{outline:none;background:#fff;color:#16325c;border-color:#1b96ff;}
+  .gh-search:focus::placeholder{color:#706e6b;}
+  .gh-search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.75);pointer-events:none;}
+  .gh-search-results{position:absolute;top:36px;left:0;right:0;background:#fff;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.2);max-height:420px;overflow-y:auto;z-index:100;color:#16325c;}
+  .gh-sr-group{padding:6px 0;border-bottom:1px solid #dddbda;}
+  .gh-sr-group:last-child{border:none;}
+  .gh-sr-header{font-size:11px;text-transform:uppercase;color:#706e6b;padding:4px 12px;font-weight:700;letter-spacing:.4px;}
+  .gh-sr-item{padding:6px 12px;cursor:pointer;display:flex;gap:8px;align-items:center;font-size:13px;}
+  .gh-sr-item:hover{background:#f3f3f3;}
+  .gh-sr-more{padding:5px 12px 7px;font-size:11px;color:#706e6b;font-style:italic;border-top:1px solid #f3f3f3;}
+  .gh-sr-icon{width:20px;height:20px;border-radius:3px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:700;flex-shrink:0;}
+  .gh-sr-primary{font-weight:500;}
+  .gh-sr-secondary{color:#706e6b;font-size:11px;}
+  .gh-right{display:flex;align-items:center;gap:4px;margin-left:auto;}
+  .gh-icon{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:4px;cursor:pointer;color:#fff;position:relative;}
+  .gh-icon:hover{background:rgba(255,255,255,.12);}
+  .gh-avatar{width:32px;height:32px;border-radius:50%;background:#16325c;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:12px;cursor:pointer;margin-left:4px;}
+  /* T8.L Item A — Notification bell badge + dropdown panel.
+     Panel layout mirrors the native Salesforce dropdown (see
+     subsume/change-order-build-details/notification-screenshot.png). */
+  .gh-bell-badge{position:absolute;top:0;right:0;min-width:16px;height:16px;padding:0 4px;background:#c23934;color:#fff;font-size:10px;font-weight:700;line-height:16px;border-radius:8px;text-align:center;border:1px solid #16325c;pointer-events:none;}
+  .ntf-panel{position:fixed;top:52px;right:120px;z-index:220;width:380px;max-height:520px;background:#fff;border:1px solid #dddbda;border-radius:4px;box-shadow:0 8px 20px rgba(0,0,0,.18);overflow:hidden;color:#16325c;display:flex;flex-direction:column;}
+  .ntf-head{display:flex;align-items:center;padding:10px 14px;border-bottom:1px solid #ecebea;}
+  .ntf-head .ntf-title{flex:1;font-size:14px;font-weight:600;}
+  .ntf-head .ntf-mark-all{color:#0070d2;font-size:12px;cursor:pointer;background:none;border:none;padding:0;font-family:inherit;}
+  .ntf-head .ntf-mark-all:hover{text-decoration:underline;}
+  .ntf-head .ntf-close{margin-left:10px;color:#706e6b;cursor:pointer;background:none;border:none;padding:0 0 0 8px;font-family:inherit;font-size:16px;line-height:1;}
+  .ntf-list{flex:1;overflow-y:auto;}
+  .ntf-row{display:flex;gap:10px;padding:12px 14px;cursor:pointer;border-bottom:1px solid #f3f3f3;align-items:flex-start;}
+  .ntf-row:hover{background:#f9f9f9;}
+  .ntf-row:last-child{border-bottom:none;}
+  .ntf-row .ntf-icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;font-size:14px;}
+  .ntf-row .ntf-icon.tCO{background:#c44d22;}
+  .ntf-row .ntf-icon.tSAD{background:#3f7e9b;}
+  .ntf-row .ntf-icon.tSAC{background:#15783e;}
+  .ntf-row .ntf-icon.tWUP{background:#735ba4;}
+  .ntf-row .ntf-icon.tWO{background:#15783e;}
+  .ntf-row .ntf-icon.tGen{background:#6b6ba4;}
+  .ntf-row .ntf-body{flex:1;min-width:0;}
+  .ntf-row .ntf-title-line{font-weight:600;font-size:13px;line-height:1.3;color:#16325c;}
+  .ntf-row .ntf-body-line{font-size:12px;color:#444;line-height:1.4;margin-top:2px;word-break:break-word;}
+  .ntf-row .ntf-ts{font-size:11px;color:#706e6b;margin-top:6px;display:flex;align-items:center;gap:6px;}
+  .ntf-row .ntf-ts-dot{width:7px;height:7px;border-radius:50%;background:#0070d2;display:inline-block;}
+  .ntf-empty{padding:40px 14px;text-align:center;color:#706e6b;font-size:13px;}
+  /* Demo-only Notification visibility mode dropdown inside the avatar menu. */
+  .av-menu-flag{padding:6px 14px 10px;font-size:12px;}
+  .av-menu-flag .av-menu-flag-label{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#706e6b;margin-bottom:4px;}
+  .av-menu-flag select{width:100%;padding:5px 6px;font-size:12px;color:#16325c;border:1px solid #dddbda;border-radius:3px;background:#fff;font-family:inherit;}
+  /* T8.L Item B — Viewport-mode toggle in GlobalHeader. The toggle stays
+     visible in mobile mode so the demo presenter can always return to
+     desktop. Active state highlights with a small bottom rule. */
+  .gh-vp-toggle{display:flex;height:32px;align-items:center;background:rgba(255,255,255,.06);border-radius:4px;margin-right:6px;}
+  .gh-vp-toggle .vp-btn{width:28px;height:24px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.65);cursor:pointer;border-radius:3px;margin:0 2px;border:none;background:transparent;padding:0;}
+  .gh-vp-toggle .vp-btn.active{background:rgba(255,255,255,.18);color:#fff;}
+  .gh-vp-toggle .vp-btn:hover{color:#fff;}
+  /* Surface picker flyout — click-to-open, no backdrop. */
+  .gh-surface{position:relative;display:flex;align-items:center;height:32px;margin-right:6px;}
+  .gh-surface-trigger{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.08);border:0;color:rgba(255,255,255,.85);height:28px;padding:0 8px;border-radius:4px;cursor:pointer;}
+  .gh-surface-trigger:hover{background:rgba(255,255,255,.16);color:#fff;}
+  .gh-surface-icon-sm{display:flex;align-items:center;justify-content:center;width:18px;height:18px;}
+  .gh-surface-icon-sm svg{width:18px;height:18px;}
+  .gh-surface-caret{opacity:.7;}
+  .gh-surface-flyout{position:absolute;top:34px;right:0;background:#fff;color:#181818;border:1px solid #dddbda;border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.18);padding:12px;width:380px;z-index:60;}
+  .gh-surface-flyout-title{font-size:11px;font-weight:600;color:#706e6b;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;}
+  .gh-surface-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .gh-surface-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px;background:#fff;border:1px solid #dddbda;border-radius:6px;text-align:left;cursor:pointer;color:#181818;font-family:inherit;transition:background .1s,border-color .1s;}
+  .gh-surface-tile:hover{background:#f3f7ff;border-color:#1b96ff;}
+  .gh-surface-tile.active{background:#eef4ff;border-color:#1b96ff;}
+  .gh-surface-tile.disabled{opacity:.55;cursor:not-allowed;}
+  .gh-surface-tile.disabled:hover{background:#fff;border-color:#dddbda;}
+  .gh-surface-tile-icon{color:#032d60;}
+  .gh-surface-tile-label{font-size:13px;font-weight:600;color:#032d60;}
+  .gh-surface-tile-hint{font-size:11px;color:#706e6b;line-height:1.3;}
+  .gh-surface-tile.active .gh-surface-tile-icon{color:#1b96ff;}
+  /* Form-factor toggle inside a mobile surface card (phone ⇄ tablet) */
+  .gh-surface-tile-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;}
+  .gh-ff-toggle{display:inline-flex;align-items:center;gap:2px;background:#eef1f6;border:1px solid #d8dde6;border-radius:999px;padding:2px;flex-shrink:0;}
+  .gh-ff-toggle.muted{opacity:.7;}
+  .gh-ff-seg{display:inline-flex;align-items:center;justify-content:center;width:26px;height:20px;border-radius:999px;color:#7d8794;cursor:pointer;}
+  .gh-ff-seg.active{background:#fff;color:#1b96ff;box-shadow:0 1px 2px rgba(0,0,0,.12);}
+  .gh-ff-seg.active:hover{background:#fff;}
+  .gh-ff-seg.disabled{cursor:not-allowed;color:#c2c8d2;}
+  /* T8.L Item C — Mobile-shell chrome. The phone outline frame is
+     centered on a muted-grey backdrop on wide screens and collapses
+     to fullscreen on narrow viewports. The shell is engagement-agnostic;
+     engagement-specific content goes in the body slot. */
+  body.vp-mobile{background:#0e1116;}
+  body.vp-mobile .ws{display:none;}
+  body.vp-mobile .cn{display:none;}
+  body.vp-mobile .gh-launcher,
+  body.vp-mobile .gh-app,
+  body.vp-mobile .gh-search-wrap,
+  body.vp-mobile .gh-icon[title="Help"]{display:none;}
+  .ms-stage{min-height:calc(100vh - 52px);background:#222;display:flex;align-items:flex-start;justify-content:center;padding:24px 0;overflow-y:auto;}
+  .ms-frame{width:393px;height:840px;max-height:calc(100vh - 100px);background:#fff;border-radius:36px;border:8px solid #111;box-shadow:0 18px 40px rgba(0,0,0,.5);overflow:hidden;display:flex;flex-direction:column;position:relative;}
+  .ms-frame::after{content:'';position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:140px;height:4px;border-radius:3px;background:#111;opacity:.6;}
+  @media (max-width:520px){
+    .ms-stage{padding:0;}
+    .ms-frame{width:100%;height:100vh;max-height:none;border-radius:0;border:none;box-shadow:none;}
+    .ms-frame::after{display:none;}
+  }
+  .ms-statusbar{display:flex;align-items:center;justify-content:space-between;padding:6px 22px;font-size:12px;color:#fff;background:#c46f0a;height:32px;flex-shrink:0;letter-spacing:.2px;}
+  .ms-statusbar .ms-sb-glyphs{display:flex;gap:6px;align-items:center;font-size:11px;}
+  .ms-body{flex:1;overflow-y:auto;background:#fff;display:flex;flex-direction:column;}
+  .ms-bottomnav{flex-shrink:0;display:flex;align-items:stretch;background:#fff;border-top:1px solid #ecebea;height:64px;padding-bottom:6px;}
+  .ms-bottomnav .ms-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#706e6b;font-size:11px;cursor:pointer;border:none;background:transparent;padding:6px 4px;font-family:inherit;}
+  .ms-bottomnav .ms-tab .ms-tab-icon{width:22px;height:22px;display:flex;align-items:center;justify-content:center;}
+  .ms-bottomnav .ms-tab.active{color:#c46f0a;}
+  .ms-bottomnav .ms-tab.active .ms-tab-icon{color:#c46f0a;}
+  .cn{background:#fff;border-bottom:1px solid #dddbda;display:flex;align-items:stretch;height:40px;}
+  .cn-home{width:40px;display:flex;align-items:center;justify-content:center;color:#706e6b;cursor:pointer;border-right:1px solid #dddbda;}
+  .cn-home:hover{background:#f3f3f3;color:#1b96ff;}
+  .cn-tabs{display:flex;flex:1;overflow-x:auto;}
+  .cn-tab{display:flex;align-items:center;gap:8px;padding:0 12px;height:40px;border-right:1px solid #dddbda;cursor:pointer;position:relative;min-width:120px;max-width:220px;background:#f3f3f3;}
+  .cn-tab:hover{background:#fafaf9;}
+  .cn-tab.active{background:#fff;border-bottom:2px solid #1b96ff;}
+  .cn-tab .icon{width:16px;height:16px;border-radius:2px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:8px;font-weight:700;flex-shrink:0;}
+  .cn-tab .label{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#16325c;}
+  .cn-tab .close{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#706e6b;font-size:14px;margin-left:auto;}
+  .cn-tab .close:hover{background:#dddbda;color:#16325c;}
+  .cn-tab.nav{min-width:140px;max-width:240px;background:#eef4fb;padding:0;gap:0;}
+  .cn-tab.nav.active{background:#fff;border-bottom:2px solid #1b96ff;}
+  .cn-tab.nav .cn-nav-body{display:flex;align-items:center;gap:8px;padding:0 4px 0 12px;flex:1;min-width:0;height:100%;cursor:pointer;}
+  .cn-tab.nav .cn-nav-caret{width:22px;height:100%;display:flex;align-items:center;justify-content:center;font-size:11px;color:#706e6b;cursor:pointer;border-left:1px solid transparent;user-select:none;}
+  .cn-tab.nav .cn-nav-caret:hover{background:rgba(0,0,0,.04);border-left-color:#dddbda;color:#16325c;}
+  .cn-tab.nav .cn-nav-caret.open{background:#fff;border-left-color:#dddbda;color:#1b96ff;}
+  /* .cn-tabs has overflow-x:auto, which implicitly clips the y-axis too,
+     so the nav dropdown can't use `position:absolute` — it would be cut
+     off at the bottom of the 40px tab strip. Anchor it via `position:fixed`
+     instead (global header = 48px, tab bar = 40px → top:88px; cn-home is
+     40px wide, so the nav tab starts at left:40px). z-index sits above
+     the global header (50) and well below modals (9000). */
+  .cn-nav-menu{position:fixed;top:88px;left:40px;z-index:60;min-width:260px;max-height:calc(100vh - 120px);overflow-y:auto;background:#fff;border:1px solid #dddbda;border-top:none;border-radius:0 0 4px 4px;box-shadow:0 4px 12px rgba(0,0,0,.12);padding:4px 0;cursor:default;}
+  .cn-nav-menu-head{padding:6px 12px 4px;font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#706e6b;font-weight:700;}
+  .cn-nav-menu-divider{height:1px;background:#ecebea;margin:4px 0;}
+  .cn-nav-menu-item{display:flex;align-items:center;gap:10px;padding:7px 12px;cursor:pointer;}
+  .cn-nav-menu-item:hover{background:#f3f3f3;}
+  .cn-nav-menu-item .icon{width:18px;height:18px;border-radius:2px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:700;flex-shrink:0;}
+  .cn-nav-menu-item .label{font-size:13px;color:#16325c;}
+
+  /* H.3 — Avatar menu anchored off the global header */
+  .gh-avatar{position:relative;}
+  .av-menu{position:fixed;top:52px;right:8px;z-index:220;width:280px;background:#fff;border:1px solid #dddbda;border-radius:4px;box-shadow:0 8px 20px rgba(0,0,0,.18);overflow:hidden;color:#16325c;}
+  .av-menu-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#f7f9fb;border-bottom:1px solid #ecebea;}
+  .av-menu-head .big-avatar{width:40px;height:40px;border-radius:50%;background:#16325c;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex-shrink:0;}
+  .av-menu-head .who{min-width:0;flex:1;}
+  .av-menu-head .who .name{font-size:13px;font-weight:700;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .av-menu-head .who .title{font-size:11px;color:#706e6b;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .av-menu-head .who .profile-badge{display:inline-block;margin-top:4px;font-size:10px;padding:1px 6px;border-radius:10px;background:#d8e6fe;color:#032d60;font-weight:600;letter-spacing:.2px;}
+  .av-menu-head .who .profile-badge.admin{background:#ffe8d9;color:#7a3d00;}
+  .av-menu-head .who .profile-badge.sales{background:#d3f2de;color:#025738;}
+  .av-menu-item{display:flex;align-items:center;gap:10px;padding:9px 14px;cursor:pointer;font-size:13px;color:#16325c;border:none;background:#fff;width:100%;text-align:left;font-family:inherit;}
+  .av-menu-item:hover{background:#f3f3f3;}
+  .av-menu-item .av-icon{width:16px;height:16px;display:flex;align-items:center;justify-content:center;color:#706e6b;}
+  .av-menu-divider{height:1px;background:#ecebea;margin:2px 0;}
+
+  /* H.3 — Switch-user picker (modal overlay) */
+  .up-overlay{position:fixed;inset:0;background:rgba(0,0,0,.32);z-index:260;display:flex;align-items:center;justify-content:center;}
+  .up-panel{width:520px;max-height:72vh;background:#fff;border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.24);display:flex;flex-direction:column;overflow:hidden;color:#16325c;}
+  .up-head{padding:14px 18px;border-bottom:1px solid #dddbda;display:flex;align-items:center;gap:10px;}
+  .up-head h3{margin:0;font-size:15px;font-weight:700;flex:1;}
+  .up-head .up-sub{font-size:12px;color:#706e6b;}
+  .up-close{border:none;background:transparent;font-size:20px;cursor:pointer;color:#706e6b;line-height:1;padding:4px 8px;}
+  .up-close:hover{color:#16325c;}
+  .up-body{padding:4px 0;overflow-y:auto;flex:1;}
+  .up-row{display:flex;align-items:center;gap:12px;padding:10px 18px;cursor:pointer;border-left:3px solid transparent;}
+  .up-row:hover{background:#f3f3f3;}
+  .up-row.current{background:#eaf5fe;border-left-color:#1b96ff;}
+  .up-row .row-avatar{width:36px;height:36px;border-radius:50%;background:#16325c;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;flex-shrink:0;}
+  .up-row .row-main{flex:1;min-width:0;}
+  .up-row .row-name{font-size:13px;font-weight:600;color:#16325c;line-height:1.2;}
+  .up-row .row-sub{font-size:11px;color:#706e6b;margin-top:2px;display:flex;align-items:center;gap:6px;}
+  .up-row .profile-chip{font-size:10px;padding:1px 6px;border-radius:10px;background:#d8e6fe;color:#032d60;font-weight:600;letter-spacing:.2px;}
+  .up-row .profile-chip.admin{background:#ffe8d9;color:#7a3d00;}
+  .up-row .profile-chip.sales{background:#d3f2de;color:#025738;}
+  .up-row .check{color:#1b96ff;font-weight:700;font-size:16px;}
+
+  /* G.1 — Field-input layer */
+  .fi-input,.fi-select,.fi-textarea{width:100%;padding:6px 8px;border:1px solid #c9c7c5;border-radius:4px;font-size:13px;background:#fff;color:#080707;font-family:inherit;box-sizing:border-box;}
+  .fi-input:focus,.fi-select:focus,.fi-textarea:focus{outline:none;border-color:#1b96ff;box-shadow:0 0 0 1px #1b96ff inset;}
+  .fi-input:disabled,.fi-select:disabled,.fi-textarea:disabled{background:#f3f3f3;color:#706e6b;cursor:not-allowed;}
+  .fi-input.fi-num{text-align:right;}
+  .fi-select.fi-multi{min-height:96px;padding:4px;}
+  .fi-textarea{resize:vertical;min-height:60px;line-height:1.4;}
+  .fi-checkbox{display:flex;align-items:center;height:30px;}
+  .fi-checkbox input[type=checkbox]{appearance:none;-webkit-appearance:none;width:16px;height:16px;cursor:pointer;margin:0;box-sizing:border-box;border-radius:3px;position:relative;border:1.5px dashed #a8a5a2;background:#fff;}
+  .fi-checkbox input[type=checkbox]:checked{border:1.5px solid #0176d3;background:#0176d3;}
+  .fi-checkbox input[type=checkbox]:checked::after{content:'';position:absolute;left:5px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);}
+  /* Read-mode boolean — Lightning convention: a non-interactive checkbox
+     mirroring the field value, no glyph substitution. */
+  .fi-readonly-cb{appearance:none;-webkit-appearance:none;width:14px;height:14px;margin:0;vertical-align:middle;cursor:default;box-sizing:border-box;border-radius:3px;position:relative;border:1.5px dashed #a8a5a2;background:#fff;}
+  .fi-readonly-cb:checked{border:1.5px solid #0176d3;background:#0176d3;}
+  .fi-readonly-cb:checked::after{content:'';position:absolute;left:4px;top:1px;width:3px;height:7px;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);}
+  /* Automations modal (T7.2 Demo Controls) — per-trigger toggle cards. */
+  .auto-card{border:1px solid #dddbda;border-radius:6px;background:#fff;padding:12px 14px;margin-bottom:12px;}
+  .auto-card-head{display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1px solid #f0f0f0;margin-bottom:10px;}
+  .auto-card-name{flex:1;min-width:0;}
+  .auto-card-body{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .auto-card-col{min-width:0;}
+  .auto-card-col-h{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#706e6b;font-weight:700;margin-bottom:4px;}
+  .auto-card-col-text{font-size:13px;line-height:1.45;color:#16325c;}
+  .auto-card-meta{margin-top:10px;padding-top:8px;border-top:1px solid #f0f0f0;display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:#706e6b;}
+  .auto-card-meta strong{color:#3e3e3c;font-weight:600;margin-right:3px;}
+  /* Toggle switch (Salesforce-flavored). Track is a real element so the
+     knob can absolute-position against it cleanly across browsers. */
+  .auto-toggle{display:inline-flex;align-items:center;gap:8px;background:transparent;border:none;cursor:pointer;padding:0;font-family:inherit;}
+  .auto-toggle-track{display:inline-block;position:relative;width:36px;height:18px;border-radius:9px;background:#c9c7c5;transition:background .12s;flex-shrink:0;}
+  .auto-toggle.on .auto-toggle-track{background:#0176d3;}
+  .auto-toggle-knob{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .12s;}
+  .auto-toggle.on .auto-toggle-knob{left:20px;}
+  .auto-toggle-label{font-size:10px;font-weight:700;letter-spacing:.06em;color:#706e6b;min-width:24px;}
+  .auto-toggle.on .auto-toggle-label{color:#0176d3;}
+  .fi-readonly{padding:6px 0;font-size:13px;color:#706e6b;min-height:20px;}
+  .fi-req{color:#ba0517;margin-right:3px;font-weight:700;}
+  .fi-row.fi-err .fi-input,.fi-row.fi-err .fi-select,.fi-row.fi-err .fi-textarea{border-color:#ba0517;}
+  .fi-err-msg{color:#ba0517;font-size:11px;margin-top:3px;}
+  .dg.dg-edit{gap:14px 24px;}
+  .dg.dg-edit .dg-field .label{margin-bottom:3px;}
+  .cn-tab .has-subtabs{position:absolute;bottom:0;left:0;right:0;height:2px;background:rgba(27,150,255,.25);}
+  .cn-sub{background:#fafaf9;border-bottom:1px solid #dddbda;display:flex;align-items:stretch;height:32px;padding-left:40px;}
+  .cn-sub-tabs{display:flex;flex:1;overflow-x:auto;}
+  .cn-sub-tab{display:flex;align-items:center;gap:6px;padding:0 10px;height:32px;border-right:1px solid #e0e1e2;cursor:pointer;position:relative;min-width:110px;max-width:200px;background:#fafaf9;}
+  .cn-sub-tab:hover{background:#f3f3f3;}
+  .cn-sub-tab.active{background:#fff;border-bottom:2px solid #a094ed;}
+  .cn-sub-tab .icon{width:14px;height:14px;border-radius:2px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:7px;font-weight:700;flex-shrink:0;}
+  .cn-sub-tab .label{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#16325c;}
+  .cn-sub-tab .close{width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#706e6b;font-size:12px;margin-left:auto;}
+  .cn-sub-tab .close:hover{background:#dddbda;color:#16325c;}
+  /* Standard Lightning Record Page chrome: 2/3 main + 1/3 right rail */
+  .ws{display:grid;grid-template-columns:2fr 1fr;height:calc(100vh - 88px);background:#f3f3f3;}
+  .ws.has-subtabs{height:calc(100vh - 120px);}
+  .ws-main{overflow-y:auto;min-width:0;}
+  .ws-side{background:#f3f3f3;border-left:1px solid #dddbda;overflow-y:auto;padding:12px;min-width:0;}
+  .ws-side h3{font-size:12px;text-transform:uppercase;color:#3e3e3c;font-weight:700;margin:0 0 6px 0;letter-spacing:.3px;}
+  /* inlineHelpText tooltip indicator next to a field label */
+  .help-tip{display:inline-block;margin-left:6px;color:#706e6b;font-size:13px;cursor:help;vertical-align:baseline;}
+  .help-tip:hover{color:#0070d2;}
+
+  /* Validation Error overlay (Demo Controls toggleable) */
+  .ve-stack{position:fixed;top:60px;right:16px;z-index:9999;display:flex;flex-direction:column;gap:8px;max-width:420px;}
+  .ve-card{background:#fff;border:1px solid #ba0517;border-left:4px solid #ba0517;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,0.18);padding:10px 12px;font-size:13px;}
+  .ve-head{display:flex;align-items:center;gap:8px;}
+  .ve-title{flex:1;font-weight:700;color:#ba0517;}
+  .ve-x{background:none;border:none;font-size:18px;line-height:1;cursor:pointer;color:#706e6b;padding:0 4px;}
+  .ve-x:hover{color:#16325c;}
+  .ve-meta{font-size:11px;color:#706e6b;margin:4px 0 6px 0;text-transform:uppercase;letter-spacing:.04em;}
+  .ve-msg{color:#16325c;line-height:1.4;word-break:break-word;}
+  .ve-details{margin:6px 0 0 16px;padding:0;font-size:12px;color:#3e3e3c;}
+  .ve-details li{margin:2px 0;}
+
+  /* PolymorphicLookupCombobox — type chip + LookupCombobox */
+  .fi-poly-wrap{position:relative;display:flex;align-items:stretch;gap:0;}
+  .fi-poly-chip{display:inline-flex;align-items:center;gap:4px;padding:0 6px 0 4px;border:1px solid #c9c7c5;border-right:none;border-radius:4px 0 0 4px;background:#fff;cursor:pointer;height:28px;flex-shrink:0;}
+  .fi-poly-chip:hover{background:#f4f6f9;}
+  .fi-poly-chip-icon{width:20px;height:20px;border-radius:3px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:10px;}
+  .fi-poly-chip-caret{font-size:10px;color:#706e6b;}
+  .fi-poly-lkc{flex:1;min-width:0;}
+  .fi-poly-lkc .fi-input,.fi-poly-lkc .fi-lkc-input{border-radius:0 4px 4px 0;}
+  .fi-poly-lkc .fi-lkc-pill{border-radius:0 4px 4px 0;}
+  .fi-poly-type-menu{position:absolute;top:30px;left:0;background:#fff;border:1px solid #dddbda;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,0.12);z-index:50;min-width:240px;max-height:320px;overflow-y:auto;}
+  .fi-poly-type-item{display:flex;align-items:center;gap:8px;padding:6px 10px;cursor:pointer;font-size:13px;}
+  .fi-poly-type-item:hover,.fi-poly-type-item-active{background:#eef4ff;}
+  .fi-poly-type-item-icon{width:22px;height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:11px;flex-shrink:0;}
+  .fi-poly-type-item-text{flex:1;color:#16325c;}
+
+  /* ActivitiesPanel — standard right-rail composer + timeline */
+  .ap-rail{padding:12px;background:#f3f3f3;border-left:1px solid #dddbda;overflow-y:auto;height:100%;}
+  .ap-composer{background:#fff;border:1px solid #dddbda;border-radius:6px;margin-bottom:12px;}
+  .ap-composer-tabs{display:flex;border-bottom:1px solid #dddbda;}
+  .ap-tab{flex:1;padding:10px 8px;background:none;border:none;border-right:1px solid #dddbda;font-size:12px;color:#16325c;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600;}
+  .ap-tab:last-child{border-right:none;}
+  .ap-tab:hover{background:#f9f9f9;}
+  .ap-tab.active{background:#eef4ff;color:#0070d2;border-bottom:2px solid #0070d2;}
+  .ap-tab-icon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:3px;color:#fff;font-weight:700;font-size:13px;}
+  .ap-task-form{padding:12px;display:flex;flex-direction:column;gap:8px;}
+  .ap-input{width:100%;padding:6px 8px;border:1px solid #dddbda;border-radius:4px;font-size:13px;font-family:inherit;box-sizing:border-box;background:#fff;color:#080707;}
+  .ap-input option{color:#080707;background:#fff;}
+  .ap-input:focus{border-color:#0070d2;outline:none;}
+  .ap-form-row{display:flex;align-items:center;gap:8px;}
+  .ap-form-row label{font-size:11px;color:#3e3e3c;font-weight:600;width:80px;flex-shrink:0;}
+  .ap-form-row .ap-input{flex:1;}
+  .ap-form-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:6px;}
+  .ap-form-hint{font-size:11px;color:#706e6b;font-style:italic;text-align:center;margin-top:4px;}
+  .ap-section{background:#fff;border:1px solid #dddbda;border-radius:6px;margin-bottom:12px;}
+  .ap-section-head{padding:10px 12px;border-bottom:1px solid #dddbda;display:flex;align-items:center;gap:8px;}
+  .ap-section-head h3{font-size:12px;text-transform:uppercase;color:#3e3e3c;font-weight:700;margin:0;letter-spacing:.3px;}
+  .ap-section-count{color:#706e6b;font-size:12px;}
+  .ap-empty{padding:14px 12px;color:#706e6b;font-size:12px;font-style:italic;text-align:center;}
+  .ap-card{padding:10px 12px;border-bottom:1px solid #f0f0f0;cursor:pointer;}
+  .ap-card:last-child{border-bottom:none;}
+  .ap-card:hover{background:#f9f9f9;}
+  .ap-card-head{display:flex;align-items:center;gap:8px;}
+  .ap-card-icon{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:3px;color:#fff;font-weight:700;font-size:11px;flex-shrink:0;}
+  .ap-checkbox{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border:1.5px solid #c9c7c5;border-radius:3px;color:transparent;font-size:11px;font-weight:700;flex-shrink:0;}
+  .ap-card-title{flex:1;font-size:13px;color:#16325c;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .ap-card-date{font-size:11px;color:#706e6b;flex-shrink:0;}
+  .ap-card-meta{margin-top:3px;font-size:11px;color:#706e6b;margin-left:28px;}
+  .ap-card-sub{margin-top:4px;font-size:12px;color:#3e3e3c;margin-left:28px;line-height:1.4;}
+  /* ---- Salesforce-style activity timeline (record context) ---- */
+  .ap-actions-line{display:flex;justify-content:flex-end;align-items:center;gap:8px;font-size:12px;color:#706e6b;margin:2px 2px 2px;}
+  .ap-actions-line .ap-gear{width:26px;height:26px;border:1px solid #dddbda;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#706e6b;cursor:pointer;background:#fff;}
+  .ap-links-line{display:flex;justify-content:flex-end;gap:8px;font-size:13px;margin:4px 2px 10px;}
+  .ap-links-line a{color:#0070d2;cursor:pointer;font-weight:600;}
+  .ap-links-line a:hover{text-decoration:underline;}
+  .ap-links-line .sep{color:#c9c7c5;}
+  .ap-tl-item{display:flex;gap:8px;padding:12px 4px;position:relative;}
+  .ap-tl-caret{flex-shrink:0;width:18px;height:18px;margin-top:7px;border-radius:3px;color:#706e6b;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;}
+  .ap-tl-caret:hover{background:#eef0f2;color:#080707;}
+  .ap-tl-icol{position:relative;flex-shrink:0;width:32px;display:flex;justify-content:center;}
+  .ap-tl-line{position:absolute;top:-12px;bottom:-12px;left:50%;width:2px;transform:translateX(-50%);z-index:0;}
+  .ap-tl-icon{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;position:relative;z-index:1;}
+  .ap-tl-body{flex:1;min-width:0;}
+  .ap-tl-row1{display:flex;align-items:center;gap:8px;}
+  .ap-tl-check{width:16px;height:16px;border:1.5px solid #b0adab;border-radius:3px;flex-shrink:0;background:#fff;}
+  .ap-tl-title{flex:1;font-size:14px;color:#0070d2;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .ap-tl-title:hover{text-decoration:underline;}
+  .ap-tl-date{font-size:13px;color:#3e3e3c;flex-shrink:0;white-space:nowrap;}
+  .ap-tl-menu{flex-shrink:0;width:26px;height:26px;border:1px solid #dddbda;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#0070d2;cursor:pointer;background:#fff;}
+  .ap-tl-sub{margin-top:5px;font-size:13px;color:#3e3e3c;}
+  .ap-tl-sub a{color:#0070d2;}
+  .ap-tl-detail{margin-top:10px;border:1px solid #dddbda;border-radius:8px;padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;}
+  .ap-tl-dcell.full{grid-column:1 / -1;}
+  .ap-tl-dlabel{font-size:12px;color:#706e6b;margin-bottom:3px;}
+  .ap-tl-dval{font-size:13px;color:#080707;white-space:pre-wrap;}
+  .ap-tl-dval a{color:#0070d2;cursor:pointer;}
+  /* Broken-out activity-type buttons (Email / Event / Log a Call / Task) —
+     each a rounded split pill with a colored round icon + caret, Salesforce-style. */
+  .ap-typebar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+  .ap-typebtn{display:inline-flex;align-items:stretch;border:1px solid #dddbda;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06);}
+  .ap-typebtn.active{border-color:#1b96ff;box-shadow:0 0 0 1px #1b96ff;}
+  .ap-typebtn .ic{padding:5px 9px;display:inline-flex;align-items:center;cursor:pointer;}
+  .ap-typebtn .ic:hover{background:#f4f6f9;}
+  .ap-typebtn .dot{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;}
+  .ap-typebtn .car{border-left:1px solid #e5e5e5;padding:0 9px;display:inline-flex;align-items:center;color:#706e6b;cursor:pointer;}
+  .ap-typebtn .car:hover{background:#f4f6f9;color:#080707;}
+  /* Lightning-style buttons used in the composer */
+  .btn-primary{background:#0070d2;color:#fff;border:1px solid #0070d2;padding:6px 12px;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;}
+  .btn-primary:hover{background:#005fb2;}
+  .btn-primary:disabled{background:#c9c7c5;border-color:#c9c7c5;cursor:not-allowed;}
+  .btn-secondary{background:#fff;color:#0070d2;border:1px solid #dddbda;padding:6px 12px;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;}
+  .btn-secondary:hover{background:#f4f6f9;}
+  .oi{width:24px;height:24px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:11px;flex-shrink:0;background:var(--oi-hash,#6b7280);}
+  .oi-Account{background:#7f8de1;} .oi-Contact{background:#a094ed;} .oi-Opportunity{background:#fcb95b;} .oi-Quote{background:#56aadc;}
+  .oi-Product2{background:#0d9488;} .oi-Floor_Plan__c{background:#04844b;} .oi-Opportunity_Floor_Plan__c{background:#e07f3a;}
+  .oi-Floor_Plan_Product__c{background:#5fb2a2;} .oi-QuoteLineItem{background:#44aef5;} .oi-Task{background:#4bc076;}
+  .oi-Event{background:#cb65ff;} .oi-FeedItem{background:#6b7280;}
+  /* N.9 — icon coverage pass. Every sobj in the schema now has a
+     colored tile so it renders visibly in the App Launcher, global
+     search, and list views. Grouped by family so related objects
+     share a hue (admin = slate, FSL core = earth, FSL setup =
+     cyan/teal, PMT = violet, Quote Process = sky/blue). */
+  /* Admin / config */
+  .oi-User{background:#5677b9;} .oi-Profile{background:#3f5e9e;} .oi-PermissionSet{background:#747d8c;} .oi-Group{background:#9c6cd0;}
+  .oi-PermissionSetAssignment{background:#8a94a6;} .oi-ObjectPermissions{background:#5e6773;} .oi-FieldPermissions{background:#9aa3b2;}
+  /* FSL core (work execution) */
+  .oi-WorkOrder{background:#a0522d;} .oi-WorkOrderLineItem{background:#c17b50;} .oi-ServiceAppointment{background:#d2691e;} .oi-WorkType{background:#7c6fd6;}
+  /* Quote Process templates */
+  .oi-Quote_Process__c{background:#3ba7d0;} .oi-Quote_Process_Line__c{background:#7bc2dc;}
+  /* PMT */
+  .oi-PMT_Program__c{background:#7c3aed;} .oi-PMT_Project__c{background:#a78bfa;}
+  /* FSL setup (territories, skills, resources) */
+  .oi-OperatingHours{background:#0ea5e9;} .oi-ServiceTerritory{background:#0891b2;} .oi-Skill{background:#14b8a6;}
+  .oi-ServiceResource{background:#06b6d4;} .oi-ServiceTerritoryMember{background:#38bdf8;}
+  .oi-ServiceResourceSkill{background:#5eead4;} .oi-AssignedResource{background:#67e8f9;}
+  /* Service / Sales newcomers */
+  .oi-Lead{background:#f88962;}              /* SF Lead orange */
+  .oi-Case{background:#f2cf5b;}              /* SF Case amber */
+  .oi-Asset{background:#7e8d9b;}              /* SF Asset slate-blue */
+  .oi-AssetWarranty{background:#a3b1bf;}      /* lighter sibling of Asset */
+  .oi-Jurisdiction__c{background:#7a9b76;}    /* sage green for permitting authority */
+  /* T8.L round 7 — Inventory + Notification + Files. SFS Inventory family
+     gets a coordinated teal/blue-green palette so PI/PIT/PC/PR feel like
+     siblings. Files = neutral slate. Notification = orange to match the
+     bell + FSL palette. */
+  .oi-Location{background:#0d8a8a;}                /* warehouses / vans / sites — deep teal */
+  .oi-ProductItem{background:#16a085;}             /* inventory rows — emerald */
+  .oi-ProductConsumed{background:#1abc9c;}         /* consumption events — bright teal */
+  .oi-ProductItemTransaction{background:#0e6655;}  /* audit ledger — darker teal */
+  .oi-ProductRequired{background:#2e8b57;}         /* planned demand — sea green */
+  .oi-Notification__c{background:#c46f0a;}         /* bell / FSL mobile orange */
+  .oi-ContentDocument{background:#475569;}         /* files — slate */
+  .oi-ContentDocumentLink{background:#64748b;}     /* file link — lighter slate */
+  .hl{background:#fff;border-bottom:1px solid #dddbda;padding:12px 20px 0 20px;}
+  .hl-top{display:flex;align-items:flex-start;gap:12px;}
+  .hl-icon{width:40px;height:40px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;flex-shrink:0;}
+  .hl-crumb{font-size:11px;color:#706e6b;margin-bottom:2px;}
+  .hl-crumb a{color:#0176d3;text-decoration:none;cursor:pointer;}
+  .hl-crumb a:hover{text-decoration:underline;}
+  .hl-title{font-size:18px;font-weight:700;color:#080707;}
+  .hl-actions{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;}
+  .hdr-icon-btn{display:inline-flex;align-items:center;justify-content:center;padding:0;width:40px;height:36px;}
+  .hl-fields{display:flex;gap:32px;margin-top:12px;padding-bottom:10px;flex-wrap:wrap;}
+  .hl-field{display:flex;flex-direction:column;gap:2px;}
+  .hl-fl{font-size:11px;color:#3e3e3c;font-weight:600;}
+  .hl-fv{font-size:13px;color:#080707;font-weight:400;}
+  /* T8.M Item F — Alert chip variant for highlight booleans. Used by
+     WorkOrder.Change_Order_Needed__c so the CSR spots the flag from
+     the WO list view and the record page. Renders as a red badge when
+     the boolean is true; hidden entirely when false (no grey "No"
+     chip). The variant flag lives on the layout's highlight entry. */
+  .hl-alert-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;background:#c23934;color:#fff;font-size:11px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;border-radius:11px;}
+  .hl-alert-chip::before{content:'!';display:inline-block;width:14px;height:14px;line-height:14px;background:#fff;color:#c23934;border-radius:50%;text-align:center;font-weight:900;font-size:10px;}
+  .hl-path{margin-top:4px;border-top:1px solid #dddbda;padding-top:8px;}
+  .path{display:flex;background:#f3f3f3;border-radius:0;height:34px;overflow:hidden;}
+  .path-step{flex:1;position:relative;background:#ecebea;color:#3e3e3c;font-size:13px;font-weight:400;display:flex;align-items:center;justify-content:center;padding:0 18px 0 26px;cursor:pointer;clip-path:polygon(0% 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 0% 100%, 14px 50%);margin-left:-10px;}
+  .path-step:first-child{margin-left:0;clip-path:polygon(0% 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 0% 100%);}
+  .path-step.completed{background:#c9e3fa;color:#032d60;}
+  .path-step.active{background:#0176d3;color:#fff;font-weight:600;}
+  .path-step.pending{background:#ecebea;color:#706e6b;}
+  .path-step.selected{background:#032d60;color:#fff;font-weight:600;}
+  .path-step:hover{filter:brightness(.97);}
+  .path-wrap{display:flex;align-items:center;gap:10px;}
+  .path-action{background:#fff;border:1px solid #0176d3;color:#0176d3;font-size:12px;font-weight:600;padding:6px 12px;border-radius:4px;cursor:pointer;white-space:nowrap;}
+  .tabs{display:flex;background:#fff;border-bottom:1px solid #dddbda;padding:0 20px;}
+  .tab{padding:10px 16px;font-size:14px;color:#3e3e3c;cursor:pointer;border-bottom:3px solid transparent;margin-right:4px;}
+  .tab:hover{color:#0176d3;}
+  .tab.active{color:#0176d3;border-bottom-color:#0176d3;font-weight:600;}
+  .tile{background:#fff;border:1px solid #dddbda;border-radius:4px;margin-bottom:12px;}
+  .tile-header{padding:10px 12px;border-bottom:1px solid #dddbda;display:flex;align-items:center;gap:8px;}
+  .tile-header .title{font-size:14px;font-weight:700;color:#080707;}
+  .tile-header .count{color:#706e6b;font-size:13px;font-weight:400;}
+  .tile-header .actions{margin-left:auto;display:flex;gap:4px;}
+  .tile-body{padding:10px 12px;}
+  .tile-body.flush{padding:0;}
+  .dg{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px;padding:14px 16px;}
+  .dg-field{display:flex;flex-direction:column;gap:2px;}
+  .dg-field .label{font-size:11px;color:#3e3e3c;font-weight:600;}
+  .dg-field .value{font-size:13px;color:#080707;padding:4px 0;min-height:20px;}
+  /* Compact mode (Bobby's May 5 call): horizontal label-right + value-left
+     to mirror the Salesforce Lightning detail page where data sits next to
+     its label rather than beneath it. Scoped to record-page SectionGrids
+     only — modal forms still use the vertical default. */
+  .dg.dg-compact{gap:6px 32px;padding:8px 16px;}
+  .dg.dg-compact .dg-field{flex-direction:row;align-items:baseline;gap:10px;padding:3px 0;}
+  /* T8.J — removed `flex: 0 0 30%` per Bobby (he tested the same fix locally).
+     Labels now size to their text and values flow immediately after, which
+     matches the Lightning detail page reference Bobby pointed at. */
+  .dg.dg-compact .dg-field > .label{text-align:right;padding-top:5px;margin-bottom:0;line-height:1.3;flex-shrink:0;}
+  .dg.dg-compact .dg-field > .value,
+  .dg.dg-compact .dg-field > .iedit-view,
+  .dg.dg-compact .dg-field > .iedit,
+  .dg.dg-compact .dg-field > .addr-block{flex:1 1 auto;min-width:0;}
+  .dg.dg-compact.dg-edit .dg-field .label{margin-bottom:0;}
+
+  /* G.4 — Record-page inline edit mode */
+  .iedit-view{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 0;margin-right:0;min-height:22px;border-radius:3px;position:relative;cursor:default;}
+  .iedit-view:hover{background:#fafaf9;box-shadow:inset 0 0 0 1px #dddbda;padding-left:6px;margin-left:-6px;margin-right:-6px;padding-right:30px;}
+  .iedit-view .iedit-value{flex:1;min-width:0;font-size:13px;color:#080707;}
+  .iedit-pencil{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:3px;border:none;background:transparent;color:#706e6b;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;}
+  .iedit-view:hover .iedit-pencil{display:flex;}
+  .iedit-pencil:hover{background:#dddbda;color:#16325c;}
+  .iedit-pencil:focus{outline:2px solid #1b96ff;outline-offset:-2px;}
+  .iedit{display:flex;align-items:flex-start;gap:4px;padding:2px 0;position:relative;}
+  .iedit-input{flex:1;min-width:0;}
+  .iedit-actions{display:flex;gap:2px;padding-top:0;}
+  .iedit-btn{width:28px;height:30px;border-radius:3px;border:1px solid #c9c7c5;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;color:#3e3e3c;}
+  .iedit-btn.iedit-save{color:#0176d3;border-color:#0176d3;}
+  .iedit-btn.iedit-save:hover{background:#e3f3ff;}
+  .iedit-btn.iedit-cancel:hover{background:#f3f3f3;color:#16325c;}
+  .iedit-err .iedit-input .fi-input,.iedit-err .iedit-input .fi-select,.iedit-err .iedit-input .fi-textarea{border-color:#ba0517;box-shadow:0 0 0 1px #ba0517 inset;}
+  .iedit-err-msg{position:absolute;top:100%;left:0;color:#ba0517;font-size:11px;margin-top:3px;line-height:1.2;}
+
+  /* G.4b — page-wide inline edit: grouped white detail container, collapsible
+     field sections (no gray gap between them), sticky Save/Cancel footer. */
+  .detail-sections{background:#fff;border:1px solid #dddbda;border-radius:4px;margin-bottom:12px;}
+  /* One contiguous white "landmass" for detail tabs that mix field sections
+     with related lists (production look). The record-detail surface owns the
+     border; the section groups inside it go borderless/flush, and interleaved
+     related-list tiles become inset sub-cards. No overflow:hidden — it would
+     clip inline-edit dropdowns. */
+  .record-detail{background:#fff;border:1px solid #dddbda;border-radius:4px;margin-bottom:12px;}
+  .record-detail > .detail-sections{border:none;border-radius:0;margin:0;background:transparent;}
+  .record-detail > .tile{margin:12px;}
+  .detail-section + .detail-section{border-top:1px solid #ececec;}
+  /* Salesforce-style section header: a light-gray bar that visually breaks the
+     page into labeled groups (collapsible, with a chevron). */
+  .detail-section .ds-head{padding:9px 12px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;background:#f3f2f2;border-bottom:1px solid #e5e5e5;}
+  .detail-section .ds-head:hover{background:#eef0f2;}
+  .detail-section .ds-head .title{font-size:13px;font-weight:700;color:#16325c;letter-spacing:.2px;}
+  .detail-section .ds-chevron{color:#706e6b;display:flex;align-items:center;transition:transform .12s ease;}
+  .detail-section.collapsed .ds-chevron{transform:rotate(-90deg);}
+  .detail-section.collapsed .ds-head{border-bottom:none;}
+  /* Mobile (FSL) record-detail: same layout blocks as desktop, forced to a
+     single column to fit the phone frame. */
+  .ms-record-detail .dg{grid-template-columns:1fr !important;}
+  .ms-record-detail .record-detail{margin-bottom:0;}
+  .inline-edit-footer{position:sticky;bottom:0;z-index:30;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px 16px;margin:8px -16px -16px;background:#fff;border-top:1px solid #dddbda;box-shadow:0 -2px 8px rgba(0,0,0,.08);}
+  .inline-edit-req{margin-right:auto;color:#ba0517;font-size:12px;font-weight:600;}
+
+  /* L.1 — Lookup typeahead combobox */
+  .fi-lkc{position:relative;width:100%;}
+  .fi-lkc-input{padding-left:8px;}
+  .fi-lkc-pill{display:flex;align-items:center;gap:6px;height:30px;padding:0 6px 0 6px;border:1px solid #c9c7c5;border-radius:15px;background:#fff;cursor:pointer;font-size:13px;line-height:1;color:#080707;box-sizing:border-box;}
+  .fi-lkc-pill:hover{border-color:#747474;}
+  .fi-lkc-pill:focus{outline:none;border-color:#1b96ff;box-shadow:0 0 0 1px #1b96ff inset;}
+  .fi-lkc-pill-icon{width:18px;height:18px;border-radius:3px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:700;flex-shrink:0;}
+  .fi-lkc-pill-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .fi-lkc-pill-x{width:18px;height:18px;border-radius:50%;border:none;background:transparent;color:#706e6b;font-size:16px;line-height:16px;cursor:pointer;padding:0;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+  .fi-lkc-pill-x:hover{background:#f3f3f3;color:#080707;}
+  .fi-lkc-menu{position:absolute;top:calc(100% + 2px);left:0;right:0;max-height:320px;overflow-y:auto;background:#fff;border:1px solid #dddbda;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.15);z-index:9500;padding:4px 0;}
+  .fi-lkc-menu-header{font-size:11px;text-transform:uppercase;color:#706e6b;padding:6px 12px 4px;font-weight:700;letter-spacing:.4px;}
+  .fi-lkc-menu-empty{padding:10px 12px;color:#706e6b;font-size:13px;font-style:italic;}
+  .fi-lkc-menu-footer{padding:6px 12px;border-top:1px solid #f3f3f3;color:#706e6b;font-size:11px;font-style:italic;}
+  /* M.0.4 Address compound primitive */
+  .addr-block{font-size:13px;color:#080707;line-height:1.4;position:relative;padding-right:24px;}
+  .addr-block > div{padding:1px 0;}
+  .addr-edit{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;}
+  .addr-sub-street{grid-column:span 2;}
+  /* Inline-expand address edit — stack the 5-input grid over a small
+     save/cancel button row at the bottom-right of the cell. */
+  .iedit.addr-iedit{flex-direction:column;align-items:stretch;gap:6px;padding:4px 0;}
+  .addr-iedit-actions{justify-content:flex-end;}
+  .addr-sub .fi-sublabel{font-size:11px;color:#706e6b;margin-bottom:2px;font-weight:400;}
+  .dg-field-address .label{margin-bottom:4px;}
+  /* Inline-edit pencil for the address compound — only visible on
+     hover, anchored to the right side of the value block. The
+     `.inline-editable` class lives on the `.addr-block` itself now
+     (post-AddressCompoundCell refactor), so the hover selector keys
+     off that instead of the parent dg-field-address. */
+  .addr-block.inline-editable{cursor:pointer;}
+  .addr-edit-pencil{
+    position:absolute;top:0;right:0;
+    width:20px;height:20px;border:1px solid transparent;
+    border-radius:3px;background:transparent;color:#706e6b;
+    display:none;align-items:center;justify-content:center;
+    cursor:pointer;padding:0;
+  }
+  .addr-block.inline-editable:hover .addr-edit-pencil{display:inline-flex;}
+  .addr-edit-pencil:hover{background:#f4f6f9;border-color:#dddbda;color:#080707;}
+  /* Geolocation compound (lat/long) editor — mirrors the address subgrid */
+  .geo-edit{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;}
+  .geo-sub .fi-sublabel{font-size:11px;color:#706e6b;margin-bottom:2px;font-weight:400;}
+  .fi-lkc-item{padding:6px 12px;cursor:pointer;display:flex;gap:8px;align-items:center;font-size:13px;}
+  .fi-lkc-item-active,.fi-lkc-item:hover{background:#f3f3f3;}
+  .fi-lkc-item-icon{width:24px;height:24px;border-radius:3px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:700;flex-shrink:0;}
+  .fi-lkc-item-text{min-width:0;flex:1;}
+  .fi-lkc-item-primary{font-weight:500;color:#080707;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .fi-lkc-item-secondary{color:#706e6b;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+  .rl-table{width:100%;border-collapse:collapse;font-size:13px;}
+  .rl-table th{text-align:left;padding:8px 12px;font-size:11px;text-transform:uppercase;color:#3e3e3c;font-weight:700;background:#fafaf9;border-bottom:1px solid #dddbda;letter-spacing:.3px;white-space:nowrap;}
+  .rl-table th.sortable{cursor:pointer;user-select:none;}
+  .rl-table th.sortable:hover{background:#f3f3f3;color:#080707;}
+  .rl-table th .sort-ind{display:inline-block;margin-left:4px;color:#0176d3;font-size:10px;}
+  .rl-table th.sortable:not(.sorted) .sort-ind{visibility:hidden;color:#a8a8a8;}
+  .rl-table th.sortable:hover:not(.sorted) .sort-ind{visibility:visible;}
+  .lv-chrome{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #dddbda;background:#fff;}
+  .lv-chrome .lv-icon-wrap{display:flex;align-items:center;}
+  .lv-chrome .lv-eyebrow{font-size:11px;color:#706e6b;text-transform:uppercase;letter-spacing:.4px;font-weight:600;}
+  .lv-chrome .lv-title-row{display:flex;align-items:center;gap:6px;}
+  .lv-chrome .lv-count{color:#706e6b;font-size:13px;font-weight:400;margin-left:2px;}
+  .lv-chrome .lv-spacer{flex:1;}
+  .lv-chrome .lv-actions{display:flex;align-items:center;gap:6px;margin-left:8px;}
+  /* SLDS "neutral" button — the New / Import / etc. cluster on the right
+     of a list view. Slightly compact since the chrome bar is dense. */
+  .lv-action-btn{
+    font:600 12.5px/1 'Salesforce Sans', Arial, sans-serif;
+    padding:6px 14px;border-radius:4px;
+    border:1px solid #dddbda;background:#fff;color:#0070d2;
+    cursor:pointer;letter-spacing:.01em;
+  }
+  .lv-action-btn:hover{background:#f4f6f9;color:#005fb2;}
+  .lv-action-btn:active{background:#eef1f6;}
+  .lv-action-btn:disabled{opacity:.5;cursor:not-allowed;}
+  .lv-action-btn.muted{color:#706e6b;}
+  .lv-action-btn.muted:hover{color:#080707;}
+
+  /* Toolbar row — sits between the chrome (title block) and the table.
+     Left: stat text ("1 item · Updated a few seconds ago"). Right: search
+     box + a small icon group (refresh, sort, edit, chart, filter, etc. —
+     stubbed in v1 with just refresh + the search). */
+  .lv-toolbar{
+    display:flex;align-items:center;gap:10px;
+    padding:8px 12px;background:#fafaf9;border-bottom:1px solid #dddbda;
+    font-size:12px;color:#706e6b;
+  }
+  .lv-toolbar .lv-stat{display:flex;align-items:center;gap:4px;}
+  .lv-toolbar .lv-stat-sep{color:#c9c7c5;}
+  .lv-toolbar-spacer{flex:1;}
+  .lv-search-wrap{
+    position:relative;display:flex;align-items:center;
+    width:240px;
+  }
+  .lv-search-icon{
+    position:absolute;left:8px;width:14px;height:14px;
+    color:#706e6b;pointer-events:none;
+  }
+  .lv-search{
+    width:100%;font:13px/1.4 'Salesforce Sans', Arial, sans-serif;
+    padding:5px 8px 5px 28px;border:1px solid #dddbda;border-radius:14px;
+    background:#fff;color:#080707;outline:none;
+  }
+  .lv-search:focus{border-color:#1b96ff;box-shadow:0 0 0 1px #1b96ff;}
+  .lv-search::placeholder{color:#a8a8a8;}
+  .lv-search-clear{
+    position:absolute;right:6px;background:transparent;border:0;
+    width:18px;height:18px;border-radius:50%;color:#706e6b;
+    font-size:14px;line-height:1;cursor:pointer;display:none;
+    align-items:center;justify-content:center;
+  }
+  .lv-search-wrap.has-text .lv-search-clear{display:inline-flex;}
+  .lv-search-clear:hover{background:#eef1f6;color:#080707;}
+
+  /* Toolbar icon cluster (gear, table-toggle, refresh, sort, edit, chart,
+     filter) — each is a 28px circular SLDS-style button. v1 ships gear
+     + refresh; the rest land as separate tasks. */
+  .lv-toolbar-icons{display:flex;align-items:center;gap:4px;margin-left:6px;}
+  .lv-icon-btn{
+    width:28px;height:28px;border-radius:50%;
+    border:1px solid #dddbda;background:#fff;color:#0070d2;
+    display:inline-flex;align-items:center;justify-content:center;
+    cursor:pointer;position:relative;padding:0;
+  }
+  .lv-icon-btn:hover{background:#f4f6f9;border-color:#1b96ff;}
+  .lv-icon-btn:active{background:#eef1f6;}
+  .lv-icon-btn.open{background:#eef4ff;border-color:#1b96ff;}
+  .lv-icon-btn svg{width:14px;height:14px;}
+  .lv-icon-btn.spinning svg{animation:lv-spin 0.6s linear;}
+  @keyframes lv-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+  /* Gear / list-view-management dropdown menu */
+  .lv-gear-menu{
+    position:absolute;top:32px;right:0;min-width:200px;
+    background:#fff;border:1px solid #dddbda;border-radius:4px;
+    box-shadow:0 4px 16px rgba(0,0,0,0.16);
+    z-index:1000;padding:4px 0;
+  }
+  .lv-gear-item{
+    display:block;width:100%;text-align:left;
+    padding:8px 16px;font:13px/1.4 'Salesforce Sans', Arial, sans-serif;
+    color:#080707;background:transparent;border:0;cursor:pointer;
+  }
+  .lv-gear-item:hover{background:#f4f6f9;}
+  .lv-gear-item.selected{
+    background:#eef4ff;color:#0070d2;font-weight:600;
+    border-left:3px solid #1b96ff;padding-left:13px;
+  }
+  .lv-gear-item:disabled{color:#c9c7c5;cursor:not-allowed;}
+  .lv-gear-item:disabled:hover{background:transparent;}
+  .lv-gear-divider{height:1px;background:#dddbda;margin:4px 0;}
+
+  /* Per-row action caret (rightmost cell in each row) */
+  .rl-table td.row-action{
+    width:36px;text-align:center;padding:0 !important;
+    position:relative;overflow:visible;
+  }
+  .rl-row-caret{
+    width:24px;height:24px;border-radius:50%;
+    border:1px solid transparent;background:transparent;color:#706e6b;
+    display:inline-flex;align-items:center;justify-content:center;
+    cursor:pointer;padding:0;
+  }
+  .rl-row-caret:hover{background:#f4f6f9;border-color:#dddbda;color:#080707;}
+  .rl-row-caret.open{background:#eef4ff;border-color:#1b96ff;color:#0070d2;}
+  .rl-row-menu{
+    position:absolute;top:28px;right:8px;min-width:160px;
+    background:#fff;border:1px solid #dddbda;border-radius:4px;
+    box-shadow:0 4px 16px rgba(0,0,0,0.16);
+    z-index:50;padding:4px 0;
+  }
+  .rl-row-menu button{
+    display:block;width:100%;text-align:left;
+    padding:7px 14px;font:13px/1.4 'Salesforce Sans', Arial, sans-serif;
+    color:#080707;background:transparent;border:0;cursor:pointer;
+  }
+  .rl-row-menu button:hover{background:#f4f6f9;}
+  .rl-row-menu button.danger{color:#ba0517;}
+  .rl-row-menu button.danger:hover{background:#fef4f4;}
+
+  /* "Select Fields to Display" dual-list picker */
+  .sf-dual{
+    display:grid;
+    grid-template-columns: 1fr 36px 1fr 36px;
+    gap:8px;
+    align-items:stretch;
+    min-height:300px;
+  }
+  .sf-dual-col{display:flex;flex-direction:column;min-height:0;}
+  .sf-dual-label{
+    font-size:13px;font-weight:700;color:#080707;
+    padding-bottom:6px;border-bottom:1px solid #dddbda;
+    margin-bottom:6px;
+  }
+  .sf-dual-list{
+    list-style:none;margin:0;padding:0;
+    border:1px solid #dddbda;border-radius:2px;background:#fff;
+    overflow-y:auto;flex:1;min-height:200px;max-height:340px;
+  }
+  .sf-dual-list li{
+    padding:6px 10px;font-size:13px;color:#080707;
+    cursor:pointer;line-height:1.4;
+    border-bottom:1px solid #f3f3f3;
+    user-select:none;
+  }
+  .sf-dual-list li:last-child{border-bottom:0;}
+  .sf-dual-list li:hover{background:#f4f6f9;}
+  .sf-dual-list li.selected{background:#eef4ff;color:#0070d2;}
+  .sf-dual-list li.empty{
+    color:#a8a8a8;font-style:italic;cursor:default;
+    text-align:center;padding:24px 10px;
+  }
+  .sf-dual-list li.empty:hover{background:transparent;}
+  .sf-dual-arrows, .sf-dual-reorder{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:8px;
+  }
+  .sf-dual-arrow-btn{
+    width:32px;height:32px;border-radius:50%;
+    border:1px solid #dddbda;background:#fff;color:#0070d2;
+    display:inline-flex;align-items:center;justify-content:center;
+    cursor:pointer;font-size:14px;padding:0;
+  }
+  .sf-dual-arrow-btn:hover:not(:disabled){background:#f4f6f9;border-color:#1b96ff;}
+  .sf-dual-arrow-btn:disabled{color:#c9c7c5;cursor:not-allowed;border-color:#ecebea;}
+  .sf-dual-arrow-btn svg{width:14px;height:14px;}
+  .lv-title-btn{display:inline-flex;align-items:center;gap:6px;background:transparent;border:0;padding:0;cursor:pointer;font-size:20px;font-weight:700;color:#080707;line-height:1.1;}
+  .lv-title-btn:hover{color:#0176d3;}
+  .lv-title-btn .caret{font-size:12px;color:#0176d3;}
+  .lv-pin-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1px solid #dddbda;background:#fff;color:#706e6b;cursor:pointer;padding:0;}
+  .lv-pin-btn:hover{background:#f3f3f3;color:#0176d3;border-color:#0176d3;}
+  .lv-pin-btn.pinned{background:#eaf5fe;color:#0176d3;border-color:#0176d3;}
+  .lv-pin-btn svg{display:block;}
+  .lv-picker{position:relative;display:inline-block;}
+  .lv-picker-menu{position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid #dddbda;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.18);min-width:340px;max-width:420px;z-index:50;padding:8px 0;}
+  .lv-picker-search{padding:6px 10px 8px;border-bottom:1px solid #f3f3f3;}
+  .lv-picker-search input{width:100%;box-sizing:border-box;padding:8px 10px 8px 30px;font-size:13px;border:1px solid #dddbda;border-radius:16px;background:#fff url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23706e6b%22><path d=%22M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z%22/></svg>') no-repeat 8px center;background-size:14px 14px;outline:none;}
+  .lv-picker-search input:focus{border-color:#0176d3;box-shadow:0 0 0 1px #0176d3;}
+  .lv-picker-section-head{padding:8px 14px 4px;font-size:11px;text-transform:uppercase;color:#444;font-weight:700;letter-spacing:.4px;}
+  .lv-picker-item{padding:8px 14px;font-size:13px;color:#080707;cursor:pointer;display:flex;align-items:center;gap:10px;}
+  .lv-picker-item:hover{background:#f3f3f3;}
+  .lv-picker-item.active{background:#eaf5fe;}
+  .lv-picker-item .check{width:14px;color:#0176d3;font-size:12px;flex-shrink:0;}
+  .lv-picker-item .pin-marker{margin-left:auto;color:#0176d3;font-size:11px;display:inline-flex;align-items:center;gap:4px;}
+  .lv-picker-empty{padding:14px;color:#706e6b;font-size:12px;text-align:center;font-style:italic;}
+  .rl-table td{padding:8px 12px;border-bottom:1px solid #f3f3f3;color:#080707;}
+  .rl-table tr:hover td{background:#fafaf9;}
+  .rl-table a{color:#0176d3;cursor:pointer;text-decoration:none;}
+  .rl-table a:hover{text-decoration:underline;}
+  .rl-empty{padding:16px;color:#706e6b;font-size:13px;text-align:center;font-style:italic;}
+  .rl-row-action{position:relative;}
+  .rl-row-action-btn{width:24px;height:24px;padding:0;border:1px solid transparent;background:transparent;border-radius:3px;color:#706e6b;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;line-height:1;}
+  .rl-row-action-btn:hover{border-color:#c9c7c5;background:#fff;color:#080707;}
+  .rl-row-menu{position:absolute;top:26px;right:8px;background:#fff;border:1px solid #dddbda;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.15);z-index:300;min-width:120px;padding:4px 0;}
+  .rl-row-menu .item{padding:7px 14px;font-size:13px;cursor:pointer;color:#080707;white-space:nowrap;}
+  .rl-row-menu .item:hover{background:#f3f3f3;}
+  .rl-row-menu .item.danger{color:#c23934;}
+  .rl-row-menu .item.danger:hover{background:#fef2f2;}
+  /* Header action overflow ("▾ More") menu — prod-parity grouped buttons + dropdown */
+  .hdr-more{position:relative;display:inline-flex;}
+  .hdr-more-btn{display:inline-flex;align-items:center;justify-content:center;padding:0 8px;}
+  .hdr-menu-backdrop{position:fixed;inset:0;z-index:290;}
+  .hdr-menu{position:absolute;top:32px;right:0;background:#fff;border:1px solid #dddbda;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.15);z-index:300;min-width:190px;padding:4px 0;}
+  .hdr-menu .item{padding:7px 14px;font-size:13px;cursor:pointer;color:#080707;white-space:nowrap;}
+  .hdr-menu .item:hover{background:#f3f3f3;}
+  .hdr-menu .item.danger{color:#c23934;}
+  .hdr-menu .item.danger:hover{background:#fef2f2;}
+  .hdr-menu-sep{height:1px;background:#ecebea;margin:4px 0;}
+  /* Header button editor modal */
+  .hbe-hint{font-size:12px;color:#706e6b;margin-bottom:10px;}
+  .hbe-list{display:flex;flex-direction:column;gap:6px;}
+  .hbe-row{display:flex;align-items:center;gap:10px;padding:6px 8px;border:1px solid #ecebea;border-radius:4px;background:#fff;}
+  .hbe-ord{display:flex;flex-direction:column;gap:2px;}
+  .hbe-mini{width:22px;height:15px;line-height:13px;font-size:10px;border:1px solid #dddbda;background:#fff;border-radius:3px;cursor:pointer;padding:0;color:#444;}
+  .hbe-mini:disabled{opacity:.35;cursor:default;}
+  .hbe-label{flex:1;font-size:13px;color:#080707;}
+  .hbe-tag{margin-left:6px;font-size:10px;color:#0176d3;background:#eef4ff;border:1px solid #d8e6fe;border-radius:8px;padding:0 6px;}
+  .hbe-toggle{font-size:12px;color:#3e3e3c;display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap;}
+  .hbe-remove{width:22px;height:22px;border:none;background:none;color:#a8a8a8;font-size:16px;cursor:pointer;border-radius:3px;}
+  .hbe-remove:hover{background:#fef2f2;color:#c23934;}
+  .hbe-palette{margin-top:14px;border-top:1px solid #ecebea;padding-top:10px;}
+  .hbe-palette-title{font-size:11px;font-weight:700;text-transform:uppercase;color:#706e6b;letter-spacing:.4px;margin-bottom:6px;}
+  .hbe-add{margin:0 6px 6px 0;}
+  /* Account Hierarchy table — grey header, white rows, row hover (prod parity) */
+  .ahier-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border:1px solid #e5e5e5;}
+  .ahier-table th{text-align:left;padding:9px 16px;font-size:11px;text-transform:uppercase;color:#3e3e3c;font-weight:700;background:#f3f2f2;border-bottom:1px solid #dddbda;letter-spacing:.3px;white-space:nowrap;}
+  .ahier-table td{padding:9px 16px;border-bottom:1px solid #eef0f2;color:#080707;background:#fff;}
+  .ahier-table tbody tr:last-child td{border-bottom:none;}
+  .ahier-table tbody tr:hover td{background:#f3f6f9;}
+  .ahier-table a{color:#0176d3;cursor:pointer;text-decoration:none;}
+  .ahier-table a:hover{text-decoration:underline;}
+  .qty-cell{cursor:pointer;position:relative;}
+  .qty-cell.locked{cursor:default;}
+  .qty-cell .qty-display{display:inline-flex;align-items:center;gap:6px;justify-content:flex-end;padding:2px 6px;border:1px solid transparent;border-radius:3px;min-width:36px;}
+  .qty-cell:hover:not(.locked) .qty-display{border-color:#c9c7c5;background:#fff;}
+  .qty-cell .qty-input{width:72px;padding:4px 6px;border:1px solid #1b96ff;border-radius:3px;font-size:13px;text-align:right;font-family:inherit;outline:none;box-shadow:0 0 0 1px #1b96ff inset;}
+  .modal-back{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:9000;display:flex;align-items:center;justify-content:center;}
+  .modal{background:#fff;border-radius:4px;width:640px;max-width:95vw;max-height:94vh;display:flex;flex-direction:column;box-shadow:0 12px 36px rgba(0,0,0,.3);}
+  .modal.wide{width:960px;} .modal.xwide{width:1240px;}
+  .modal-head{padding:16px 20px;border-bottom:1px solid #dddbda;display:flex;align-items:center;gap:10px;}
+  .modal-head .title{font-size:16px;font-weight:700;color:#080707;flex:1;}
+  .modal-close{background:none;border:none;font-size:20px;cursor:pointer;color:#706e6b;width:32px;height:32px;border-radius:50%;}
+  .modal-close:hover{background:#f3f3f3;}
+  .modal-body{padding:16px 20px;overflow-y:auto;flex:1;}
+  .modal-body.flush{padding:0;}
+  .modal-foot{padding:12px 20px;border-top:1px solid #dddbda;display:flex;gap:8px;justify-content:flex-end;background:#fafaf9;}
+  .flow-step{font-size:12px;color:#706e6b;margin-bottom:6px;}
+  .flow-spinner{width:44px;height:44px;border:3px solid #e5e7eb;border-top-color:#1b96ff;border-radius:50%;animation:flowspin .8s linear infinite;}
+  @keyframes flowspin{to{transform:rotate(360deg);}}
+  .flow-dt{width:100%;border-collapse:collapse;font-size:13px;}
+  .flow-dt th{text-align:left;padding:8px 10px;background:#f3f3f3;font-size:11px;text-transform:uppercase;color:#54698d;letter-spacing:.4px;border-bottom:1px solid #dddbda;}
+  .flow-dt td{padding:8px 10px;border-bottom:1px solid #f3f3f3;vertical-align:middle;}
+  .flow-dt tr.selected td{background:#eef6ff;}
+  .flow-dt .align-right{text-align:right;}
+  .flow-dt input[type="number"]{width:80px;padding:4px 6px;border:1px solid #c9c7c5;border-radius:3px;font-size:13px;text-align:right;}
+  .flow-dt tfoot td{background:#fafaf9;border-top:2px solid #dddbda;font-weight:600;}
+  .flow-screen-title{font-size:16px;color:#16325c;margin:0 0 8px 0;font-weight:700;}
+  .flow-screen-help{font-size:12px;color:#706e6b;margin-bottom:12px;}
+  .flow-note{background:#f9fafb;border-left:3px solid #1b96ff;padding:10px 12px;font-size:12px;color:#54698d;border-radius:3px;margin-top:12px;}
+  .flow-process-card{border:2px solid #dddbda;border-radius:6px;padding:14px;cursor:pointer;transition:all .12s;display:flex;align-items:flex-start;}
+  .flow-process-card:hover{border-color:#1b96ff;background:#fafaf9;}
+  .flow-process-card.selected{border-color:#1b96ff;background:#eef6ff;}
+  .flow-process-card .title{font-weight:700;color:#16325c;font-size:14px;margin-bottom:4px;}
+  .flow-process-card .desc{font-size:12px;color:#706e6b;line-height:1.4;}
+  .flow-process-card .meta{font-size:11px;color:#54698d;margin-top:8px;display:flex;gap:12px;}
+  .repeater{border:1px solid #dddbda;border-radius:4px;overflow:hidden;background:#fff;}
+  .repeater-head{display:flex;align-items:center;gap:12px;padding:8px 12px;background:#fafaf9;border-bottom:1px solid #dddbda;font-size:11px;text-transform:uppercase;color:#3e3e3c;font-weight:700;letter-spacing:.3px;}
+  .repeater-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid #f3f3f3;}
+  .repeater-row:last-of-type{border-bottom:0;}
+  .repeater-row:hover{background:#fafaf9;}
+  .repeater-remove{width:28px;height:28px;padding:0;border:1px solid #c9c7c5;background:#fff;border-radius:4px;color:#706e6b;font-size:16px;line-height:1;cursor:pointer;}
+  .repeater-remove:hover{border-color:#c23934;color:#c23934;background:#fef2f2;}
+  /* Flow-Repeater-style lot blocks (Create Work Orders) — stacked field cards on a 12-col grid */
+  .wo-rep{display:flex;flex-direction:column;gap:12px;}
+  .wo-rep-block{border:1px solid #dddbda;border-radius:6px;background:#fff;overflow:hidden;}
+  .wo-rep-block-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:#fafaf9;border-bottom:1px solid #ecebea;}
+  .wo-rep-block-title{font-size:12px;font-weight:700;color:#032d60;letter-spacing:.3px;}
+  .wo-rep-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px 14px;padding:14px;}
+  .checkbox-row{display:flex;align-items:center;gap:8px;}
+  .checkbox-row input[type=checkbox]{width:16px;height:16px;cursor:pointer;}
+  .btn.destructive{color:#c23934;border-color:#c23934;}
+  .btn.destructive:hover{background:#fef2f2;}
+  .toast-wrap{position:fixed;top:70px;right:20px;z-index:9500;display:flex;flex-direction:column;gap:8px;}
+  .toast{background:#04844b;color:#fff;padding:10px 14px;border-radius:4px;box-shadow:0 3px 10px rgba(0,0,0,.2);font-size:13px;display:flex;align-items:center;gap:10px;min-width:240px;max-width:400px;}
+  .toast.info{background:#0176d3;} .toast.warn{background:#fe9339;} .toast.err{background:#ba0517;}
+  .btn{height:28px;font-size:13px;padding:0 12px;border-radius:4px;cursor:pointer;border:1px solid transparent;background:#fff;color:#0176d3;border-color:#0176d3;font-weight:400;}
+  .btn:hover{background:#f4f6f9;}
+  .btn.primary{background:#0176d3;color:#fff;border-color:#0176d3;}
+  .btn.primary:hover{background:#014486;}
+  .btn:disabled{opacity:.6;cursor:not-allowed;}
+  .btn-sm{height:24px;font-size:12px;padding:0 8px;}
+  .bm{width:100%;border-collapse:collapse;font-size:12px;}
+  .bm th{background:#fafaf9;border:1px solid #dddbda;padding:6px 8px;text-align:left;font-weight:600;font-size:11px;color:#3e3e3c;text-transform:uppercase;letter-spacing:.3px;}
+  .bm td{border:1px solid #f3f3f3;padding:4px 6px;}
+  .bm tr:nth-child(even) td{background:#fafaf9;}
+  .bm td.plan{font-weight:700;background:#e8f3fc !important;color:#032d60;}
+  .bm td.total{font-weight:700;background:#f3f9ff !important;color:#032d60;}
+  .bm tr.plan-total td{background:#e8f3fc !important;font-weight:700;color:#032d60;border-top:2px solid #1b96ff;}
+  .act{padding:8px 0;border-bottom:1px solid #f3f3f3;}
+  .act-head{display:flex;gap:8px;align-items:center;}
+  .act-icon{width:24px;height:24px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;flex-shrink:0;}
+  .act-title{font-size:13px;font-weight:600;color:#080707;}
+  .act-date{font-size:11px;color:#706e6b;margin-left:auto;}
+  .act-body{font-size:12px;color:#3e3e3c;margin-top:3px;padding-left:32px;line-height:1.4;}
+  .muted{color:#706e6b;}
+  .link{color:#0176d3;cursor:pointer;text-decoration:none;}
+  .link:hover{text-decoration:underline;}
+  .badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#ecebea;color:#3e3e3c;}
+  .badge.green{background:#cdefc4;color:#0a5b2a;}
+  .badge.blue{background:#d3e4f7;color:#014486;}
+  .badge.yellow{background:#fde8b2;color:#5f4b00;}
+  .badge.red{background:#fdd9d3;color:#a0131c;}
+  .badge.grey{background:#ecebea;color:#706e6b;}
+  .kbar{display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap;}
+  input,select,textarea{font-family:inherit;}
+  label{font-size:12px;color:#3e3e3c;font-weight:600;}
+  .required{color:#ba0517;}
+  .hint{font-size:11px;color:#706e6b;margin-top:2px;}
+  @media (max-width:1100px){
+    .ws{grid-template-columns:1fr;}
+    .ws-side{display:none;}
+    .ap-rail{display:none;}
+  }
+</style>
+</head>
+<body>
+<script>
+  /* T8.L Item B — Viewport hydration (synchronous, runs before React).
+     Resolves the active viewport from URL '?mobile=1' (precedence) and
+     localStorage['poccloud.viewport'] and stamps a body class BEFORE
+     the React app paints. This kills the flash-of-wrong-viewport that
+     would otherwise happen on refresh in mobile mode (the module-loader
+     script below is async, so the body stays in default chrome for
+     ~50–150ms while it boots).
+
+     The full viewport store + useViewport hook + MobileShell component
+     live in runtime/mobile-shell.jsx. This script is just the boot. */
+  (function(){
+    try {
+      var u = new URL(window.location.href);
+      var fromUrl = u.searchParams.get('mobile');
+      var fromLs;
+      // Per-window viewport: sessionStorage (survives reload in this tab, but
+      // is NOT shared across windows) so two windows can be mobile + desktop
+      // side-by-side. [Jun-13]
+      try { fromLs = window.sessionStorage.getItem('poccloud.viewport'); } catch(_) {}
+      var mode = 'desktop';
+      if (fromUrl === '1' || fromLs === 'mobile') mode = 'mobile';
+      // URL precedence — if URL says mobile=1, persist it so refresh keeps the mode
+      if (fromUrl === '1') {
+        try { window.sessionStorage.setItem('poccloud.viewport', 'mobile'); } catch(_) {}
+      } else if (fromUrl === '0') {
+        try { window.sessionStorage.setItem('poccloud.viewport', 'desktop'); } catch(_) {}
+        mode = 'desktop';
+      }
+      document.documentElement.classList.add('vp-' + mode);
+      if (document.body) document.body.classList.add('vp-' + mode);
+      window.__POC_VIEWPORT_BOOT = mode;
+    } catch(err) {
+      console.warn('[viewport-boot] failed', err);
+      window.__POC_VIEWPORT_BOOT = 'desktop';
+    }
+  })();
+</script>
+<div id="root">
+  <!-- T8.M — Boot-time progress UI. Local hosting boots in tens of ms;
+       Design's static-file serving is much slower (resources fetched
+       serially one-at-a-time), so without feedback the screen looks
+       hung for many seconds. This installer-style indicator shows the
+       counter, a bar, and a scrolling tail of recently-fetched files so
+       it's obvious what's happening. The module loader populates it
+       via window.__pocBoot.* (see boot script below). -->
+  <div id="poc-boot" style="max-width:560px;margin:80px auto;padding:32px 36px;font-family:'Salesforce Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#3e3e3c;">
+    <div style="font-size:18px;font-weight:600;color:#16325c;margin-bottom:6px;">Loading engagement…</div>
+    <div id="poc-boot-engagement" style="font-size:12px;color:#706e6b;margin-bottom:18px;">Connecting…</div>
+    <div style="height:8px;background:#ecebea;border-radius:4px;overflow:hidden;margin-bottom:8px;">
+      <div id="poc-boot-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#1b96ff,#0070d2);transition:width 180ms ease-out;"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:#706e6b;margin-bottom:14px;">
+      <span id="poc-boot-counter">0 / —</span>
+      <span id="poc-boot-pct">0%</span>
+    </div>
+    <div style="font-size:11px;color:#706e6b;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px;">Recently loaded</div>
+    <ul id="poc-boot-log" style="margin:0;padding:0;list-style:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:#3e3e3c;background:#f7f9fb;border:1px solid #ecebea;border-radius:4px;max-height:140px;overflow:hidden;">
+      <li id="poc-boot-empty" style="padding:8px 12px;color:#aaa9a8;">awaiting first file…</li>
+    </ul>
+  </div>
+</div>
+<script>
+  /* T8.M — Boot progress hook. The module loader below wraps each fetch
+     call with reportProgress(filename, done?). We expose a small global
+     so the loader can stay focused on the actual boot logic. */
+  (function(){
+    var bar     = function(){ return document.getElementById('poc-boot-bar'); };
+    var counter = function(){ return document.getElementById('poc-boot-counter'); };
+    var pct     = function(){ return document.getElementById('poc-boot-pct'); };
+    var log     = function(){ return document.getElementById('poc-boot-log'); };
+    var empty   = function(){ return document.getElementById('poc-boot-empty'); };
+    var engNote = function(){ return document.getElementById('poc-boot-engagement'); };
+    var loaded = 0;
+    var total = null;   // unknown until we know the manifest
+    function render(){
+      var c = counter(); var b = bar(); var p = pct();
+      if (c) c.textContent = total != null ? (Math.min(loaded, total) + ' / ' + total) : (loaded + ' / —');
+      if (total != null && total > 0) {
+        var ratio = Math.min(1, loaded / total);
+        if (b) b.style.width = (ratio * 100).toFixed(1) + '%';
+        if (p) p.textContent = Math.round(ratio * 100) + '%';
+      }
+    }
+    function appendLog(filename, status){
+      var ul = log();
+      if (!ul) return;
+      var e = empty();
+      if (e && e.parentNode === ul) ul.removeChild(e);
+      var li = document.createElement('li');
+      li.style.padding = '4px 12px';
+      li.style.borderTop = ul.children.length ? '1px solid #ecebea' : 'none';
+      li.style.whiteSpace = 'nowrap';
+      li.style.overflow = 'hidden';
+      li.style.textOverflow = 'ellipsis';
+      var marker = status === 'start' ? '→' : (status === 'fail' ? '✗' : '✓');
+      var color  = status === 'start' ? '#706e6b' : (status === 'fail' ? '#ba0517' : '#04844b');
+      li.innerHTML = '<span style="color:' + color + ';font-weight:600;margin-right:8px;">' + marker + '</span><span>' + filename + '</span>';
+      ul.appendChild(li);
+      // Cap visible log at ~6 most recent lines.
+      while (ul.children.length > 6) ul.removeChild(ul.firstChild);
+      ul.scrollTop = ul.scrollHeight;
+    }
+    window.__pocBoot = {
+      setEngagement: function(slug){ var n = engNote(); if (n) n.textContent = 'Engagement: ' + slug; },
+      setTotal: function(n){ total = n; render(); },
+      start:    function(filename){ appendLog(filename, 'start'); },
+      done:     function(filename, ok){
+        loaded += 1;
+        appendLog(filename, ok === false ? 'fail' : 'ok');
+        render();
+      },
+      // Used for optional fetches (e.g., layouts) that 404 by design.
+      // Keeps the counter accurate without spamming the visible log
+      // with expected-misses.
+      tick:     function(){ loaded += 1; render(); },
+    };
+    render();
+  })();
+</script>
+
+<!-- Boot sequence:
+     1. Read ?engagement=<slug> from the URL.
+     2. Fetch manifest, schema, seed, layouts, and any registered bespoke
+        components for that engagement.
+     3. Hydrate an Org (from runtime/org.js) and inject the compat layer
+        the bespoke components need.
+     4. Transpile and evaluate the React app code (renderers + app + pages).
+
+     Keeping this in a module script lets us await the metadata load before
+     Babel evaluates the app, which means the app starts with a fully
+     populated `org` global. No FOUC, no race between router + data. -->
+<script type="module">
+import { createOrg } from './org.js';
+import { createPermissions } from './permissions.js';
+import { initRollupEngine } from './rollup.js';
+import { initTriggers } from './triggers.js';
+import { resolveSeedMacros } from './seed-macros.js';
+
+const url = new URL(window.location.href);
+const slug = url.searchParams.get('engagement') || 'wesbobs';
+const engBase = `../engagements/${slug}`;
+const __boot = (typeof window !== 'undefined' && window.__pocBoot) || {
+  setEngagement(){}, setTotal(){}, start(){}, done(){}, tick(){},
+};
+__boot.setEngagement(slug);
+
+// T8.M — pretty filename for the boot log. Strips the engagement base so
+// the log reads as 'layouts/Foo.json' instead of '../engagements/.../...'.
+function __label(path){
+  return path.replace(/^\.\.\//, '').replace(/^engagements\/[^\/]+\//, '');
+}
+
+// Cache-bust engagement metadata/component fetches. Browsers cache these
+// JSON/JSX files aggressively, so after editing a layout/schema/seed/component
+// in Setup the runtime would otherwise boot from a STALE copy (Setup already
+// cache-busts its own reads). A per-boot token forces a fresh fetch on every
+// reload — no hard-refresh needed to see saved changes.
+const __cacheBust = Date.now();
+// NB: use `_cb` (not `t`) — the Claude Design preview host authorizes every file
+// request with its own `?t=<token>` param, so a `t=` cache-buster overwrites that
+// token and the host returns 403 invalid preview token. `_cb` is ignored by the host.
+function __bust(path){ return path + (path.includes('?') ? '&' : '?') + '_cb=' + __cacheBust; }
+
+async function fetchJson(path){
+  __boot.start(__label(path));
+  const res = await fetch(__bust(path));
+  if(!res.ok){ __boot.done(__label(path), false); throw new Error(`Failed to load ${path}: ${res.status}`); }
+  const v = await res.json();
+  __boot.done(__label(path), true);
+  return v;
+}
+async function fetchText(path){
+  __boot.start(__label(path));
+  const res = await fetch(__bust(path));
+  if(!res.ok){ __boot.done(__label(path), false); throw new Error(`Failed to load ${path}: ${res.status}`); }
+  const v = await res.text();
+  __boot.done(__label(path), true);
+  return v;
+}
+async function tryFetchJson(path){
+  try {
+    const res = await fetch(__bust(path));
+    if(!res.ok){ __boot.tick(); return null; }
+    const v = await res.json();
+    __boot.start(__label(path));
+    __boot.done(__label(path), true);
+    return v;
+  } catch { __boot.tick(); return null; }
+}
+async function tryFetchText(path){
+  try {
+    const res = await fetch(__bust(path));
+    if(!res.ok){ __boot.tick(); return null; }
+    const v = await res.text();
+    __boot.start(__label(path));
+    __boot.done(__label(path), true);
+    return v;
+  } catch { __boot.tick(); return null; }
+}
+
+try {
+  const manifest = await fetchJson(`${engBase}/manifest.json`);
+  const schema   = await fetchJson(`${engBase}/schema.json`);
+  // [WOFP] Merge the Work Order Floor Plan object family from a sibling file. Kept
+  // separate from schema.json only because the build sandbox can't edit the large
+  // schema.json in place — functionally identical (objects land in schema.objects,
+  // before createOrg). Absorbed silently if the file is absent.
+  try { const _wofp = await tryFetchJson(`${engBase}/schema-wofp.json`); if (_wofp) Object.assign((schema.objects = schema.objects || {}), _wofp); } catch (_) {}
+  // [PC-8] Merge geolocation fields ONTO existing objects (WorkOrder / ServiceAppointment
+  // / Account). Field-level merge (not object-replace); same sibling-file pattern as WOFP.
+  try { const _geo = await tryFetchJson(`${engBase}/schema-geo.json`); if (_geo) Object.keys(_geo).forEach(o => { if (o[0] !== '_' && schema.objects[o]) Object.assign((schema.objects[o].fields = schema.objects[o].fields || {}), _geo[o]); }); } catch (_) {}
+  const rawSeed  = manifest.activeModules?.seed ? await fetchJson(`${engBase}/seed.json`) : {};
+  const seed     = resolveSeedMacros(rawSeed);
+
+  // T8.P — parallel layout fetch. One probe per object in the schema;
+  // missing layouts return a (harmless) 404 that we discard. Browser
+  // network logs will show those 404s but tryFetchJson absorbs them
+  // silently in JS. Promise.all collapses sequential RTTs into a
+  // single wall-clock — the big-win optimization.
+  //
+  // We deliberately don't ship a manifest of "which objects have
+  // layouts" — that file becomes a desync footgun (forget to update
+  // it after adding a layout, layout silently doesn't load).
+  const layoutNames = Object.keys(schema.objects);
+
+  const _componentCount  = Object.keys(manifest.components || {}).length;
+  const _automationCount = manifest.activeModules?.automations
+    ? Object.keys(manifest.automations || {}).length
+    : 0;
+  // Total = the exact number of tracked fetches: manifest + schema (2),
+  // seed (1, only when the module is on), TWO layout probes per object
+  // (<Object>.json + <Object>__Edit.json), one per component + automation,
+  // and the 3 runtime scripts (renderers + mobile-shell + app). The layout
+  // probes are the easy miss — each object is fetched twice, so it's ×2.
+  __boot.setTotal(
+    2 + (manifest.activeModules?.seed ? 1 : 0)
+    + (layoutNames.length * 2)
+    + _componentCount + _automationCount + 4
+  );
+
+  // Two layout maps: the default (drives record-page display and the
+  // fallback for edit) and an optional `<Object>__Edit.json` override
+  // that's used exclusively by EditRecordModal. Engagements that don't
+  // ship the __Edit variant just get the default both ways.
+  const layouts = {};
+  const layoutsEdit = {};
+  await Promise.all(layoutNames.flatMap((objName) => [
+    tryFetchJson(`${engBase}/layouts/${objName}.json`).then(lay => {
+      if(lay) layouts[objName] = lay;
+    }),
+    tryFetchJson(`${engBase}/layouts/${objName}__Edit.json`).then(lay => {
+      if(lay) layoutsEdit[objName] = lay;
+    }),
+  ]));
+
+  const org = createOrg();
+  org.init({
+    schema,
+    seed,
+    slug: manifest.slug,
+    seedVersion: manifest.seedVersion || 1,
+    url: window.location.href,
+  });
+
+  const defaultUserId =
+    (manifest.defaults && manifest.defaults.activeUserId) || null;
+  const perms = createPermissions({ org, defaultUserId });
+
+  // [WOFP] Grant the Work Order Floor Plan family the same object permissions as the
+  // OFP family, per permission set/profile. Seeded at boot (not seed.json) for the same
+  // sandbox reason as schema-wofp.json; idempotent within a session. In real SFDC these
+  // are ordinary permission-set ObjectPermissions.
+  (function ensureWofpObjectPerms(){
+    try {
+      const WOFP_OBJS = ['WorkOrder_Floor_Plan__c','WO_FP_System__c','WO_FP_System_Option__c','WO_FP_Project_Option__c'];
+      if ((org.list('ObjectPermissions', p => WOFP_OBJS.indexOf(p.SobjectType) !== -1) || []).length) return;
+      const byParent = {};
+      (org.list('ObjectPermissions', p => p.SobjectType === 'Opp_FP_System__c') || []).forEach(p => { byParent[p.ParentId] = p; });
+      Object.keys(byParent).forEach(parentId => {
+        const t = byParent[parentId];
+        WOFP_OBJS.forEach(obj => org.create('ObjectPermissions', {
+          ParentId: parentId, SobjectType: obj,
+          PermissionsRead: t.PermissionsRead !== false,
+          PermissionsCreate: t.PermissionsCreate !== false,
+          PermissionsEdit: t.PermissionsEdit !== false,
+          PermissionsDelete: !!t.PermissionsDelete,
+          PermissionsViewAllRecords: !!t.PermissionsViewAllRecords,
+          PermissionsModifyAllRecords: !!t.PermissionsModifyAllRecords,
+        }));
+      });
+    } catch (e) { console.warn('[WOFP] object-perm seed failed', e); }
+  })();
+
+  org.setActiveUserId(perms.getActiveUserId());
+  if (typeof perms.subscribe === 'function') {
+    perms.subscribe(() => org.setActiveUserId(perms.getActiveUserId()));
+  }
+
+  const rollup = initRollupEngine({ org, schema });
+
+  const triggers = manifest.activeModules?.automations
+    ? initTriggers({ org, schema })
+    : null;
+
+  // T8.P — parallel fetch of components and automations. Component
+  // ordering in the combined source is preserved via Promise.all
+  // results retaining input order. Missing files surface as console
+  // warnings (same as before) without aborting the boot.
+  const componentEntries  = Object.entries(manifest.components || {});
+  const automationEntries = manifest.activeModules?.automations
+    ? Object.entries(manifest.automations || {})
+    : [];
+
+  const [componentResults, automationResults, renderersSrc, mobileShellSrc, qaPanelSrc, appSrc] = await Promise.all([
+    Promise.all(componentEntries.map(async ([name, relPath]) => {
+      const src = await tryFetchText(`${engBase}/${relPath}`);
+      if(!src) console.warn(`Component ${name} at ${relPath} not found — registerComponent will no-op.`);
+      return { name, relPath, src };
+    })),
+    Promise.all(automationEntries.map(async ([name, relPath]) => {
+      const src = await tryFetchText(`${engBase}/${relPath}`);
+      if(!src) console.warn(`Automation ${name} at ${relPath} not found — registerTrigger will no-op.`);
+      return { name, relPath, src };
+    })),
+    fetchText('./renderers.jsx'),
+    fetchText('./mobile-shell.jsx'),
+    fetchText('./qa-panel.jsx'),   // @poc-only runtime QA runner (registers 'QATestPanel'); engagements supply qa/ suites
+    fetchText('./app.jsx'),
+  ]);
+  const componentSources  = componentResults.filter(r => r.src);
+  const automationSources = automationResults.filter(r => r.src);
+
+  window.__POC__ = {
+    org, perms, rollup, triggers, schema, seed, manifest, layouts, layoutsEdit,
+    engBase,   // @poc-only — engagement base path (relative to runtime), used by the QA panel to fetch qa/ suites regardless of serving root
+  };
+
+  const combined =
+    `(function(){\n` +
+    renderersSrc + `\n` +
+    mobileShellSrc + `\n` +
+    (qaPanelSrc || '') + `\n` +
+    componentSources.map(c => `/* === component: ${c.name} === */\n${c.src}`).join('\n\n') +
+    `\n` +
+    automationSources.map(c => `/* === automation: ${c.name} === */\n${c.src}`).join('\n\n') +
+    `\n` + appSrc +
+    `\n})();`;
+
+  const transformed = window.Babel.transform(combined, {presets: ['react']}).code;
+  (0, eval)(transformed);
+
+} catch(err){
+  console.error(err);
+  const root = document.getElementById('root');
+  root.innerHTML = `<div style="padding:40px;max-width:600px;margin:auto;font-family:monospace;font-size:13px;color:#ba0517;background:#fff;border:1px solid #dddbda;border-radius:4px;margin-top:60px;"><strong style="font-size:16px;display:block;margin-bottom:12px;">POC Cloud boot error</strong>${String(err.message||err).replace(/</g,'&lt;')}<br><br><span style="color:#706e6b;">Check the browser console for details.</span></div>`;
+}
+</script>
+</body>
+</html>

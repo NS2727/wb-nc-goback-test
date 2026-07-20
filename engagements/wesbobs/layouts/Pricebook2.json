@@ -1,0 +1,106 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Name"
+    },
+    {
+      "apiName": "Brand__c"
+    },
+    {
+      "apiName": "Persona__c"
+    },
+    {
+      "apiName": "IsActive"
+    },
+    {
+      "apiName": "IsStandard"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Price Book Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "Brand__c"
+            },
+            {
+              "apiName": "Persona__c"
+            },
+            {
+              "apiName": "IsActive"
+            },
+            {
+              "apiName": "IsStandard",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Description",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedDate",
+              "readOnly": true
+            }
+          ]
+        }
+      ],
+      "relatedLists": [
+        {
+          "object": "PricebookEntry",
+          "relationship": "Pricebook2Id",
+          "label": "Price Book Entries",
+          "fields": [
+            "Product2Id",
+            "UnitPrice",
+            "IsActive"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "emptyMessage": "No products in this price book yet."
+        }
+      ]
+    }
+  ]
+}

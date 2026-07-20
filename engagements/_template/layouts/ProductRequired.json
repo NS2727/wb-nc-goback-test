@@ -1,0 +1,83 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `ProductRequired-Product Required Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "ProductRequiredNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "ParentRecordType",
+              "readOnly": true
+            },
+            {
+              "apiName": "ParentRecordId"
+            },
+            {
+              "apiName": "Product2Id"
+            },
+            {
+              "apiName": "QuantityRequired"
+            },
+            {
+              "apiName": "QuantityUnitOfMeasure"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "EntityHistory"
+        },
+        {
+          "object": "ProcessHistory",
+          "columns": [
+            "CreatedDate",
+            "StepStatus",
+            "OriginalActor",
+            "Actor",
+            "Comments"
+          ]
+        }
+      ]
+    }
+  ]
+}

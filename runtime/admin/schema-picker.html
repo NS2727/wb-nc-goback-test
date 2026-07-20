@@ -1,0 +1,2254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>POC Cloud — Schema Picker</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/design-system/2.28.0/styles/salesforce-lightning-design-system.min.css"
+    />
+    <!-- React + Babel-standalone, same versions as the runtime. -->
+    <script
+      src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <style>
+      :root {
+        --nav-navy: #032d60;
+        --panel-bg: #f3f3f3;
+        --rail-bg: #ffffff;
+        --rail-border: #dddbda;
+        --hover-bg: #f3f3f3;
+        --selected-bg: #eef4ff;
+        --selected-border: #1b96ff;
+        --muted: #706e6b;
+        --success-green: #2e844a;
+        --warning-amber: #fe9339;
+        --danger-red: #ea001e;
+      }
+
+      html, body {
+        height: 100%;
+        margin: 0;
+        background: var(--panel-bg);
+        font-family: 'Salesforce Sans', Arial, sans-serif;
+        color: #181818;
+      }
+
+      /* Top admin header. */
+      .admin-header {
+        height: 48px;
+        background: var(--nav-navy);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        padding: 0 1rem;
+        gap: 1rem;
+      }
+      .admin-header .title {
+        font-size: 0.9375rem;
+        font-weight: 600;
+      }
+      .admin-header .muted {
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 0.8125rem;
+      }
+      .admin-header .spacer { flex: 1; }
+      .admin-header .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        color: rgba(255,255,255,.78);
+        text-decoration: none;
+        font-size: 0.8125rem;
+        padding: 0.25rem 0.625rem;
+        border-radius: 0.25rem;
+        border: 1px solid rgba(255,255,255,.18);
+      }
+      .admin-header .back-link:hover {
+        background: rgba(255,255,255,.08);
+        color: #fff;
+      }
+      .admin-header input[type='search'] {
+        width: 320px;
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+        border: 0;
+        border-radius: 0.25rem;
+        padding: 0.375rem 0.625rem;
+        font-size: 0.8125rem;
+      }
+      .admin-header input[type='search']::placeholder {
+        color: rgba(255, 255, 255, 0.55);
+      }
+
+      /* Engagement selector strip. */
+      .engagement-strip {
+        background: #fff;
+        border-bottom: 1px solid var(--rail-border);
+        padding: 0.625rem 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.8125rem;
+      }
+      .engagement-strip .strip-label {
+        color: var(--muted);
+      }
+      .engagement-strip select, .engagement-strip input {
+        font-size: 0.8125rem;
+        padding: 0.25rem 0.5rem;
+        border: 1px solid #c9c7c5;
+        border-radius: 0.125rem;
+      }
+      .engagement-strip .actions {
+        margin-left: auto;
+        display: flex;
+        gap: 0.5rem;
+      }
+      .engagement-strip button {
+        font-size: 0.8125rem;
+        padding: 0.375rem 0.875rem;
+        border-radius: 0.25rem;
+        border: 1px solid #c9c7c5;
+        background: #fff;
+        cursor: pointer;
+      }
+      .engagement-strip button.primary {
+        background: var(--selected-border);
+        border-color: var(--selected-border);
+        color: #fff;
+      }
+      .engagement-strip button.primary:hover {
+        background: #014486;
+      }
+      .engagement-strip button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      /* Body layout: tree on left, summary on right. */
+      .picker {
+        display: grid;
+        grid-template-columns: minmax(420px, 1.4fr) 1fr;
+        gap: 1rem;
+        padding: 1rem;
+        height: calc(100vh - 48px - 49px - 2rem);
+        box-sizing: border-box;
+      }
+
+      /* Tree panel. */
+      .tree-panel {
+        background: var(--rail-bg);
+        border: 1px solid var(--rail-border);
+        border-radius: 0.25rem;
+        overflow: auto;
+        padding: 0.25rem 0;
+      }
+      .package-row {
+        display: flex;
+        align-items: center;
+        padding: 0.5rem 0.75rem;
+        gap: 0.5rem;
+        cursor: pointer;
+        user-select: none;
+        font-weight: 600;
+        font-size: 0.875rem;
+        border-bottom: 1px solid #f0eff0;
+      }
+      .package-row:hover {
+        background: var(--hover-bg);
+      }
+      .package-row .caret {
+        width: 12px;
+        color: var(--muted);
+        font-size: 0.7rem;
+      }
+      .package-row .icon {
+        font-size: 1rem;
+      }
+      .package-row .label {
+        flex: 1;
+      }
+      .package-row .count {
+        color: var(--muted);
+        font-size: 0.75rem;
+        font-weight: 400;
+      }
+      .object-list {
+        background: #fafafa;
+        border-bottom: 1px solid #f0eff0;
+      }
+      .object-row {
+        display: flex;
+        align-items: center;
+        padding: 0.3125rem 0.75rem 0.3125rem 2rem;
+        gap: 0.5rem;
+        cursor: pointer;
+        font-size: 0.8125rem;
+      }
+      .object-row:hover {
+        background: var(--hover-bg);
+      }
+      .object-row.checked {
+        color: #181818;
+      }
+      .object-row .api-name {
+        flex: 1;
+        font-family: 'SF Mono', Monaco, 'Consolas', monospace;
+      }
+      .object-row .field-count {
+        color: var(--muted);
+        font-size: 0.75rem;
+      }
+      .object-row .cross-membership {
+        color: var(--muted);
+        font-size: 0.7rem;
+        margin-left: 0.5rem;
+      }
+
+      /* Custom checkbox style — three states (off / on / indeterminate). */
+      .checkbox {
+        width: 16px;
+        height: 16px;
+        border: 1.5px solid #c9c7c5;
+        border-radius: 0.125rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #fff;
+        flex-shrink: 0;
+        position: relative;
+      }
+      .checkbox.checked {
+        background: var(--selected-border);
+        border-color: var(--selected-border);
+      }
+      .checkbox.checked::after {
+        content: "✓";
+        color: #fff;
+        font-size: 0.75rem;
+        font-weight: 700;
+      }
+      .checkbox.indeterminate {
+        background: var(--selected-border);
+        border-color: var(--selected-border);
+      }
+      .checkbox.indeterminate::after {
+        content: "";
+        width: 8px;
+        height: 2px;
+        background: #fff;
+      }
+      .checkbox.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      /* Summary panel. */
+      .summary-panel {
+        background: var(--rail-bg);
+        border: 1px solid var(--rail-border);
+        border-radius: 0.25rem;
+        padding: 1.25rem;
+        overflow: auto;
+      }
+      .summary-panel h2 {
+        margin: 0 0 1rem 0;
+        font-size: 1rem;
+        font-weight: 600;
+      }
+      .stat-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+      }
+      .stat-card {
+        background: var(--panel-bg);
+        border-radius: 0.25rem;
+        padding: 0.75rem;
+        text-align: center;
+      }
+      .stat-card .number {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--nav-navy);
+      }
+      .stat-card .label {
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-top: 0.25rem;
+      }
+      .summary-panel h3 {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        margin: 1rem 0 0.5rem 0;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--muted);
+      }
+      .active-packages {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .pkg-chip {
+        background: var(--selected-bg);
+        border: 1px solid var(--selected-border);
+        color: #014486;
+        border-radius: 1rem;
+        padding: 0.25rem 0.625rem;
+        font-size: 0.75rem;
+      }
+      .empty-state {
+        color: var(--muted);
+        font-size: 0.8125rem;
+        font-style: italic;
+        padding: 1rem 0;
+      }
+
+      /* Lookup mode toggle */
+      .lookup-mode-toggle {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+      }
+      .lookup-mode-toggle label {
+        display: flex;
+        gap: 0.625rem;
+        padding: 0.625rem 0.75rem;
+        border: 1px solid var(--rail-border);
+        border-radius: 0.25rem;
+        cursor: pointer;
+        background: #fff;
+      }
+      .lookup-mode-toggle label:hover {
+        background: var(--hover-bg);
+      }
+      .lookup-mode-toggle label.active {
+        border-color: var(--selected-border);
+        background: var(--selected-bg);
+      }
+      .lookup-mode-toggle input[type="radio"] {
+        margin: 0;
+        margin-top: 0.125rem;
+      }
+      .lookup-mode-toggle .mode-label {
+        display: flex;
+        flex-direction: column;
+        gap: 0.125rem;
+        font-size: 0.8125rem;
+      }
+      .lookup-mode-toggle .mode-hint {
+        color: var(--muted);
+        font-size: 0.75rem;
+        font-weight: 400;
+        line-height: 1.4;
+      }
+
+      /* Audit panel */
+      .audit-panel {
+        margin-bottom: 1rem;
+        border: 1px solid var(--rail-border);
+        border-radius: 0.25rem;
+        overflow: hidden;
+      }
+      .audit-toggle {
+        padding: 0.5rem 0.75rem;
+        background: var(--panel-bg);
+        cursor: pointer;
+        font-size: 0.8125rem;
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        user-select: none;
+      }
+      .audit-toggle:hover {
+        background: #ebebeb;
+      }
+      .audit-toggle .caret {
+        color: var(--muted);
+        font-size: 0.625rem;
+        width: 10px;
+      }
+      .audit-body {
+        max-height: 280px;
+        overflow: auto;
+        padding: 0.5rem 0.75rem;
+        background: #fff;
+        border-top: 1px solid var(--rail-border);
+      }
+      .audit-target {
+        margin-bottom: 0.625rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid #f0eff0;
+      }
+      .audit-target:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+      }
+      .audit-target-header {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.8125rem;
+        margin-bottom: 0.25rem;
+      }
+      .audit-target-header .ref-count {
+        color: var(--muted);
+        font-size: 0.6875rem;
+        font-weight: 400;
+      }
+      .audit-badge {
+        display: inline-block;
+        font-size: 0.625rem;
+        padding: 0.0625rem 0.375rem;
+        border-radius: 0.625rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+      }
+      .audit-badge-stub {
+        background: #fff7e0;
+        color: #a05a00;
+      }
+      .audit-badge-missing {
+        background: #fef4f4;
+        color: var(--danger-red);
+      }
+      .audit-refs {
+        list-style: none;
+        margin: 0.125rem 0 0 1rem;
+        padding: 0;
+      }
+      .audit-refs li {
+        font-size: 0.75rem;
+        color: var(--muted);
+        padding: 0.0625rem 0;
+        font-family: 'SF Mono', Monaco, 'Consolas', monospace;
+      }
+
+      /* Optional components — visually distinct from Selection summary */
+      .section-divider {
+        border: 0;
+        border-top: 1px solid var(--rail-border);
+        margin: 1.5rem 0 1rem;
+      }
+      .components-heading {
+        font-size: 1rem;
+        font-weight: 600;
+        margin: 0 0 0.25rem 0;
+        color: var(--nav-navy);
+      }
+      .components-intro {
+        font-size: 0.75rem;
+        color: var(--muted);
+        line-height: 1.4;
+        margin-bottom: 0.75rem;
+      }
+      .component-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+      }
+      .component-card {
+        border: 1px solid var(--rail-border);
+        border-radius: 0.25rem;
+        padding: 0.75rem;
+        cursor: pointer;
+        background: #fff;
+        transition: background 0.1s, border-color 0.1s;
+      }
+      .component-card:hover {
+        background: var(--hover-bg);
+      }
+      .component-card.selected {
+        border-color: var(--selected-border);
+        background: var(--selected-bg);
+      }
+      .component-card.installed {
+        cursor: default;
+        background: #f1f8f4;
+        border-color: var(--success-green);
+      }
+      .component-card-head {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        margin-bottom: 0.375rem;
+      }
+      .component-icon {
+        font-size: 1.25rem;
+      }
+      .component-label-block {
+        flex: 1;
+      }
+      .component-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #181818;
+      }
+      .component-category {
+        font-size: 0.6875rem;
+        color: var(--muted);
+        margin-top: 0.125rem;
+      }
+      .component-badge.installed {
+        background: var(--success-green);
+        color: #fff;
+        font-size: 0.6875rem;
+        font-weight: 600;
+        padding: 0.1875rem 0.5rem;
+        border-radius: 0.625rem;
+        margin-left: auto;
+      }
+      .component-desc {
+        font-size: 0.75rem;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+      .component-requires {
+        margin-top: 0.5rem;
+        font-size: 0.6875rem;
+        color: var(--muted);
+      }
+      .component-requires-header {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        cursor: pointer;
+        user-select: none;
+        padding: 0.125rem 0;
+      }
+      .component-requires-header:hover { color: var(--selected-border); }
+      .component-requires-header .caret {
+        font-size: 0.5rem;
+        color: var(--muted);
+        width: 10px;
+      }
+      .component-requires .missing-warning {
+        color: var(--warning-amber);
+      }
+      .component-requires-body {
+        margin-top: 0.375rem;
+        padding-left: 0.875rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.125rem;
+      }
+      .requires-row {
+        display: flex;
+        align-items: center;
+        gap: 0.375rem;
+        font-size: 0.6875rem;
+      }
+      .requires-row code {
+        font-family: 'SF Mono', Monaco, 'Consolas', monospace;
+        color: #181818;
+      }
+      .requires-row .status-dot {
+        width: 6px; height: 6px; border-radius: 50%;
+        display: inline-block;
+      }
+      .requires-row.ok .status-dot { background: var(--success-green); }
+      .requires-row.missing .status-dot { background: var(--warning-amber); }
+      .requires-row .missing-tag {
+        font-size: 0.625rem;
+        color: var(--warning-amber);
+        font-weight: 600;
+        margin-left: auto;
+      }
+
+      .save-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+      }
+      .save-modal {
+        background: #fff;
+        border-radius: 0.5rem;
+        padding: 1.5rem;
+        max-width: 560px;
+        width: 90%;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+      }
+      .save-modal h2 {
+        margin: 0 0 1rem 0;
+        font-size: 1.125rem;
+      }
+      .save-modal p {
+        margin: 0.5rem 0;
+        font-size: 0.875rem;
+        line-height: 1.5;
+      }
+      .save-modal code {
+        background: var(--panel-bg);
+        padding: 0.125rem 0.375rem;
+        border-radius: 0.125rem;
+        font-size: 0.8125rem;
+      }
+      .save-modal .modal-actions {
+        display: flex;
+        gap: 0.5rem;
+        justify-content: flex-end;
+        margin-top: 1.25rem;
+      }
+      .save-modal button {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        border-radius: 0.25rem;
+        cursor: pointer;
+      }
+      .save-modal button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      /* Save-in-progress UI: spinner + status text + optional file counter.
+         The spinner is a 24px circular border with one transparent edge
+         that we rotate via CSS animation — the canonical SLDS pattern. */
+      .save-spinner-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 0.5rem 0 1rem;
+      }
+      .save-spinner {
+        width: 24px;
+        height: 24px;
+        border: 3px solid var(--rail-border);
+        border-top-color: var(--selected-border);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        flex-shrink: 0;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .save-progress-list {
+        margin-top: 0.5rem;
+        font-size: 0.8125rem;
+        color: var(--muted);
+        background: var(--panel-bg);
+        border-radius: 0.25rem;
+        padding: 0.5rem 0.75rem;
+        max-height: 120px;
+        overflow-y: auto;
+      }
+      .save-progress-list .step {
+        padding: 0.125rem 0;
+        font-family: 'SF Mono', Monaco, 'Consolas', monospace;
+      }
+      .save-progress-list .step.done { color: var(--success-green); }
+      .save-progress-list .step.done::before { content: '✓ '; }
+      .save-progress-list .step.current { color: #181818; font-weight: 600; }
+      .save-progress-list .step.current::before { content: '⋯ '; }
+
+      .loading {
+        text-align: center;
+        padding: 4rem 1rem;
+        color: var(--muted);
+      }
+      .error-banner {
+        background: #fef4f4;
+        border-left: 4px solid var(--danger-red);
+        padding: 0.75rem 1rem;
+        margin: 1rem;
+        border-radius: 0.125rem;
+        color: var(--danger-red);
+        font-size: 0.875rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="admin-header">
+      <a class="back-link" href="../../index.html" title="Back to Engagements landing">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 12L6 8l4-4"/></svg>
+        Engagements
+      </a>
+      <span class="title">POC Cloud — Schema Picker</span>
+      <span class="muted">Bake-at-setup engagement scaffolding</span>
+      <div class="spacer"></div>
+      <input id="search" type="search" placeholder="Filter packages or objects…" />
+    </div>
+
+    <div id="app"><div class="loading">Loading metadata source…</div></div>
+
+    <script type="text/babel" data-presets="react">
+      const { useState, useEffect, useMemo, useCallback, useRef } = React;
+
+      // -----------------------------------------------------------------
+      // Data layer.
+      // -----------------------------------------------------------------
+
+      async function fetchJson(url) {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
+        return res.json();
+      }
+
+      async function fetchText(url) {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
+        return res.text();
+      }
+
+      // Install a single optional-component bundle into the engagement folder
+      // via the File System Access API. Copies every file from
+      // runtime/optional-components/<id>/ into engagements/<slug>/, then merges
+      // the bundle's manifestPatch into the engagement's manifest.json.
+      async function installComponentBundle(bundle, slugDir) {
+        const written = [];
+        for (const f of bundle.files || []) {
+          const srcUrl = `../optional-components/${bundle._id}/${f.src}`;
+          const content = await fetchText(srcUrl);
+          const parts = String(f.dest).split("/");
+          let dir = slugDir;
+          for (let i = 0; i < parts.length - 1; i++) {
+            dir = await dir.getDirectoryHandle(parts[i], { create: true });
+          }
+          const fileHandle = await dir.getFileHandle(parts[parts.length - 1], { create: true });
+          const writable = await fileHandle.createWritable();
+          await writable.write(content);
+          await writable.close();
+          written.push(f.dest);
+        }
+        return written;
+      }
+
+      // Merge a bundle's manifestPatch into the engagement manifest in place.
+      // Handles components, shells, and per-app customNavItems / navItems arrays
+      // with deep-merge semantics so multiple bundles can stack into the same app.
+      function applyManifestPatch(manifest, bundle) {
+        const patch = bundle.manifestPatch || {};
+        if (patch.components) {
+          manifest.components = { ...(manifest.components || {}), ...patch.components };
+        }
+        if (patch.shells) {
+          manifest.shells = { ...(manifest.shells || {}), ...patch.shells };
+        }
+        if (patch.apps) {
+          manifest.apps = manifest.apps || {};
+          for (const [appName, appPatch] of Object.entries(patch.apps)) {
+            const app = manifest.apps[appName] = manifest.apps[appName] || { label: appName };
+            if (Array.isArray(appPatch.customNavItems)) {
+              const existing = Array.isArray(app.customNavItems) ? app.customNavItems : [];
+              const existingIds = new Set(existing.map((it) => it && it.id));
+              const merged = existing.slice();
+              for (const it of appPatch.customNavItems) {
+                if (it && it.id && !existingIds.has(it.id)) {
+                  merged.push(it);
+                  existingIds.add(it.id);
+                }
+              }
+              app.customNavItems = merged;
+            }
+            if (Array.isArray(appPatch.navItems)) {
+              const existing = Array.isArray(app.navItems) ? app.navItems : [];
+              const seen = new Set(existing);
+              for (const n of appPatch.navItems) {
+                if (n && !seen.has(n)) { existing.push(n); seen.add(n); }
+              }
+              app.navItems = existing;
+            }
+            // Any other top-level keys on the app (label, etc.) — patch wins.
+            for (const k of Object.keys(appPatch)) {
+              if (k === 'customNavItems' || k === 'navItems') continue;
+              app[k] = appPatch[k];
+            }
+          }
+        }
+        const installed = new Set(Array.isArray(manifest.installedComponents)
+          ? manifest.installedComponents : []);
+        installed.add(bundle._id);
+        manifest.installedComponents = Array.from(installed).sort();
+        return manifest;
+      }
+
+      // Curated set of standard objects we DON'T surface in the engagement's
+      // app launcher / nav menu — security and admin plumbing that an
+      // engagement author rarely wants visible to demo users. Picker
+      // auto-population of navItems filters these out.
+      const NAV_EXCLUDE = new Set([
+        "Profile", "PermissionSet", "PermissionSetAssignment",
+        "ObjectPermissions", "FieldPermissions",
+        "Group", "GroupMember", "UserRole",
+        "RecordType", "BusinessProcess",
+        "ApprovalSubmission", "ApprovalSubmissionDetail", "ApprovalWorkItem",
+        "Macro", "MacroInstruction", "MacroUsage",
+        "QuickText", "QuickTextUsage",
+        "ContactPointAddress", "ContactPointEmail", "ContactPointPhone",
+        "ContactPointConsent", "ContactPointTypeConsent",
+        "CommSubscription", "CommSubscriptionChannelType",
+        "CommSubscriptionConsent", "CommSubscriptionTiming",
+        "AuthorizationForm", "AuthorizationFormConsent",
+        "AuthorizationFormDataUse", "AuthorizationFormText",
+        "DataUseLegalBasis", "DataUsePurpose",
+        "DuplicateRecordItem", "DuplicateRecordSet",
+        "ChangeRequest", "ChangeRequestRelatedIssue", "ChangeRequestRelatedItem",
+        "Incident", "IncidentRelatedItem",
+        "Problem", "ProblemIncident", "ProblemRelatedItem",
+        "Address", "DandBCompany", "JobProfile",
+        "ContentDocument", "ContentDocumentLink", "ContentVersion",
+        "Note", "Attachment", "DigitalSignature", "Image",
+        "Individual", "PartyConsent",
+        "LegalEntity", "BusinessBrand", "BusinessProfile",
+        "Customer", "Seller", "Site",
+        "PartnerRole", "Recommendation",
+        "RecordAction", "RecordActnSelItemExtrc",
+        "RecordAlert", "RecordAlertActionableTarget",
+      ]);
+
+      // Curated default nav for a freshly-scaffolded Sales Console app.
+      // The Picker intersects this with the engagement's picked-and-resident
+      // objects so the nav stays short and Sales-focused even when the
+      // engagement picks a lot of objects. Everything else is still
+      // reachable via the App Launcher; this list just trims the top bar.
+      // Edit the nav per engagement via a future "Nav editor" admin tool.
+      const SALES_CONSOLE_DEFAULT_NAV = [
+        "Account", "Contact", "Lead",
+        "Opportunity", "Quote", "QuoteLineItem",
+        "Product2", "Pricebook2", "PricebookEntry",
+        "Case",
+        "WorkOrder", "WorkOrderLineItem", "ServiceAppointment",
+        "Task", "Event", "Asset",
+        "Campaign", "Order",
+      ];
+
+      function buildNavItemsForApp(picked, sourceObjects) {
+        const out = [];
+        // First pass: include curated Sales Console objects that are picked
+        // and resident (not stubs) so the default nav is clean.
+        for (const name of SALES_CONSOLE_DEFAULT_NAV) {
+          if (!picked.has(name)) continue;
+          if (NAV_EXCLUDE.has(name)) continue;
+          const obj = sourceObjects[name];
+          if (!obj || obj._stub) continue;
+          out.push(name);
+        }
+        return out;
+      }
+
+      /**
+       * Walk every Lookup / MasterDetail on every picked object, transitively
+       * collecting any referenced object that exists in the source. Also
+       * records the reverse map (target -> list of referencing source.fields)
+       * so the audit panel can show why each candidate is being pulled in.
+       *
+       * Returns:
+       *   closure       - Set<string>: picked + transitive lookup targets
+       *   autoAdded     - string[]: closure minus picked, sorted
+       *   referrers     - {target: [{source: "Object.field", isPickedSource: bool}, ...]}
+       *   unresolvable  - [{source: "Object.field", target}, ...] — for exclude mode,
+       *                   these lookup fields would be stripped
+       */
+      function analyzeLookups(pickedSet, sourceObjects) {
+        const closure = new Set(pickedSet);
+        const referrers = {};
+        const unresolvable = []; // populated below
+        const queue = Array.from(pickedSet);
+        while (queue.length > 0) {
+          const name = queue.shift();
+          const obj = sourceObjects[name];
+          if (!obj) continue;
+          const isPickedSource = pickedSet.has(name);
+          for (const [fname, fdef] of Object.entries(obj.fields || {})) {
+            const t = fdef.type;
+            if (t !== "Lookup" && t !== "MasterDetail") continue;
+            const targets = [];
+            if (fdef.referenceTo) targets.push(fdef.referenceTo);
+            if (Array.isArray(fdef.polymorphicReferenceTo)) {
+              targets.push(...fdef.polymorphicReferenceTo);
+            }
+            for (const target of targets) {
+              if (!target) continue;
+              if (pickedSet.has(target)) continue; // already user-picked, no audit
+              // Record this referrer
+              if (!referrers[target]) referrers[target] = [];
+              referrers[target].push({ source: `${name}.${fname}`, isPickedSource });
+              // Only walk into source-resident targets
+              if (sourceObjects[target] && !closure.has(target)) {
+                closure.add(target);
+                queue.push(target);
+              }
+            }
+          }
+        }
+        // Build the "exclude mode would FULLY DROP these" list. A source
+        // field is fully dropped only if NONE of its targets are picked.
+        // Polymorphic refs with at least one picked target get narrowed,
+        // not dropped, so we exclude them from the unresolvable count.
+        const sourceTargetsMap = {}; // sourceField -> Set<target>
+        for (const [target, refs] of Object.entries(referrers)) {
+          for (const ref of refs) {
+            if (!ref.isPickedSource) continue;
+            const key = ref.source;
+            if (!sourceTargetsMap[key]) sourceTargetsMap[key] = new Set();
+            sourceTargetsMap[key].add(target);
+          }
+        }
+        // Look back into sourceObjects to figure out each source field's
+        // FULL target list, then compare to which targets are picked.
+        for (const [sourceField, unpickedTargets] of Object.entries(sourceTargetsMap)) {
+          const [objName, fname] = sourceField.split(".");
+          const obj = sourceObjects[objName];
+          const fdef = obj && obj.fields && obj.fields[fname];
+          if (!fdef) {
+            for (const target of unpickedTargets) {
+              unresolvable.push({ source: sourceField, target });
+            }
+            continue;
+          }
+          // Compute full target list for this field
+          const allTargets = [];
+          if (fdef.referenceTo) allTargets.push(fdef.referenceTo);
+          if (Array.isArray(fdef.polymorphicReferenceTo)) {
+            allTargets.push(...fdef.polymorphicReferenceTo);
+          }
+          const anyPicked = allTargets.some((t) => t && pickedSet.has(t));
+          if (anyPicked) continue; // field will be narrowed, not dropped
+          for (const target of unpickedTargets) {
+            unresolvable.push({ source: sourceField, target });
+          }
+        }
+        const autoAdded = [];
+        for (const n of closure) if (!pickedSet.has(n)) autoAdded.push(n);
+        autoAdded.sort();
+        return { closure, autoAdded, referrers, unresolvable };
+      }
+
+      /**
+       * Build the engagement schema output payload, honoring the user's
+       * lookup-resolution mode.
+       *
+       * mode = "include": closure semantics. Picked objects + every transitive
+       *   lookup-target dependency get written. Engagement schema is
+       *   self-consistent at the cost of including objects the user didn't
+       *   pick explicitly.
+       *
+       * mode = "exclude": picked-only. Lookup fields whose targets aren't in
+       *   the picked set get STRIPPED from each object's field map. The
+       *   engagement schema stays slim but loses those relationships entirely.
+       *
+       * In both modes, custom (__c) objects from the existing engagement
+       * schema are preserved as-is.
+       *
+       * Returns { output, autoAdded, dropped }:
+       *   autoAdded - objects pulled in by include mode (empty in exclude mode)
+       *   dropped   - lookup fields stripped by exclude mode (empty in include mode)
+       */
+      function buildOutputSchema(currentSchema, picked, sourceObjects, objectIndex, mode) {
+        const analysis = analyzeLookups(picked, sourceObjects);
+        const out = { objects: {} };
+        // Preserve custom objects from existing engagement schema.
+        for (const [name, obj] of Object.entries(currentSchema?.objects || {})) {
+          if (name.endsWith("__c")) {
+            out.objects[name] = obj;
+          }
+        }
+
+        if (mode === "exclude") {
+          // Picked only; strip lookup fields whose targets aren't picked.
+          // Polymorphic refs are narrowed to picked targets instead of
+          // being fully dropped — real Salesforce behavior: Task.WhatId
+          // still works for Account if Account is picked, even if a
+          // dozen other potential targets aren't.
+          const dropped = [];     // fully stripped (no picked target)
+          const narrowed = [];    // poly refs whose target list was trimmed
+          for (const name of picked) {
+            const obj = sourceObjects[name];
+            if (!obj) continue;
+            const newFields = {};
+            for (const [fname, fdef] of Object.entries(obj.fields || {})) {
+              const t = fdef.type;
+              if (t === "Lookup" || t === "MasterDetail") {
+                // Single-target: strip if target not picked.
+                if (fdef.referenceTo && !fdef.polymorphicReferenceTo) {
+                  if (!picked.has(fdef.referenceTo)) {
+                    dropped.push({ source: `${name}.${fname}`, targets: [fdef.referenceTo] });
+                    continue;
+                  }
+                }
+                // Polymorphic: narrow to picked subset, drop only if empty.
+                if (Array.isArray(fdef.polymorphicReferenceTo)) {
+                  const all = fdef.polymorphicReferenceTo;
+                  const keep = all.filter((tt) => tt && picked.has(tt));
+                  if (keep.length === 0) {
+                    dropped.push({ source: `${name}.${fname}`, targets: all });
+                    continue;
+                  }
+                  if (keep.length < all.length) {
+                    narrowed.push({
+                      source: `${name}.${fname}`,
+                      kept: keep,
+                      removed: all.filter((tt) => !keep.includes(tt)),
+                    });
+                    newFields[fname] = { ...fdef, polymorphicReferenceTo: keep };
+                    continue;
+                  }
+                  // All targets kept — fall through to assign as-is below.
+                }
+              }
+              newFields[fname] = fdef;
+            }
+            out.objects[name] = {
+              ...obj,
+              fields: newFields,
+              _basePackages: objectIndex[name] || [],
+            };
+          }
+          return { output: out, autoAdded: [], dropped, narrowed };
+        }
+
+        // Default = "include" mode (closure)
+        for (const name of analysis.closure) {
+          const obj = sourceObjects[name];
+          if (!obj) continue;
+          out.objects[name] = {
+            ...obj,
+            _basePackages: objectIndex[name] || [],
+          };
+        }
+        return { output: out, autoAdded: analysis.autoAdded, dropped: [] };
+      }
+
+      // -----------------------------------------------------------------
+      // Selection helpers.
+      // -----------------------------------------------------------------
+
+      function packageState(pkg, picked) {
+        const total = pkg.objects.length;
+        if (total === 0) return "off"; // empty package (e.g., Manufacturing)
+        let countOn = 0;
+        for (const name of pkg.objects) if (picked.has(name)) countOn++;
+        if (countOn === 0) return "off";
+        if (countOn === total) return "on";
+        return "indeterminate";
+      }
+
+      // -----------------------------------------------------------------
+      // Root component.
+      // -----------------------------------------------------------------
+
+      function App() {
+        const [data, setData] = useState(null);
+        const [loadError, setLoadError] = useState(null);
+        const [picked, setPicked] = useState(() => new Set());
+        const [expanded, setExpanded] = useState(() => new Set(["core"]));
+        const [searchTerm, setSearchTerm] = useState("");
+        const [engagementSlug, setEngagementSlug] = useState(() => {
+          const params = new URLSearchParams(window.location.search);
+          return params.get("engagement") || "";
+        });
+        const [availableEngagements, setAvailableEngagements] = useState([]);
+        const [currentEngagementSchema, setCurrentEngagementSchema] = useState(null);
+        const [currentEngagementManifest, setCurrentEngagementManifest] = useState(null);
+        const [isNewEngagement, setIsNewEngagement] = useState(false);
+        const [newDisplayName, setNewDisplayName] = useState("");
+        const [templateManifest, setTemplateManifest] = useState(null);
+        const [templateSeed, setTemplateSeed] = useState(null);
+        const [availableComponents, setAvailableComponents] = useState([]);
+        const [selectedComponents, setSelectedComponents] = useState(() => new Set());
+        const [installedComponents, setInstalledComponents] = useState(() => new Set());
+        const [lookupResolutionMode, setLookupResolutionMode] = useState(() => {
+          return localStorage.getItem("poc:schemaPicker:lookupMode") || "include";
+        });
+        const [showAuditDetails, setShowAuditDetails] = useState(false);
+        const [saveStatus, setSaveStatus] = useState(null);
+
+        useEffect(() => {
+          localStorage.setItem("poc:schemaPicker:lookupMode", lookupResolutionMode);
+        }, [lookupResolutionMode]);
+
+        // Initial load: metadata source + engagement (if slug in URL).
+        useEffect(() => {
+          (async () => {
+            try {
+              const [objects, packages, tmplManifest, tmplSeed, compIndex] = await Promise.all([
+                fetchJson("../metadata-source/objects.json"),
+                fetchJson("../metadata-source/packages.json"),
+                fetchJson("../../engagements/_template/manifest.json").catch(() => null),
+                fetchJson("../../engagements/_template/seed.json").catch(() => null),
+                fetchJson("../optional-components/_index.json").catch(() => null),
+              ]);
+              setData({ objects, packages });
+              setTemplateManifest(tmplManifest);
+              setTemplateSeed(tmplSeed);
+
+              // Pull each optional-component bundle's component.json. Bundles
+              // that 404 are silently dropped — they're optional and the picker
+              // shouldn't break if one's malformed.
+              if (compIndex && Array.isArray(compIndex.components)) {
+                const bundles = await Promise.all(
+                  compIndex.components.map(async (id) => {
+                    try {
+                      const meta = await fetchJson(`../optional-components/${id}/component.json`);
+                      return { ...meta, _id: id };
+                    } catch (_) {
+                      return null;
+                    }
+                  })
+                );
+                setAvailableComponents(bundles.filter(Boolean));
+              }
+
+              // Seed picked with every defaultChecked package's objects so Core
+              // starts pre-selected as a sensible default. User can still uncheck
+              // the package or individual objects. The engagement-load effect
+              // (if a slug is present) overrides this with the union of
+              // (existing engagement standards) + (defaultChecked packages).
+              const seed = new Set();
+              for (const pkg of packages.packages) {
+                if (pkg.defaultChecked) {
+                  for (const n of pkg.objects) seed.add(n);
+                }
+              }
+              setPicked(seed);
+
+              // Populate the dropdown by reading engagements/_index.json (the
+              // static-site index of engagement slugs the schema-picker itself
+              // writes on new-engagement scaffold). Falls back to ["wesbobs"]
+              // if the index file is missing.
+              let known = [];
+              try {
+                const indexRes = await fetch("../../engagements/_index.json");
+                if (indexRes.ok) {
+                  const indexData = await indexRes.json();
+                  known = Array.isArray(indexData.engagements)
+                    ? indexData.engagements.slice().sort()
+                    : [];
+                }
+              } catch (_) {
+                // index missing — fall through to the safety net below
+              }
+              if (known.length === 0) known = ["wesbobs"];
+              setAvailableEngagements(known);
+
+              // Wire up the global search input.
+              const searchEl = document.getElementById("search");
+              const onSearch = (e) => setSearchTerm(e.target.value);
+              searchEl.addEventListener("input", onSearch);
+              return () => searchEl.removeEventListener("input", onSearch);
+            } catch (err) {
+              setLoadError(err.message);
+            }
+          })();
+        }, []);
+
+        // Load existing engagement when slug changes. Probes manifest.json AND
+        // schema.json so we can distinguish "fully scaffolded" from "new" from
+        // "partially scaffolded (schema exists but manifest missing)".
+        useEffect(() => {
+          if (!engagementSlug || !data) return;
+          (async () => {
+            const [manifest, schema] = await Promise.all([
+              fetchJson(`../../engagements/${engagementSlug}/manifest.json`).catch(() => null),
+              fetchJson(`../../engagements/${engagementSlug}/schema.json`).catch(() => null),
+            ]);
+            setCurrentEngagementManifest(manifest);
+            setCurrentEngagementSchema(schema);
+            // Populate the installed-components set from the manifest.
+            setInstalledComponents(
+              new Set((manifest && Array.isArray(manifest.installedComponents))
+                ? manifest.installedComponents
+                : [])
+            );
+            // Clear any in-progress component selections when switching engagements.
+            setSelectedComponents(new Set());
+
+            // "New engagement" = manifest.json doesn't exist. We'll scaffold it
+            // (and seed.json if missing) when the user clicks Save.
+            const isNew = manifest == null;
+            setIsNewEngagement(isNew);
+            if (isNew) {
+              // Default the displayName to a titleized slug ("test-engagement" -> "Test Engagement").
+              const titleized = engagementSlug
+                .split(/[-_]/)
+                .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+                .join(" ");
+              setNewDisplayName(titleized);
+            } else {
+              setNewDisplayName("");
+            }
+
+            // Seed picked: union of existing engagement standards + defaultChecked packages.
+            const initial = new Set();
+            if (schema && schema.objects) {
+              for (const name of Object.keys(schema.objects)) {
+                if (!name.endsWith("__c") && data.objects.objects[name]) {
+                  initial.add(name);
+                }
+              }
+            }
+            for (const pkg of data.packages.packages) {
+              if (pkg.defaultChecked) {
+                for (const n of pkg.objects) initial.add(n);
+              }
+            }
+            setPicked(initial);
+          })();
+        }, [engagementSlug, data]);
+
+        const togglePackage = useCallback((pkg) => {
+          setPicked((prev) => {
+            const next = new Set(prev);
+            const state = packageState(pkg, prev);
+            if (state === "on") {
+              for (const n of pkg.objects) next.delete(n);
+            } else {
+              for (const n of pkg.objects) next.add(n);
+            }
+            return next;
+          });
+        }, []);
+
+        const toggleObject = useCallback((name) => {
+          setPicked((prev) => {
+            const next = new Set(prev);
+            if (next.has(name)) next.delete(name);
+            else next.add(name);
+            return next;
+          });
+        }, []);
+
+        const togglePackageExpanded = useCallback((pkgId) => {
+          setExpanded((prev) => {
+            const next = new Set(prev);
+            if (next.has(pkgId)) next.delete(pkgId);
+            else next.add(pkgId);
+            return next;
+          });
+        }, []);
+
+        // Filter packages/objects by search term.
+        const filteredPackages = useMemo(() => {
+          if (!data) return [];
+          const term = searchTerm.trim().toLowerCase();
+          if (!term) return data.packages.packages;
+
+          return data.packages.packages
+            .map((pkg) => {
+              const labelHit = pkg.label.toLowerCase().includes(term);
+              const matchingObjects = pkg.objects.filter((n) =>
+                n.toLowerCase().includes(term)
+              );
+              if (labelHit) return pkg; // show full package
+              if (matchingObjects.length > 0) {
+                return { ...pkg, objects: matchingObjects, _filtered: true };
+              }
+              return null;
+            })
+            .filter(Boolean);
+        }, [data, searchTerm]);
+
+        // Auto-expand packages that have matching objects when searching.
+        useEffect(() => {
+          if (searchTerm.trim()) {
+            setExpanded(new Set(filteredPackages.map((p) => p.id)));
+          }
+        }, [searchTerm, filteredPackages]);
+
+        const totalFields = useMemo(() => {
+          if (!data) return 0;
+          let total = 0;
+          for (const name of picked) {
+            const obj = data.objects.objects[name];
+            if (obj) total += Object.keys(obj.fields || {}).length;
+          }
+          return total;
+        }, [data, picked]);
+
+        // Live lookup analysis: powers the audit panel and the stat-card
+        // dependency count. Recomputed whenever the picked set changes.
+        const lookupAnalysis = useMemo(() => {
+          if (!data) {
+            return { closure: new Set(), autoAdded: [], referrers: {}, unresolvable: [] };
+          }
+          return analyzeLookups(picked, data.objects.objects);
+        }, [data, picked]);
+
+        const activePackages = useMemo(() => {
+          if (!data) return [];
+          return data.packages.packages.filter(
+            (p) => packageState(p, picked) !== "off"
+          );
+        }, [data, picked]);
+
+        // Install selected optional components into an existing engagement,
+        // WITHOUT touching its schema. Per Matt's direction: a designer adding
+        // Dispatch Console after the fact shouldn't have their modified core
+        // objects overwritten by a stale schema.
+        const handleInstallComponents = useCallback(async () => {
+          if (!engagementSlug || !data) return;
+          const toInstall = availableComponents.filter(
+            (b) => selectedComponents.has(b._id) && !installedComponents.has(b._id)
+          );
+          if (toInstall.length === 0) return;
+
+          if (!window.showDirectoryPicker) {
+            setSaveStatus({
+              kind: "fsaa-error",
+              error: "Optional-component install requires the File System Access API (Chrome/Edge). Manual file copy is documented in each component.json.",
+            });
+            return;
+          }
+
+          try {
+            setSaveStatus({ kind: "fsaa-prompting" });
+            const dir = await window.showDirectoryPicker({ mode: "readwrite" });
+            const engagementsDir = await dir.getDirectoryHandle("engagements", { create: false });
+            const slugDir = await engagementsDir.getDirectoryHandle(engagementSlug, { create: false });
+
+            // Load current manifest
+            const manifestHandle = await slugDir.getFileHandle("manifest.json", { create: false });
+            const manifestFile = await manifestHandle.getFile();
+            const manifest = JSON.parse(await manifestFile.text());
+
+            const allWritten = [];
+            for (const bundle of toInstall) {
+              const written = await installComponentBundle(bundle, slugDir);
+              allWritten.push(...written);
+              applyManifestPatch(manifest, bundle);
+            }
+
+            // Persist updated manifest
+            const mw = await manifestHandle.createWritable();
+            await mw.write(JSON.stringify(manifest, null, 2));
+            await mw.close();
+            allWritten.push("manifest.json");
+
+            // Update in-memory state so the UI reflects the install
+            setCurrentEngagementManifest(manifest);
+            setInstalledComponents(new Set(manifest.installedComponents || []));
+            setSelectedComponents(new Set());
+
+            setSaveStatus({
+              kind: "fsaa-success",
+              files: allWritten,
+              isNew: false,
+              componentsInstalled: toInstall.map((b) => b.label),
+            });
+          } catch (err) {
+            if (err.name === "AbortError") {
+              setSaveStatus(null);
+              return;
+            }
+            setSaveStatus({ kind: "fsaa-error", error: err.message });
+          }
+        }, [engagementSlug, data, availableComponents, selectedComponents, installedComponents]);
+
+        const handleSave = useCallback(async () => {
+          if (!data || !engagementSlug) return;
+
+          // Before building the schema, auto-include any objects required by
+          // selected optional-component bundles. Without this, scaffolding
+          // with FSL Mobile checked but no WorkOrder picked produces a
+          // schema that crashes the runtime when the shell mounts.
+          const componentRequired = new Set();
+          for (const bundle of availableComponents) {
+            if (!selectedComponents.has(bundle._id)) continue;
+            for (const o of bundle.requiresObjects || []) {
+              if (data.objects.objects[o] && !picked.has(o)) {
+                componentRequired.add(o);
+              }
+            }
+          }
+          const effectivePicked = new Set(picked);
+          for (const o of componentRequired) effectivePicked.add(o);
+
+          // Build the engagement schema (always written). buildOutputSchema
+          // either includes transitive lookup deps (include mode) or strips
+          // unresolvable lookup fields (exclude mode), per user preference.
+          const { output: schemaOutput, autoAdded, dropped } = buildOutputSchema(
+            currentEngagementSchema,
+            effectivePicked,
+            data.objects.objects,
+            data.packages.objectIndex,
+            lookupResolutionMode
+          );
+
+          // For new engagements, also build manifest + seed from the template.
+          const filesToWrite = [
+            { name: "schema.json", content: JSON.stringify(schemaOutput, null, 2) },
+          ];
+          if (isNewEngagement) {
+            // Auto-populate the default app's navItems from the picked
+            // standard objects, filtering out admin/security plumbing so
+            // the launcher isn't noisy.
+            const autoNavItems = buildNavItemsForApp(effectivePicked, data.objects.objects);
+            const templateApps = (templateManifest && templateManifest.apps) || {};
+            const defaultAppKey =
+              (templateManifest && templateManifest.defaultApp) ||
+              Object.keys(templateApps)[0] || "Console";
+            const builtApps = JSON.parse(JSON.stringify(templateApps));
+            if (!builtApps[defaultAppKey]) {
+              builtApps[defaultAppKey] = { label: defaultAppKey };
+            }
+            builtApps[defaultAppKey].navItems = autoNavItems;
+            if (!Array.isArray(builtApps[defaultAppKey].customNavItems)) {
+              builtApps[defaultAppKey].customNavItems = [];
+            }
+
+            const manifestOutput = {
+              ...(templateManifest || {}),
+              slug: engagementSlug,
+              displayName: newDisplayName || engagementSlug,
+              client: (templateManifest && templateManifest.client) || "TBD",
+              industry: (templateManifest && templateManifest.industry) || "TBD",
+              seedVersion: 1,
+              runtimeVersion: (templateManifest && templateManifest.runtimeVersion) || "0.1.x",
+              defaultProfile: (templateManifest && templateManifest.defaultProfile) || "Sales_Rep",
+              defaultApp: defaultAppKey,
+              activeModules: (templateManifest && templateManifest.activeModules) || {
+                schema: true, seed: true, layouts: true,
+                flows: false, automations: false, permissions: false,
+              },
+              components: (templateManifest && templateManifest.components) || {},
+              apps: builtApps,
+              description: `${newDisplayName || engagementSlug} — scaffolded by schema-picker.`,
+              basePackages: Array.from(
+                new Set(
+                  Array.from(picked).flatMap(
+                    (n) => data.packages.objectIndex[n] || []
+                  )
+                )
+              ).sort(),
+            };
+            filesToWrite.unshift({
+              name: "manifest.json",
+              content: JSON.stringify(manifestOutput, null, 2),
+            });
+            if (templateSeed) {
+              // Build seed.json from the template, then inject ObjectPermissions
+              // rows for every picked-or-closure object so the default
+              // System_Administrator_Profile has full CRUD out of the box.
+              // (Linter rule `permset-object-coverage` requires this for __c
+              // objects; we extend it to ALL objects so the sys-admin user can
+              // actually read/write everything the picker put in scope.)
+              const seedScaffold = JSON.parse(JSON.stringify(templateSeed));
+              // Identify the sys-admin permset; templates seed it as
+              // System_Administrator_Profile with Id 0PS000000000001.
+              const sysAdminPermset = (seedScaffold.PermissionSet || []).find(
+                (p) => p && p.Name && p.Name.includes("System_Administrator")
+              );
+              if (sysAdminPermset) {
+                // Start from template rows, stripping bare-comment placeholders
+                const opClean = (seedScaffold.ObjectPermissions || []).filter(
+                  (r) => !(r && r._comment && Object.keys(r).length === 1)
+                );
+                // Track existing (ParentId, SobjectType) pairs so we never write a duplicate
+                const seen = new Set(
+                  opClean
+                    .filter((r) => r && r.ParentId && r.SobjectType)
+                    .map((r) => `${r.ParentId}::${r.SobjectType}`)
+                );
+                const allInSchema = Array.from(
+                  new Set([...Object.keys(schemaOutput.objects)])
+                ).sort();
+                let nextId = opClean.length + 1;
+                for (const sobj of allInSchema) {
+                  const key = `${sysAdminPermset.Id}::${sobj}`;
+                  if (seen.has(key)) continue;
+                  opClean.push({
+                    Id: `6v0${String(nextId++).padStart(12, "0")}`,
+                    ParentId: sysAdminPermset.Id,
+                    Name: `System_Administrator_Profile::${sobj}`,
+                    SobjectType: sobj,
+                    PermissionsRead: true,
+                    PermissionsCreate: true,
+                    PermissionsEdit: true,
+                    PermissionsDelete: true,
+                    PermissionsViewAllRecords: true,
+                    PermissionsModifyAllRecords: true,
+                  });
+                  seen.add(key);
+                }
+                // Final defensive dedupe — in case the template itself shipped
+                // duplicates (which we saw with testengage4's Account rows).
+                const dedupedSeen = new Set();
+                seedScaffold.ObjectPermissions = opClean.filter((r) => {
+                  if (!r || !r.ParentId || !r.SobjectType) return true;
+                  const k = `${r.ParentId}::${r.SobjectType}`;
+                  if (dedupedSeen.has(k)) return false;
+                  dedupedSeen.add(k);
+                  return true;
+                });
+              }
+              filesToWrite.splice(1, 0, {
+                name: "seed.json",
+                content: JSON.stringify(seedScaffold, null, 2),
+              });
+            }
+          }
+
+          // Try File System Access API; fall back to sequential downloads.
+          if (window.showDirectoryPicker) {
+            try {
+              setSaveStatus({ kind: "fsaa-prompting" });
+              const dir = await window.showDirectoryPicker({ mode: "readwrite" });
+              // Progress tracking: the save modal listens to fsaa-working
+              // status updates and renders a step list. We bump steps as
+              // we cross each phase: opening dir, writing each file,
+              // copying layouts, updating the engagement index.
+              const steps = [];
+              const pushStep = (msg) => {
+                steps.push(msg);
+                setSaveStatus({
+                  kind: "fsaa-working",
+                  current: msg,
+                  steps: steps.slice(),
+                });
+              };
+              pushStep("Opening engagements/ directory");
+              const engagementsDir = await dir.getDirectoryHandle("engagements", {
+                create: false,
+              });
+              const slugDir = await engagementsDir.getDirectoryHandle(
+                engagementSlug,
+                { create: true }
+              );
+              const written = [];
+              for (const f of filesToWrite) {
+                pushStep(`Writing ${f.name}`);
+                const fileHandle = await slugDir.getFileHandle(f.name, { create: true });
+                const writable = await fileHandle.createWritable();
+                await writable.write(f.content);
+                await writable.close();
+                written.push(f.name);
+              }
+              // For new engagements, also install any user-selected optional
+              // components (writes their files + re-merges manifest with the
+              // bundle's patch). For existing engagements, components are
+              // installed via the separate handleInstallComponents button.
+              if (isNewEngagement) {
+                const toInstall = availableComponents.filter((b) => selectedComponents.has(b._id));
+                if (toInstall.length > 0) {
+                  pushStep(`Installing ${toInstall.length} component bundle${toInstall.length === 1 ? '' : 's'}`);
+                  // Load the manifest we just wrote so we can merge patches in.
+                  const manifestHandle = await slugDir.getFileHandle("manifest.json", { create: false });
+                  const manifestFile = await manifestHandle.getFile();
+                  const manifest = JSON.parse(await manifestFile.text());
+                  for (const bundle of toInstall) {
+                    try {
+                      pushStep(`Installing ${bundle._id}`);
+                      const compFiles = await installComponentBundle(bundle, slugDir);
+                      written.push(...compFiles);
+                      applyManifestPatch(manifest, bundle);
+                    } catch (compErr) {
+                      console.warn(`Failed to install bundle ${bundle._id}:`, compErr);
+                    }
+                  }
+                  const mw = await manifestHandle.createWritable();
+                  await mw.write(JSON.stringify(manifest, null, 2));
+                  await mw.close();
+                }
+              }
+
+              // For new engagements, copy any matching default layouts
+              // from `_template/layouts/` into the engagement. Generated
+              // by `scripts/convert_layouts.py` from a SF Metadata API
+              // layout retrieve. Only objects that the user picked get
+              // a layout; the rest fall through to GenericRecordPage at
+              // runtime. The runtime still treats every layout file as
+              // optional, so failures here are non-fatal.
+              if (isNewEngagement) {
+                try {
+                  pushStep("Copying default layouts from _template");
+                  const tmplRoot = await engagementsDir.getDirectoryHandle("_template", { create: false });
+                  const tmplLayouts = await tmplRoot.getDirectoryHandle("layouts", { create: false });
+                  const slugLayouts = await slugDir.getDirectoryHandle("layouts", { create: true });
+                  const pickedObjs = Object.keys(schemaOutput.objects || {});
+                  let copied = 0;
+                  for (const obj of pickedObjs) {
+                    try {
+                      const srcHandle = await tmplLayouts.getFileHandle(`${obj}.json`, { create: false });
+                      const srcText = await (await srcHandle.getFile()).text();
+                      const destHandle = await slugLayouts.getFileHandle(`${obj}.json`, { create: true });
+                      const w = await destHandle.createWritable();
+                      await w.write(srcText);
+                      await w.close();
+                      copied++;
+                    } catch (_) {
+                      // No template layout for this object — that's
+                      // expected for ~half the schema (custom objects,
+                      // anything not in the standard layout retrieve).
+                    }
+                  }
+                  if (copied) {
+                    written.push(`layouts/* (${copied} default layouts from _template)`);
+                  }
+                } catch (layErr) {
+                  console.warn("Could not copy default layouts from _template:", layErr);
+                }
+              }
+
+              if (isNewEngagement) {
+                try {
+                  pushStep("Updating engagements/_index.json");
+                  let indexData = { engagements: [] };
+                  try {
+                    const existingHandle = await engagementsDir.getFileHandle("_index.json", { create: false });
+                    const existingFile = await existingHandle.getFile();
+                    indexData = JSON.parse(await existingFile.text());
+                  } catch (_) {
+                    // _index.json doesn't exist yet — that's fine; we'll create it.
+                  }
+                  const slugs = Array.isArray(indexData.engagements) ? indexData.engagements : [];
+                  if (!slugs.includes(engagementSlug)) {
+                    slugs.push(engagementSlug);
+                    slugs.sort();
+                  }
+                  const indexHandle = await engagementsDir.getFileHandle("_index.json", { create: true });
+                  const indexWritable = await indexHandle.createWritable();
+                  await indexWritable.write(JSON.stringify({ ...indexData, engagements: slugs }, null, 2));
+                  await indexWritable.close();
+                  written.push("../_index.json");
+                } catch (idxErr) {
+                  // Non-fatal — index update failure shouldn't block the scaffold.
+                  console.warn("Could not update engagements/_index.json:", idxErr);
+                }
+              }
+              setSaveStatus({
+                kind: "fsaa-success",
+                files: written,
+                isNew: isNewEngagement,
+                autoAdded: autoAdded,
+                dropped: dropped,
+                mode: lookupResolutionMode,
+                componentRequired: Array.from(componentRequired).sort(),
+              });
+              return;
+            } catch (err) {
+              if (err.name === "AbortError") {
+                setSaveStatus(null);
+                return;
+              }
+              setSaveStatus({ kind: "fsaa-error", error: err.message });
+              // Fall through to download.
+            }
+          }
+
+          // Download fallback — sequential file downloads.
+          for (const f of filesToWrite) {
+            const blob = new Blob([f.content], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = f.name;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            await new Promise((r) => setTimeout(r, 200));
+          }
+          setSaveStatus({
+            kind: "download-success",
+            files: filesToWrite.map((f) => f.name),
+            isNew: isNewEngagement,
+            autoAdded: autoAdded,
+            componentRequired: Array.from(componentRequired).sort(),
+          });
+        }, [
+          data,
+          engagementSlug,
+          picked,
+          currentEngagementSchema,
+          isNewEngagement,
+          newDisplayName,
+          templateManifest,
+          templateSeed,
+          lookupResolutionMode,
+          availableComponents,
+          selectedComponents,
+        ]);
+
+        if (loadError) {
+          return (
+            <div className="error-banner">
+              Failed to load metadata source: {loadError}
+            </div>
+          );
+        }
+
+        if (!data) {
+          return <div className="loading">Loading metadata source…</div>;
+        }
+
+        return (
+          <>
+            <div className="engagement-strip">
+              <span className="strip-label">Engagement:</span>
+              <select
+                value={engagementSlug}
+                onChange={(e) => setEngagementSlug(e.target.value)}
+              >
+                <option value="">(none — pick or type below)</option>
+                {availableEngagements.map((slug) => (
+                  <option key={slug} value={slug}>
+                    {slug}
+                  </option>
+                ))}
+              </select>
+              <span style={{ color: "var(--muted)" }}>or</span>
+              <input
+                type="text"
+                placeholder="new-engagement-slug"
+                value={availableEngagements.includes(engagementSlug) ? "" : engagementSlug}
+                onChange={(e) => setEngagementSlug(e.target.value)}
+                style={{ width: "180px" }}
+              />
+              {isNewEngagement && engagementSlug && (
+                <>
+                  <span style={{ color: "var(--success-green)", fontWeight: 600 }}>
+                    ✦ new engagement
+                  </span>
+                  <span className="strip-label">Display name:</span>
+                  <input
+                    type="text"
+                    value={newDisplayName}
+                    onChange={(e) => setNewDisplayName(e.target.value)}
+                    placeholder="Display name"
+                    style={{ width: "200px" }}
+                  />
+                </>
+              )}
+              <div className="actions">
+                {!isNewEngagement && (() => {
+                  const pendingInstalls = availableComponents.filter(
+                    (b) => selectedComponents.has(b._id) && !installedComponents.has(b._id)
+                  );
+                  return (
+                    <button
+                      disabled={!engagementSlug || pendingInstalls.length === 0}
+                      onClick={handleInstallComponents}
+                      title="Copy selected component files into the engagement folder and merge manifest. Does NOT touch schema.json."
+                    >
+                      {pendingInstalls.length > 0
+                        ? `Install ${pendingInstalls.length} component${pendingInstalls.length === 1 ? "" : "s"}`
+                        : "Install components"}
+                    </button>
+                  );
+                })()}
+                <button
+                  className="primary"
+                  disabled={!engagementSlug || picked.size === 0}
+                  onClick={handleSave}
+                >
+                  {isNewEngagement ? "Scaffold engagement" : "Save schema to engagement"}
+                </button>
+              </div>
+            </div>
+
+            <div className="picker">
+              <div className="tree-panel">
+                {filteredPackages.length === 0 && (
+                  <div className="empty-state" style={{ padding: "1rem" }}>
+                    No packages or objects match "{searchTerm}".
+                  </div>
+                )}
+                {filteredPackages.map((pkg) => (
+                  <PackageNode
+                    key={pkg.id}
+                    pkg={pkg}
+                    picked={picked}
+                    expanded={expanded.has(pkg.id) || pkg._filtered}
+                    onToggleExpand={() => togglePackageExpanded(pkg.id)}
+                    onTogglePackage={() => togglePackage(pkg)}
+                    onToggleObject={toggleObject}
+                    objects={data.objects.objects}
+                    objectIndex={data.objects.objects}
+                  />
+                ))}
+              </div>
+
+              <div className="summary-panel">
+                <h2>Selection summary</h2>
+                <div className="stat-grid">
+                  <div className="stat-card">
+                    <div className="number">{picked.size}</div>
+                    <div className="label">
+                      Objects
+                      {lookupAnalysis.autoAdded.length > 0 && lookupResolutionMode === "include" && (
+                        <span style={{ display: "block", color: "var(--selected-border)", fontWeight: 600, fontSize: "0.6875rem" }}>
+                          +{lookupAnalysis.autoAdded.length} lookup deps
+                        </span>
+                      )}
+                      {lookupAnalysis.unresolvable.length > 0 && lookupResolutionMode === "exclude" && (
+                        <span style={{ display: "block", color: "var(--warning-amber)", fontWeight: 600, fontSize: "0.6875rem" }}>
+                          −{lookupAnalysis.unresolvable.length} lookups dropped
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <div className="stat-card">
+                    <div className="number">{totalFields.toLocaleString()}</div>
+                    <div className="label">Fields</div>
+                  </div>
+                </div>
+                <h3>Lookup dependency resolution</h3>
+                <div className="lookup-mode-toggle">
+                  <label className={lookupResolutionMode === "include" ? "active" : ""}>
+                    <input
+                      type="radio"
+                      name="lookup-mode"
+                      value="include"
+                      checked={lookupResolutionMode === "include"}
+                      onChange={() => setLookupResolutionMode("include")}
+                    />
+                    <span className="mode-label">
+                      <strong>Auto-include</strong>
+                      <span className="mode-hint">
+                        Pull in referenced objects so lookups resolve. Engagement schema bloats but stays complete.
+                      </span>
+                    </span>
+                  </label>
+                  <label className={lookupResolutionMode === "exclude" ? "active" : ""}>
+                    <input
+                      type="radio"
+                      name="lookup-mode"
+                      value="exclude"
+                      checked={lookupResolutionMode === "exclude"}
+                      onChange={() => setLookupResolutionMode("exclude")}
+                    />
+                    <span className="mode-label">
+                      <strong>Exclude</strong>
+                      <span className="mode-hint">
+                        Drop lookup fields whose targets aren't picked. Slimmer schema, fewer cross-object references.
+                      </span>
+                    </span>
+                  </label>
+                </div>
+                {(lookupAnalysis.autoAdded.length > 0 || lookupAnalysis.unresolvable.length > 0) && (
+                  <div className="audit-panel">
+                    <div
+                      className="audit-toggle"
+                      onClick={() => setShowAuditDetails((v) => !v)}
+                    >
+                      <span className="caret">{showAuditDetails ? "▼" : "▶"}</span>
+                      <span>
+                        {lookupResolutionMode === "include"
+                          ? `${lookupAnalysis.autoAdded.length} auto-include candidate${lookupAnalysis.autoAdded.length === 1 ? "" : "s"}`
+                          : `${lookupAnalysis.unresolvable.length} lookup field${lookupAnalysis.unresolvable.length === 1 ? "" : "s"} will be stripped`}
+                        {" "}({Object.keys(lookupAnalysis.referrers).length} target{Object.keys(lookupAnalysis.referrers).length === 1 ? "" : "s"})
+                      </span>
+                    </div>
+                    {showAuditDetails && (
+                      <div className="audit-body">
+                        {Object.keys(lookupAnalysis.referrers).sort().map((target) => {
+                          const refs = lookupAnalysis.referrers[target];
+                          const targetInSource = data && data.objects.objects[target];
+                          const isStub = targetInSource && data.objects.objects[target]._stub;
+                          return (
+                            <div key={target} className="audit-target">
+                              <div className="audit-target-header">
+                                <code>{target}</code>
+                                <span className="ref-count">
+                                  {refs.length} lookup{refs.length === 1 ? "" : "s"}
+                                </span>
+                                {!targetInSource && (
+                                  <span className="audit-badge audit-badge-missing">missing from source</span>
+                                )}
+                                {isStub && (
+                                  <span className="audit-badge audit-badge-stub">stub</span>
+                                )}
+                              </div>
+                              <ul className="audit-refs">
+                                {refs.map((r, i) => (
+                                  <li key={i}>
+                                    <code>{r.source}</code>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )}
+                <h3>Active packages ({activePackages.length})</h3>
+                {activePackages.length === 0 ? (
+                  <div className="empty-state">No packages active yet.</div>
+                ) : (
+                  <div className="active-packages">
+                    {activePackages.map((p) => (
+                      <span key={p.id} className="pkg-chip">
+                        {p.icon ? `${p.icon} ` : ""}
+                        {p.label}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                {availableComponents.length > 0 && (
+                  <>
+                    <hr className="section-divider" />
+                    <h2 className="components-heading">Optional components</h2>
+                    <div className="components-intro">
+                      Platform-blessed component bundles. Picked schema objects are checked against each bundle's required-objects list before save.
+                    </div>
+                    <div className="component-list">
+                      {availableComponents.map((bundle) => {
+                        const isInstalled = installedComponents.has(bundle._id);
+                        const isSelected = selectedComponents.has(bundle._id);
+                        const missingObjs = (bundle.requiresObjects || []).filter(
+                          (o) => !picked.has(o) && data && data.objects.objects[o]
+                        );
+                        return (
+                          <div
+                            key={bundle._id}
+                            className={`component-card${isInstalled ? " installed" : ""}${isSelected ? " selected" : ""}`}
+                            onClick={() => {
+                              if (isInstalled) return;
+                              setSelectedComponents((prev) => {
+                                const next = new Set(prev);
+                                if (next.has(bundle._id)) next.delete(bundle._id);
+                                else next.add(bundle._id);
+                                return next;
+                              });
+                            }}
+                          >
+                            <div className="component-card-head">
+                              <span className="component-icon">{bundle.icon || "🧩"}</span>
+                              <div className="component-label-block">
+                                <div className="component-label">{bundle.label}</div>
+                                {bundle.category && (
+                                  <div className="component-category">{bundle.category}</div>
+                                )}
+                              </div>
+                              {isInstalled ? (
+                                <span className="component-badge installed">Installed ✓</span>
+                              ) : (
+                                <span
+                                  className={`checkbox ${isSelected ? "checked" : ""}`}
+                                  style={{ marginLeft: "auto" }}
+                                ></span>
+                              )}
+                            </div>
+                            <div className="component-desc">{bundle.description}</div>
+                            {(bundle.requiresObjects || []).length > 0 && (
+                              <ComponentRequires
+                                bundle={bundle}
+                                missingObjs={missingObjs}
+                              />
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </>
+                )}
+                <h3>What "Save" does</h3>
+                <p style={{ fontSize: "0.8125rem", color: "var(--muted)", lineHeight: 1.5 }}>
+                  Writes the picked objects' full POC-schema-shape metadata to{" "}
+                  <code style={{ background: "var(--panel-bg)", padding: "0.0625rem 0.25rem", borderRadius: "0.125rem" }}>
+                    engagements/{engagementSlug || "<slug>"}/schema.json
+                  </code>. Existing custom (<code>__c</code>) objects in that file are preserved. Standard objects are replaced with the current selection.
+                </p>
+                {!window.showDirectoryPicker && (
+                  <p
+                    style={{
+                      fontSize: "0.75rem",
+                      color: "var(--warning-amber)",
+                      marginTop: "0.75rem",
+                    }}
+                  >
+                    Note: this browser doesn't support the File System Access API.
+                    Save will download the schema.json file — drop it manually into
+                    the engagement folder.
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {saveStatus && (
+              <SaveStatusModal
+                status={saveStatus}
+                slug={engagementSlug}
+                onClose={() => setSaveStatus(null)}
+              />
+            )}
+          </>
+        );
+      }
+
+      function PackageNode({
+        pkg,
+        picked,
+        expanded,
+        onToggleExpand,
+        onTogglePackage,
+        onToggleObject,
+        objects,
+      }) {
+        const state = packageState(pkg, picked);
+        return (
+          <div>
+            <div
+              className="package-row"
+              onClick={onToggleExpand}
+            >
+              <span className="caret">{expanded ? "▼" : "▶"}</span>
+              <span
+                className={`checkbox ${state === "on" ? "checked" : state === "indeterminate" ? "indeterminate" : ""}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onTogglePackage();
+                }}
+              ></span>
+              <span className="icon">{pkg.icon}</span>
+              <span className="label">{pkg.label}</span>
+              <span className="count">{pkg.objects.length} objects</span>
+            </div>
+            {expanded && (
+              <div className="object-list">
+                {pkg.objects.length === 0 ? (
+                  <div
+                    style={{
+                      padding: "0.5rem 2rem",
+                      fontSize: "0.75rem",
+                      color: "var(--muted)",
+                      fontStyle: "italic",
+                    }}
+                  >
+                    (No objects in this package were available from the source
+                    org. Re-run describe against an org with this feature
+                    licensed.)
+                  </div>
+                ) : (
+                  pkg.objects.map((name) => {
+                    const obj = objects[name];
+                    const fieldCount = obj
+                      ? Object.keys(obj.fields || {}).length
+                      : 0;
+                    const isChecked = picked.has(name);
+                    return (
+                      <div
+                        key={name}
+                        className={`object-row ${isChecked ? "checked" : ""}`}
+                        onClick={() => onToggleObject(name)}
+                      >
+                        <span
+                          className={`checkbox ${isChecked ? "checked" : ""}`}
+                        ></span>
+                        <span className="api-name">{name}</span>
+                        <span className="field-count">{fieldCount} fields</span>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            )}
+          </div>
+        );
+      }
+
+      function ComponentRequires({ bundle, missingObjs }) {
+        const [expanded, setExpanded] = useState(false);
+        const required = bundle.requiresObjects || [];
+        const stopProp = (e) => { e.stopPropagation(); };
+        return (
+          <div className="component-requires" onClick={stopProp}>
+            <div
+              className="component-requires-header"
+              onClick={(e) => { stopProp(e); setExpanded((v) => !v); }}
+            >
+              <span className="caret">{expanded ? "▼" : "▶"}</span>
+              Requires <strong>{required.length}</strong>{" "}
+              object{required.length === 1 ? "" : "s"}
+              {missingObjs.length > 0 && (
+                <span className="missing-warning">
+                  {" — "}
+                  <strong>{missingObjs.length}</strong> not yet picked
+                </span>
+              )}
+            </div>
+            {expanded && (
+              <div className="component-requires-body">
+                {required.map((o) => {
+                  const isMissing = missingObjs.includes(o);
+                  return (
+                    <div
+                      key={o}
+                      className={`requires-row ${isMissing ? "missing" : "ok"}`}
+                    >
+                      <span className="status-dot" />
+                      <code>{o}</code>
+                      {isMissing && <span className="missing-tag">not picked</span>}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        );
+      }
+
+      function SaveStatusModal({ status, slug, onClose }) {
+        // While work is in flight, the Done button is disabled and the
+        // backdrop's outside-click is suppressed (the SaveStatusModal
+        // dialog itself is not dismissible mid-save). The save flow
+        // pushes status updates as it crosses each phase boundary.
+        const isWorking = (
+          status.kind === "fsaa-prompting"
+          || status.kind === "fsaa-working"
+        );
+        let body;
+        if (status.kind === "fsaa-prompting") {
+          body = (
+            <>
+              <div className="save-spinner-row">
+                <div className="save-spinner"/>
+                <div>
+                  <div style={{ fontWeight: 600 }}>Waiting for folder selection…</div>
+                  <div style={{ fontSize: '0.8125rem', color: 'var(--muted)' }}>
+                    Browser is prompting for a folder. Choose your project root (the one containing the <code>engagements/</code> directory).
+                  </div>
+                </div>
+              </div>
+            </>
+          );
+        } else if (status.kind === "fsaa-working") {
+          const steps = status.steps || [];
+          const current = status.current || 'Working…';
+          body = (
+            <>
+              <div className="save-spinner-row">
+                <div className="save-spinner"/>
+                <div>
+                  <div style={{ fontWeight: 600 }}>Saving — don't close this dialog</div>
+                  <div style={{ fontSize: '0.8125rem', color: 'var(--muted)' }}>
+                    {current}
+                  </div>
+                </div>
+              </div>
+              {steps.length > 0 && (
+                <div className="save-progress-list">
+                  {steps.map((s, i) => (
+                    <div key={i} className={'step ' + (i === steps.length - 1 && !status.done ? 'current' : 'done')}>
+                      {s}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </>
+          );
+        } else if (status.kind === "fsaa-success") {
+          const files = status.files || ["schema.json"];
+          body = (
+            <>
+              <p>
+                ✓ Wrote {files.length} file{files.length === 1 ? "" : "s"} to{" "}
+                <code>engagements/{slug}/</code>:
+              </p>
+              <ul style={{ fontSize: "0.875rem", marginLeft: "1.25rem" }}>
+                {files.map((f) => (
+                  <li key={f}><code>{f}</code></li>
+                ))}
+              </ul>
+              {status.autoAdded && status.autoAdded.length > 0 && (
+                <p style={{ fontSize: "0.8125rem" }}>
+                  Auto-included <strong>{status.autoAdded.length}</strong>{" "}
+                  lookup-target dependencies:{" "}
+                  <span style={{ fontFamily: "monospace", color: "var(--muted)" }}>
+                    {status.autoAdded.slice(0, 6).join(", ")}
+                    {status.autoAdded.length > 6 ? `, +${status.autoAdded.length - 6} more` : ""}
+                  </span>
+                </p>
+              )}
+              {status.dropped && status.dropped.length > 0 && (
+                <p style={{ fontSize: "0.8125rem", color: "var(--warning-amber)" }}>
+                  Stripped <strong>{status.dropped.length}</strong>{" "}
+                  unresolvable lookup field{status.dropped.length === 1 ? "" : "s"}{" "}
+                  (exclude mode). Those relationships won't exist in the engagement schema.
+                </p>
+              )}
+              {status.componentsInstalled && status.componentsInstalled.length > 0 && (
+                <p style={{ fontSize: "0.8125rem", color: "var(--success-green)" }}>
+                  Installed <strong>{status.componentsInstalled.length}</strong>{" "}
+                  component bundle{status.componentsInstalled.length === 1 ? "" : "s"}:{" "}
+                  {status.componentsInstalled.join(", ")}
+                </p>
+              )}
+              {status.componentRequired && status.componentRequired.length > 0 && (
+                <p style={{ fontSize: "0.8125rem", color: "var(--selected-border)" }}>
+                  Auto-included <strong>{status.componentRequired.length}</strong>{" "}
+                  object{status.componentRequired.length === 1 ? "" : "s"} required by installed component bundles:{" "}
+                  <span style={{ fontFamily: "monospace", color: "var(--muted)" }}>
+                    {status.componentRequired.join(", ")}
+                  </span>
+                </p>
+              )}
+              <p style={{ color: "var(--muted)" }}>
+                {status.isNew
+                  ? "Engagement scaffolded — manifest, seed, and schema are in place. "
+                  : "The picked objects are now in scope for this engagement. "}
+                Run <code>node scripts/lint-engagement.mjs {slug}</code> to verify and start building layouts.
+              </p>
+            </>
+          );
+        } else if (status.kind === "fsaa-error") {
+          body = (
+            <>
+              <p style={{ color: "var(--danger-red)" }}>
+                File System Access API write failed: {status.error}
+              </p>
+              <p>Falling back to download — click Save again and the file will download.</p>
+            </>
+          );
+        } else if (status.kind === "download-success") {
+          const files = status.files || ["schema.json"];
+          body = (
+            <>
+              <p>
+                ✓ Downloaded {files.length} file{files.length === 1 ? "" : "s"}:
+              </p>
+              <ul style={{ fontSize: "0.875rem", marginLeft: "1.25rem" }}>
+                {files.map((f) => (
+                  <li key={f}><code>{f}</code></li>
+                ))}
+              </ul>
+              <p>
+                Save {files.length === 1 ? "the file" : "all files"} to{" "}
+                <code>engagements/{slug}/</code> in your project. Existing{" "}
+                <code>__c</code> custom objects in schema.json were preserved.
+              </p>
+            </>
+          );
+        }
+
+        return (
+          <div className="save-modal-backdrop"
+               onMouseDown={(e) => { if (!isWorking && e.target === e.currentTarget) onClose(); }}>
+            <div className="save-modal" onClick={(e) => e.stopPropagation()}>
+              <h2>Save</h2>
+              {body}
+              <div className="modal-actions">
+                <button className="primary" disabled={isWorking} onClick={onClose}>
+                  {isWorking ? 'Working…' : 'Done'}
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("app"));
+      root.render(<App />);
+    </script>
+  </body>
+</html>

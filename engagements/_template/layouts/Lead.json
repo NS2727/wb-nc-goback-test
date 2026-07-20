@@ -1,0 +1,158 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `Lead-Lead Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Lead Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "Phone"
+            },
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "MobilePhone"
+            },
+            {
+              "apiName": "Company"
+            },
+            {
+              "apiName": "Fax"
+            },
+            {
+              "apiName": "Title"
+            },
+            {
+              "apiName": "Email"
+            },
+            {
+              "apiName": "LeadSource"
+            },
+            {
+              "apiName": "Website"
+            },
+            {
+              "apiName": "CampaignId"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "Industry"
+            },
+            {
+              "apiName": "Rating"
+            },
+            {
+              "apiName": "AnnualRevenue"
+            },
+            {
+              "apiName": "NumberOfEmployees"
+            }
+          ]
+        },
+        {
+          "heading": "Address Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Address"
+            }
+          ]
+        },
+        {
+          "heading": "Additional Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "ProductInterest__c"
+            },
+            {
+              "apiName": "CurrentGenerators__c"
+            },
+            {
+              "apiName": "SICCode__c"
+            },
+            {
+              "apiName": "Primary__c"
+            },
+            {
+              "apiName": "NumberofLocations__c"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Description Information",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "Campaign",
+          "columns": [
+            "Name",
+            "StartDate",
+            "CampaignType",
+            "Status",
+            "Responded",
+            "LastUpdate"
+          ]
+        },
+        {
+          "object": "EmailStatus",
+          "columns": [
+            "Subject",
+            "CreatedDate",
+            "FirstOpenDate",
+            "TimesOpened",
+            "LastOpenDate"
+          ]
+        }
+      ]
+    }
+  ]
+}

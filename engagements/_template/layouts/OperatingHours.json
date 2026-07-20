@@ -1,0 +1,84 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `OperatingHours-Operating Hours Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "Description"
+            },
+            {
+              "apiName": "TimeZone"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "OwnerId"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "TimeSlots",
+          "columns": [
+            "DayOfWeek",
+            "StartTime",
+            "EndTime",
+            "Type",
+            "RecordsetFilterCriteria"
+          ]
+        },
+        {
+          "object": "OperatingHoursHolidays",
+          "columns": [
+            "Holiday",
+            "HolidayDescription",
+            "DateAndTime",
+            "IsRecurrence"
+          ]
+        },
+        {
+          "object": "EntityHistory"
+        }
+      ]
+    }
+  ]
+}

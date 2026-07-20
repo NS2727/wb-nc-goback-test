@@ -1,0 +1,1031 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>POC Cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    /* Cirrius brand palette. Orange is the primary accent — applied to
+       the shell (landing + howto) only. The runtime stays SLDS-blue
+       because it's simulating Salesforce. Indigo tokens are retained
+       as aliases for any leftover references, but new code uses the
+       cirrius-* names. */
+    --cirrius-30:#b85a14;
+    --cirrius-40:#d2660f;
+    --cirrius-50:#f47b20;
+    --cirrius-80:#fbcfac;
+    --cirrius-90:#fde4cf;
+    --cirrius-95:#fef1e6;
+    /* Legacy aliases — keep until every component is re-tokenized. */
+    --indigo-30:var(--cirrius-30);
+    --indigo-40:var(--cirrius-40);
+    --indigo-50:var(--cirrius-50);
+    --indigo-80:var(--cirrius-80);
+    --indigo-90:var(--cirrius-90);
+    --indigo-95:var(--cirrius-95);
+    --ink:#1a1a1a;
+    --body:#3e3e3c;
+    --muted:#5c5c5c;
+    --line:#e5e5e5;
+    --line-soft:#ecebea;
+    --surface:#ffffff;
+    --surface-2:#fafaf9;
+    --surface-3:#f3f3f3;
+    --green-50:#2e844a;
+    --green-95:#e7f5ec;
+    --orange-50:#fe9339;
+    --orange-95:#fff1ea;
+    --teal-50:#0b827c;
+    --teal-95:#e6f3f2;
+    --shadow-card:0 4px 24px 10px rgba(0,0,0,0.06);
+    --shadow-soft:0 1px 0 0 rgba(0,0,0,0.06), 0 2px 8px 0 rgba(60,30,0,0.04);
+    --shadow-button:0 1px 0 0 rgba(0,0,0,0.085);
+    --display-font:'Outfit', 'ITC Avant Garde Gothic', system-ui, sans-serif;
+    --body-font:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --mono-font:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body {
+    background:
+      radial-gradient(80% 50% at 12% 0%, var(--indigo-95) 0%, transparent 55%),
+      radial-gradient(60% 40% at 100% 0%, #fef1ee 0%, transparent 55%),
+      var(--surface-3);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: var(--body);
+    font-family: var(--body-font);
+    font-size: 15px;
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top bar */
+  .topbar {
+    display:flex; align-items:center; gap:12px;
+    padding: 14px 28px;
+    border-bottom: 1px solid rgba(0,22,66,0.06);
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(8px);
+  }
+  /* Cirrius logo placement — left of the wordmark. PNG hotswap-able
+     with the white variant on dark backgrounds (see howto.html footer). */
+  .brand-link {
+    display: inline-flex; align-items: center;
+    text-decoration: none;
+  }
+  .brand-logo {
+    height: 32px; width: auto;
+    display: block;
+  }
+  /* Fallback wordmark — kicks in if the logo PNG fails to load. */
+  .brand-fallback {
+    display: inline-flex; align-items: center;
+    font-family: var(--display-font); font-weight: 700;
+    font-size: 18px; letter-spacing: 0.08em;
+    color: var(--cirrius-50);
+    padding: 0 4px;
+  }
+  /* Legacy .mark kept for any callers we haven't migrated; renders as
+     the wordmark fallback so old refs don't visually break. */
+  .mark {
+    display: inline-flex; align-items: center;
+    font-family: var(--display-font); font-weight: 700;
+    font-size: 18px; letter-spacing: 0.08em;
+    color: var(--cirrius-50);
+  }
+  .top-name {
+    font-family: var(--display-font); font-weight:700;
+    color: var(--ink); font-size:15px; letter-spacing:-0.01em;
+  }
+  .top-name small {
+    color: var(--muted); font-weight:500; font-family: var(--body-font);
+    margin-left:6px; font-size:12px; letter-spacing:0;
+  }
+  .top-actions { margin-left:auto; display:flex; gap:6px; align-items:center; }
+  .top-actions a {
+    color: var(--body); text-decoration: none;
+    font-size: 13px; font-weight: 500;
+    padding: 7px 12px; border-radius: 9999px;
+    transition: background 0.12s, color 0.12s;
+  }
+  .top-actions a:hover { background: var(--cirrius-95); color: var(--ink); }
+  .top-actions a.action-primary {
+    color: var(--cirrius-40); font-weight: 600;
+    background: var(--cirrius-95);
+  }
+  .top-actions a.action-primary:hover {
+    background: var(--cirrius-90); color: var(--cirrius-30);
+  }
+  .hero-sub-link {
+    margin: -8px 0 16px;
+    font-size: 13.5px; color: var(--muted);
+  }
+  .hero-sub-link a {
+    color: var(--cirrius-40);
+    font-weight: 500; text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.12s;
+  }
+  .hero-sub-link a:hover { border-bottom-color: var(--cirrius-50); }
+
+  /* Page shell */
+  .page {
+    max-width: 1180px; margin: 0 auto;
+    padding: 56px 32px 96px;
+  }
+
+  /* Hero */
+  .hero { display:grid; grid-template-columns: 1fr; gap: 36px; margin-bottom: 36px; }
+  .hero-eyebrow {
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:11px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase;
+    color: var(--indigo-40);
+  }
+  .hero-eyebrow::before { content:""; width:18px; height:1px; background: var(--indigo-40); }
+  .hero h1 {
+    font-family: var(--display-font);
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 12px 0 16px;
+    max-width: 880px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--indigo-50);
+  }
+  .hero p {
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--body);
+    max-width: 760px;
+    margin: 0;
+    letter-spacing:-0.01em;
+  }
+
+  /* Section header */
+  .section-head {
+    display:flex; align-items:flex-end; gap:18px;
+    border-bottom: 1px solid rgba(0,22,66,0.08);
+    padding-bottom: 14px;
+    margin: 64px 0 24px;
+  }
+  .section-head h2 {
+    font-family: var(--display-font);
+    font-weight: 700; font-size: 24px;
+    color: var(--ink); margin: 0;
+    letter-spacing: -0.012em;
+  }
+  .section-head .count {
+    font-family: var(--mono-font);
+    font-size: 13px; color: var(--muted);
+    font-weight: 500;
+  }
+  .section-head .grow { flex:1; }
+  .section-head .head-action {
+    font-size: 13px; font-weight:600;
+    color: var(--indigo-40);
+    text-decoration: none;
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .section-head .head-action:hover { color: var(--indigo-30); }
+
+  /* Engagement grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  /* Engagement card */
+  .card {
+    background: var(--surface);
+    border-radius: 20px;
+    box-shadow: var(--shadow-card);
+    padding: 28px;
+    display: flex; flex-direction: column;
+    gap: 18px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+  }
+  .card.live::before {
+    content: "";
+    position: absolute; top: 0; left:0; right:0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--indigo-50), var(--indigo-40));
+  }
+  .card.template { background: var(--surface-2); border: 1px dashed var(--line); box-shadow: none; }
+  .card.template::before { display:none; }
+
+  .card-head { display:flex; align-items:flex-start; gap:14px; }
+  .card-icon {
+    width: 48px; height: 48px; flex-shrink: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--indigo-50), var(--indigo-30));
+    display: grid; place-items: center;
+    color: #fff;
+    font-family: var(--display-font); font-weight: 700; font-size: 18px;
+    letter-spacing: -0.02em;
+    box-shadow: 0 6px 18px rgba(88,103,232,0.3);
+  }
+  .card.template .card-icon {
+    background: var(--surface-3);
+    color: var(--muted);
+    box-shadow: none;
+    border: 1px dashed var(--line);
+    font-size: 24px;
+    font-weight: 400;
+  }
+  .card-title {
+    font-family: var(--display-font);
+    font-weight: 700; font-size: 22px;
+    color: var(--ink); margin: 0;
+    line-height: 1.2; letter-spacing: -0.012em;
+  }
+  .card-client {
+    font-size: 13px; color: var(--muted);
+    margin-top: 2px; line-height: 1.4;
+  }
+  .card-status {
+    margin-left: auto; flex-shrink:0;
+    display:inline-flex; align-items:center; gap:6px;
+    background: var(--green-95); color: var(--green-50);
+    border-radius: 9999px;
+    padding: 4px 10px;
+    font-size: 11px; font-weight: 600;
+  }
+  .card-status::before { content:""; width: 6px; height:6px; border-radius:50%; background: var(--green-50); }
+
+  .card-desc {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--body);
+    margin: 0;
+  }
+
+  .card-meta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .meta-item .meta-label {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted); font-weight: 600;
+    margin-bottom: 3px;
+  }
+  .meta-item .meta-value {
+    font-size: 13.5px; color: var(--ink); font-weight: 500;
+  }
+  .meta-item .meta-value .v-mono {
+    font-family: var(--mono-font); font-size: 12px;
+    color: var(--body); font-weight: 500;
+  }
+
+  .card-modules {
+    display:flex; flex-wrap: wrap; gap: 6px;
+  }
+  .pill {
+    display:inline-flex; align-items:center; gap:5px;
+    padding: 3px 9px; border-radius: 9999px;
+    font-size: 11px; font-weight: 600;
+    background: var(--indigo-95); color: var(--indigo-40);
+    border: 1px solid var(--indigo-90);
+    line-height: 1;
+  }
+  .pill.off {
+    background: var(--surface-3); color: var(--muted);
+    border-color: var(--line);
+  }
+  .pill.off .pill-dot { background: var(--line); }
+  .pill .pill-dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--indigo-50);
+  }
+
+  .card-actions {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: auto;
+  }
+  .btn {
+    display:inline-flex; align-items:center; justify-content:center; gap: 7px;
+    padding: 10px 18px;
+    border-radius: 9999px;
+    font-size: 13.5px; font-weight: 600;
+    font-family: inherit; letter-spacing: -0.005em;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.12s, color 0.12s, border-color 0.12s, box-shadow 0.12s;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--indigo-50); color: #fff;
+    box-shadow: var(--shadow-button);
+  }
+  .btn-primary:hover { background: var(--indigo-40); }
+  .btn-primary:active { background: var(--indigo-30); box-shadow: none; }
+  .btn-primary:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--indigo-50);
+  }
+  .btn-ghost {
+    background: transparent; color: var(--ink);
+    border-color: var(--line);
+  }
+  .btn-ghost:hover { background: var(--indigo-95); border-color: var(--indigo-80); color: var(--indigo-40); }
+  .btn-ghost:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--indigo-50);
+  }
+  .btn-link {
+    background: transparent; color: var(--muted);
+    padding: 10px 12px; font-weight: 500;
+  }
+  .btn-link:hover { color: var(--ink); }
+  .btn .ic { width: 14px; height: 14px; flex-shrink:0; }
+
+  /* Style-set picker — sits inline with the card actions */
+  .style-picker {
+    position: relative;
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-left: auto;
+    padding: 0 32px 0 12px;
+    height: 36px;
+    border-radius: 9999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s;
+  }
+  .style-picker:hover { border-color: var(--indigo-80); background: var(--indigo-95); }
+  .style-picker:focus-within {
+    border-color: var(--indigo-50);
+    box-shadow: 0 0 0 3px rgba(88,103,232,0.18);
+  }
+  .style-picker-label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted); font-weight: 600;
+    pointer-events: none;
+  }
+  .style-picker-select {
+    appearance: none; -webkit-appearance: none; -moz-appearance: none;
+    background: transparent; border: 0; outline: 0;
+    font-family: inherit; font-size: 13px; font-weight: 600;
+    color: var(--ink);
+    padding: 0; padding-right: 4px;
+    cursor: pointer;
+    letter-spacing: -0.005em;
+  }
+  .style-picker-caret {
+    position: absolute; right: 12px; top: 50%;
+    width: 12px; height: 12px;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  /* Template card adjustments */
+  .card.template .card-title { color: var(--body); }
+  .card.template .card-desc { color: var(--muted); font-size: 13.5px; }
+
+  /* Tools section */
+  .tools {
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .tool {
+    background: var(--surface);
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
+    padding: 22px;
+    display:flex; flex-direction:column; gap:8px;
+    text-decoration: none;
+    color: inherit;
+    transition: box-shadow 0.15s, transform 0.15s;
+  }
+  .tool:hover {
+    box-shadow: var(--shadow-card);
+  }
+  .tool h3 {
+    font-family: var(--display-font); font-weight: 700;
+    font-size: 16px; color: var(--ink);
+    margin: 0; letter-spacing:-0.01em;
+  }
+  .tool p {
+    font-size: 13px; color: var(--muted);
+    margin: 0; line-height: 1.5;
+  }
+  .tool-tag {
+    display:inline-flex; align-items:center; gap:5px;
+    font-family: var(--mono-font); font-size: 11px;
+    color: var(--indigo-40); font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  /* Footer */
+  footer.foot {
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(0,22,66,0.08);
+    display: flex; gap: 24px; flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  footer.foot a { color: var(--body); text-decoration: none; font-weight: 500; }
+  footer.foot a:hover { color: var(--indigo-40); }
+  footer.foot .build {
+    margin-left: auto;
+    font-family: var(--mono-font); font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Reset modal */
+  .modal-back {
+    position: fixed; inset: 0;
+    background: rgba(0,22,66,0.45);
+    z-index: 9000;
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(2px);
+  }
+  .modal-back.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border-radius: 20px;
+    box-shadow: 0 12px 36px rgba(0,22,66,0.2);
+    width: 460px; max-width: 100%;
+    padding: 28px 28px 24px;
+  }
+  .modal h3 {
+    font-family: var(--display-font); font-weight: 700;
+    font-size: 22px; color: var(--ink);
+    margin: 0 0 8px; letter-spacing: -0.012em;
+  }
+  .modal p {
+    font-size: 14px; color: var(--body);
+    margin: 0 0 20px; line-height: 1.5;
+  }
+  .modal .keys {
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: var(--mono-font); font-size: 12px;
+    color: var(--body);
+    max-height: 140px; overflow-y: auto;
+    margin-bottom: 18px;
+    line-height: 1.6;
+  }
+  .modal .keys .key { display:block; }
+  .modal .keys .key strong { color: var(--ink); }
+  .modal .empty { color: var(--muted); font-style: italic; }
+  .modal .actions { display:flex; justify-content:flex-end; gap: 8px; }
+  .btn-danger {
+    background: #d6202c; color: #fff;
+    box-shadow: var(--shadow-button);
+  }
+  .btn-danger:hover { background: #b81b25; }
+
+  /* Engagement Setup card — wide explainer + CTAs above the grid. */
+  .setup-card {
+    background: var(--surface);
+    border-radius: 20px;
+    box-shadow: var(--shadow-card);
+    padding: 28px;
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .setup-card::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--cirrius-50), var(--cirrius-30));
+  }
+  .setup-card-top {
+    display: grid; grid-template-columns: 1fr auto; gap: 24px;
+    align-items: flex-start;
+  }
+  .setup-card-text h2 {
+    font-family: var(--display-font);
+    font-weight: 700; font-size: 24px;
+    color: var(--ink); margin: 0 0 8px;
+    letter-spacing: -0.012em;
+  }
+  .setup-card-text p {
+    font-size: 14.5px; color: var(--body);
+    margin: 0; max-width: 760px; line-height: 1.55;
+  }
+  .setup-card-ctas {
+    display: flex; flex-direction: column; gap: 8px;
+    align-items: stretch; min-width: 220px;
+  }
+  .setup-card-ctas .btn { justify-content: center; }
+  .setup-card-toggle {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    font-size: 12.5px; color: var(--cirrius-40); font-weight: 600;
+    cursor: pointer;
+  }
+  .setup-card-caret {
+    transition: transform 0.2s;
+  }
+  .setup-card-toggle[aria-expanded="true"] .setup-card-caret {
+    transform: rotate(180deg);
+  }
+  .setup-card-body {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .setup-card-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px 36px;
+  }
+  .setup-card-grid h3 {
+    font-family: var(--display-font);
+    font-size: 14px; font-weight: 700;
+    color: var(--ink); margin: 0 0 8px;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .setup-card-grid p,
+  .setup-card-grid li {
+    font-size: 13.5px; color: var(--body);
+    line-height: 1.55;
+  }
+  .setup-card-grid ul, .setup-card-grid ol {
+    margin: 0; padding-left: 20px;
+  }
+  .setup-card-grid li { margin-bottom: 6px; }
+  .setup-card-grid code {
+    font-family: var(--mono-font); font-size: 12px;
+    background: var(--surface-3); padding: 1px 5px;
+    border-radius: 3px; color: var(--body);
+  }
+  .setup-card-grid strong { color: var(--ink); }
+
+  /* Style picker — temporarily hidden. SLDS2/Cosmos pass will bring
+     it back. Keep CSS + JS so re-enabling is a one-line removal. */
+  .style-picker { display: none !important; }
+
+  /* Empty-state card — wide explainer when no engagements exist yet.
+     Spans the full 2-col grid so it reads as a single feature card
+     rather than competing visually with the +New tile next to it. */
+  .card.empty-state {
+    grid-column: 1 / -1;
+    padding: 22px 28px;
+  }
+  .card.empty-state .card-title { color: var(--ink); }
+  .card.empty-state .card-icon {
+    font-size: 22px; font-weight: 500;
+    background: var(--cirrius-95);
+    color: var(--cirrius-40);
+    border-color: var(--cirrius-80);
+  }
+
+  /* Mobile */
+  @media (max-width: 880px) {
+    .page { padding: 36px 22px 80px; }
+    .hero h1 { font-size: 40px; }
+    .grid, .tools { grid-template-columns: 1fr; }
+    .topbar { padding: 12px 20px; }
+    .top-actions a:not(:last-child) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <!-- Cirrius logo. Renders the bundled SVG stand-in by default; swap
+       the src to .png once you drop the production logo at
+       assets/cirrius-logo-horizontal-color.png (downloadable from
+       https://cirriussolutions.com/wp-content/uploads/2026/04/cirrius-logo-horizontal-color.png).
+       The wordmark fallback below kicks in if either asset is missing. -->
+  <a href="https://cirriussolutions.com" target="_blank" rel="noopener noreferrer" class="brand-link">
+    <img class="brand-logo" src="assets/cirrius-logo-horizontal-color.png" alt="Cirrius Solutions"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"/>
+    <span class="brand-fallback" style="display:none;">CIRRIUS</span>
+  </a>
+  <div class="top-name">POC Cloud<small>Salesforce simulation engine</small></div>
+  <div class="top-actions">
+    <a href="howto.html" class="action-primary">Read Explainer</a>
+    <a href="docs/CONVENTIONS.md">Conventions</a>
+    <a href="docs/ROADMAP.md">Roadmap</a>
+    <a href="docs/EXTENDING.md">Extending</a>
+    <a href="Review.html">Review</a>
+  </div>
+</header>
+
+<div class="page">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <span class="hero-eyebrow">Internal &middot; Cirrius</span>
+      <h1>Walkable Salesforce demos &mdash; <em>before</em> the build.</h1>
+      <div class="hero-sub-link">
+        New here? <a href="howto.html">Read the explainer</a> for a tour of what works and how to build with it.
+      </div>
+      <p>Pick an engagement to open its console, browse its schema, or scaffold a new one. Every POC is authored in metadata that maps 1:1 to a Salesforce DX project, so when the client signs off, the build starts from real ground.</p>
+    </div>
+  </section>
+
+  <!-- Engagement Setup feature card. Spans the full content width.
+       Two CTAs (start new / browse below) and a Click-for-Information
+       expansion with the guided-setup textwall. -->
+  <section class="setup-card">
+    <div class="setup-card-top">
+      <div class="setup-card-text">
+        <h2>Engagement Setup</h2>
+        <p>A guided flow for scaffolding new engagements and updating existing ones. Pick the objects you need from the canonical Salesforce metadata source, choose lookup-resolution behavior, optionally install component bundles, and the picker writes a self-consistent engagement folder you can open in the runtime immediately.</p>
+      </div>
+      <div class="setup-card-ctas">
+        <a class="btn btn-primary" href="runtime/admin/schema-picker.html">
+          <svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg>
+          Start a new engagement
+        </a>
+        <a class="btn btn-ghost" href="#engagements-grid">Browse existing</a>
+        <button class="btn btn-link setup-card-toggle" data-setup-toggle aria-expanded="false">
+          Click for Information
+          <svg class="ic setup-card-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="4 6 8 10 12 6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="setup-card-body" data-setup-body hidden>
+      <div class="setup-card-grid">
+        <div>
+          <h3>What guided setup controls</h3>
+          <p>Every artifact in <code>engagements/&lt;slug&gt;/</code> traces back to one of these:</p>
+          <ul>
+            <li><strong>manifest.json</strong> &mdash; engagement metadata, active modules, Lightning Apps + nav menus, per-Profile homepages, registered components, automation handlers.</li>
+            <li><strong>schema.json</strong> &mdash; the picked objects with full field metadata. Self-consistent &mdash; every lookup target either exists or is stubbed.</li>
+            <li><strong>seed.json</strong> &mdash; default System Administrator user, profiles, permission sets, object permissions for every picked object.</li>
+            <li><strong>layouts/&lt;Object&gt;.json</strong> &mdash; page layouts copied from <code>_template/layouts/</code> for every picked object that has a template (~200 of 426 standard objects).</li>
+            <li><strong>components/ + optional bundles</strong> &mdash; selected bundles (FSL Mobile, Dispatch Console, ...) are copied in; their <code>manifestPatch</code> is deep-merged.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>New engagement flow</h3>
+          <ol>
+            <li>Click <strong>Start a new engagement</strong>.</li>
+            <li>Pick a slug + display name + client + industry. The slug becomes the folder name and is permanent.</li>
+            <li>Pick objects by Salesforce package or individual object. Lookup-target dependencies auto-include.</li>
+            <li>Choose <strong>lookup resolution mode</strong>: <em>Include</em> (auto-add targets) or <em>Exclude</em> (strict, narrows polymorphic refs).</li>
+            <li>Tick optional <strong>component bundles</strong>. Required objects auto-add.</li>
+            <li><strong>Save.</strong> The picker prompts for your project root and writes manifest, seed, schema, layouts, components, and the engagements index in one pass.</li>
+            <li>Refresh this page &mdash; your new engagement appears in the grid.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Updating an existing engagement</h3>
+          <p>The picker is <strong>non-destructive</strong> for existing engagements. Open with <code>?engagement=&lt;slug&gt;</code> and:</p>
+          <ul>
+            <li>Picked-object diffs are merged. Adding objects expands schema; removing strips that subset (custom <code>__c</code> objects always preserved).</li>
+            <li>Layout edits in Setup &rarr; Page Layouts are <strong>not</strong> overwritten.</li>
+            <li>Installed component bundles appear ticked + locked. Removal requires hand-editing the manifest.</li>
+            <li>seed.json regenerates with permissions for the new set; record data is preserved.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Caveats &amp; cautionary points</h3>
+          <ul>
+            <li><strong>File System Access API</strong> &mdash; Chrome / Edge / Arc / Brave only. Falls back to per-file downloads on Firefox / Safari.</li>
+            <li><strong>Slug renames</strong> &mdash; hand-edit <code>manifest.json</code> + <code>engagements/_index.json</code> + rename the folder. No picker path.</li>
+            <li><strong>Layout drift</strong> &mdash; re-running the picker with new objects copies templates for those new objects only. Existing hand-authored layouts stay intact.</li>
+            <li><strong>Custom objects</strong> &mdash; <code>__c</code> entries persist even when unticked. To remove, hand-edit schema.json.</li>
+            <li><strong>Reset Database</strong> &mdash; wipes localStorage mutations only. Setup and Schema Picker writes touch disk &mdash; not affected.</li>
+            <li><strong>Concurrency</strong> &mdash; two browsers editing the same engagement race on FSAA save (last write wins). One author at a time.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Engagements -->
+  <div class="section-head">
+    <h2 id="engagements-grid-anchor">Engagements</h2>
+    <span class="count" id="eng-count">loading&hellip;</span>
+    <div class="grow"></div>
+  </div>
+
+  <div class="grid" id="engagements-grid">
+    <!-- Engagement cards render here from engagements/_index.json + each manifest.json -->
+    <article class="card template" id="loading-placeholder">
+      <div class="card-head">
+        <div class="card-icon">&hellip;</div>
+        <div>
+          <h3 class="card-title">Loading engagements&hellip;</h3>
+          <div class="card-client">Reading <span style="font-family:var(--mono-font);">engagements/_index.json</span></div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Tools -->
+  <div class="section-head">
+    <h2>Tools</h2>
+    <div class="grow"></div>
+  </div>
+
+  <div class="tools">
+    <a class="tool" href="runtime/admin/schema-explorer.html">
+      <span class="tool-tag">/runtime/admin</span>
+      <h3>Schema Explorer</h3>
+      <p>Browse every object, field, relationship, and validation rule in an engagement. The Setup &rarr; Object Manager equivalent.</p>
+    </a>
+    <a class="tool" href="runtime/admin/schema-picker.html">
+      <span class="tool-tag">/runtime/admin</span>
+      <h3>Schema Picker</h3>
+      <p>Scaffold a new engagement or update an existing one. Pick objects by Salesforce package; the picker bakes manifest, seed, and schema in one pass.</p>
+    </a>
+    <a class="tool" href="docs/CONVENTIONS.md">
+      <span class="tool-tag">/docs</span>
+      <h3>Authoring conventions</h3>
+      <p>Linter rules 1&ndash;10. Every metadata key maps to a Salesforce Metadata API element. Read this before you write JSON.</p>
+    </a>
+    <a class="tool" href="Review.html">
+      <span class="tool-tag">/review</span>
+      <h3>Migration review</h3>
+      <p>The Cowork &rarr; Design write-up: architecture, what's worth keeping, the three-step plan, open questions.</p>
+    </a>
+  </div>
+
+  <footer class="foot">
+    <a href="README.md">README</a>
+    <a href="docs/ROADMAP.md">Roadmap</a>
+    <a href="docs/EXTENDING.md">Extending</a>
+    <a href="docs/CONVENTIONS.md">Conventions</a>
+    <span class="build">runtime 0.3.12 &middot; engine in Design</span>
+  </footer>
+
+</div>
+
+<script>
+/* Engagements landing — dynamic.
+   Reads engagements/_index.json for the list of slugs, then each engagement's
+   manifest.json for display metadata, and renders cards. Falls back gracefully
+   if any file is missing. Always appends a "New engagement" card that routes
+   to the Schema Picker. */
+(function () {
+  const STORAGE_KEY = 'poc:landing:style';
+  const styleStore = (function(){
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+    catch(e) { return {}; }
+  })();
+
+  function setParam(href, key, value) {
+    try {
+      const u = new URL(href, window.location.href);
+      u.searchParams.set(key, value);
+      return u.pathname + (u.search || '') + (u.hash || '');
+    } catch (e) { return href; }
+  }
+
+  function escapeHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
+  function initialsFor(label) {
+    const txt = String(label || '?').replace(/[^A-Za-z0-9 /]/g, '').trim();
+    const parts = txt.split(/[\s/]+/).filter(Boolean);
+    if (parts.length === 0) return '??';
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+
+  function moduleChips(activeModules) {
+    if (!activeModules || typeof activeModules !== 'object') return '';
+    const known = ['schema', 'seed', 'layouts', 'permissions', 'automations', 'flows'];
+    return known.map(m => {
+      const on = !!activeModules[m];
+      return `<span class="pill${on ? '' : ' off'}"><span class="pill-dot"></span>${m}</span>`;
+    }).join('');
+  }
+
+  function renderEngagementCard(slug, manifest) {
+    if (!manifest) {
+      return `
+        <article class="card" data-slug="${escapeHtml(slug)}">
+          <div class="card-head">
+            <div class="card-icon">${escapeHtml(initialsFor(slug))}</div>
+            <div>
+              <h3 class="card-title">${escapeHtml(slug)}</h3>
+              <div class="card-client">manifest.json not found</div>
+            </div>
+            <span class="card-status" style="background:var(--orange-95);color:var(--orange-50);">Broken</span>
+          </div>
+          <p class="card-desc">Could not read <code style="font-family:var(--mono-font);">engagements/${escapeHtml(slug)}/manifest.json</code>. Re-run the schema picker for this engagement, or delete it from <code>engagements/_index.json</code>.</p>
+        </article>`;
+    }
+    const display = manifest.displayName || slug;
+    const client = manifest.client || '';
+    const industry = manifest.industry || '—';
+    const seed = manifest.seedVersion != null ? ('v' + manifest.seedVersion) : '—';
+    const desc = manifest.description || `Scaffolded engagement: ${display}.`;
+    const modules = moduleChips(manifest.activeModules);
+    const status = (manifest.status === 'draft' || manifest.client === 'TBD') ? 'Draft' : 'Live';
+    const statusClass = status === 'Draft' ? '' : 'live';
+    const statusBadge = status === 'Draft'
+      ? '<span class="card-status" style="background:var(--surface-3);color:var(--muted);">Draft</span>'
+      : '<span class="card-status">Live</span>';
+
+    return `
+      <article class="card ${statusClass}" data-slug="${escapeHtml(slug)}">
+        <div class="card-head">
+          <div class="card-icon">${escapeHtml(initialsFor(display))}</div>
+          <div>
+            <h3 class="card-title">${escapeHtml(display)}</h3>
+            <div class="card-client">${escapeHtml(client)}</div>
+          </div>
+          ${statusBadge}
+        </div>
+
+        <p class="card-desc">${escapeHtml(desc)}</p>
+
+        <div class="card-meta">
+          <div class="meta-item">
+            <div class="meta-label">Industry</div>
+            <div class="meta-value">${escapeHtml(industry)}</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Seed</div>
+            <div class="meta-value"><span class="v-mono">${escapeHtml(seed)}</span></div>
+          </div>
+        </div>
+
+        ${modules ? `<div class="card-modules">${modules}</div>` : ''}
+
+        <div class="card-actions" data-engagement="${escapeHtml(slug)}">
+          <a class="btn btn-primary action-open" href="runtime/index.html?engagement=${encodeURIComponent(slug)}">
+            <svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l10 5-10 5V3z" fill="currentColor" stroke="none"/></svg>
+            Open demo
+          </a>
+          <a class="btn btn-ghost action-schema" href="runtime/admin/schema-explorer.html?engagement=${encodeURIComponent(slug)}">
+            <svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
+            Schema
+          </a>
+          <a class="btn btn-ghost action-setup" href="runtime/admin/setup.html?engagement=${encodeURIComponent(slug)}" title="Engagement-specific Setup — nav, info, permissions">
+            <svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="2.25"/><path d="M8 1.5v2M8 12.5v2M14.5 8h-2M3.5 8h-2M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4M12.6 12.6l-1.4-1.4M4.8 4.8L3.4 3.4"/></svg>
+            Setup
+          </a>
+          <a class="btn btn-link" href="runtime/admin/schema-picker.html?engagement=${encodeURIComponent(slug)}" title="Open in Schema Picker to add/remove objects">Edit&nbsp;schema</a>
+          <label class="style-picker" title="Frontend style set used by the runtime">
+            <span class="style-picker-label">Style</span>
+            <select class="style-picker-select" data-style-select>
+              <option value="slds1">SLDS 1 (legacy)</option>
+              <option value="slds2">SLDS 2</option>
+              <option value="cosmos">Cosmos</option>
+            </select>
+            <svg class="style-picker-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>
+          </label>
+        </div>
+      </article>`;
+  }
+
+  function renderEmptyStateCard() {
+    return `
+      <article class="card template empty-state">
+        <div class="card-head">
+          <div class="card-icon">∅</div>
+          <div>
+            <h3 class="card-title">No engagements yet</h3>
+            <div class="card-client">Start one from the Engagement Setup card above, or use the <strong>New engagement</strong> tile at the end of this row.</div>
+          </div>
+        </div>
+        <p class="card-desc">An engagement is a self-contained POC folder under <code style="font-family:var(--mono-font);background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px;font-size:12px;">engagements/&lt;slug&gt;/</code>. The Schema Picker scaffolds one in about a minute &mdash; pick objects, choose lookup-resolution mode, optionally install component bundles, save.</p>
+      </article>`;
+  }
+
+  function renderNewEngagementCard() {
+    return `
+      <article class="card template">
+        <div class="card-head">
+          <div class="card-icon">+</div>
+          <div>
+            <h3 class="card-title">New engagement</h3>
+            <div class="card-client">Open the Schema Picker to scaffold a fresh POC</div>
+          </div>
+        </div>
+        <p class="card-desc">Each engagement lives in <code style="background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px;font-size:12px;">engagements/&lt;slug&gt;/</code> with a manifest, schema, seed, layouts, and bespoke React components &mdash; the same shape as a Salesforce DX project. The Schema Picker walks you through object selection and writes the engagement folder.</p>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="runtime/admin/schema-picker.html">
+            <svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg>
+            Open Schema Picker
+          </a>
+          <a class="btn btn-link" href="docs/EXTENDING.md">Read the guide</a>
+        </div>
+      </article>`;
+  }
+
+  function wireStylePickers(grid) {
+    grid.querySelectorAll('[data-style-select]').forEach((sel) => {
+      const card = sel.closest('[data-engagement]');
+      if (!card) return;
+      const slug = card.dataset.engagement;
+      if (styleStore[slug]) sel.value = styleStore[slug];
+
+      const apply = () => {
+        const v = sel.value;
+        styleStore[slug] = v;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(styleStore)); } catch(e) {}
+        card.querySelectorAll('a.action-open, a.action-schema').forEach(a => {
+          a.setAttribute('href', setParam(a.getAttribute('href'), 'style', v));
+        });
+      };
+      apply();
+      sel.addEventListener('change', apply);
+    });
+  }
+
+  async function fetchJson(url) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
+    return res.json();
+  }
+
+  async function init() {
+    const grid = document.getElementById('engagements-grid');
+    const countEl = document.getElementById('eng-count');
+    let slugs = [];
+    try {
+      const index = await fetchJson('engagements/_index.json');
+      slugs = Array.isArray(index.engagements) ? index.engagements : [];
+    } catch (err) {
+      console.warn('engagements/_index.json not found or unreadable:', err);
+    }
+
+    const manifests = await Promise.all(slugs.map(async (slug) => {
+      try {
+        return [slug, await fetchJson(`engagements/${slug}/manifest.json`)];
+      } catch (e) {
+        return [slug, null];
+      }
+    }));
+
+    // Sort alphabetically by display name (engagements without a manifest
+    // sort by slug). Deterministic ordering — no implicit timestamp
+    // dependency that would require us to track lastEditedAt anywhere.
+    manifests.sort((a, b) => {
+      const an = (a[1]?.displayName || a[0] || '').toLowerCase();
+      const bn = (b[1]?.displayName || b[0] || '').toLowerCase();
+      return an.localeCompare(bn);
+    });
+
+    const cards = manifests
+      .map(([slug, manifest]) => renderEngagementCard(slug, manifest))
+      .join('');
+
+    // Empty-state path: when there are no engagements yet, show an
+    // explainer card in place of the engagement list. Keep the
+    // "+ New engagement" tile at the end so the path forward is
+    // always visible.
+    if (slugs.length === 0) {
+      grid.innerHTML = renderEmptyStateCard() + renderNewEngagementCard();
+      countEl.textContent = 'No engagements yet';
+    } else {
+      grid.innerHTML = cards + renderNewEngagementCard();
+      countEl.textContent = slugs.length === 1
+        ? '1 active'
+        : `${slugs.length} active`;
+    }
+
+    wireStylePickers(grid);
+  }
+
+  // Engagement Setup card — expand/collapse the textwall body.
+  function wireSetupCardToggle() {
+    const btn = document.querySelector('[data-setup-toggle]');
+    const body = document.querySelector('[data-setup-body]');
+    if (!btn || !body) return;
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      if (expanded) body.setAttribute('hidden', '');
+      else body.removeAttribute('hidden');
+    });
+  }
+  wireSetupCardToggle();
+
+  init().catch(err => {
+    const grid = document.getElementById('engagements-grid');
+    if (grid) {
+      grid.innerHTML = `<article class="card"><div class="card-head"><div class="card-icon">!</div><div><h3 class="card-title">Failed to load engagements</h3><div class="card-client">${escapeHtml(err.message)}</div></div></div></article>` + renderNewEngagementCard();
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `ApptBundleConfig-Appointment Bundle Config Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "General Settings",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "AddToBundleStatuses"
+            },
+            {
+              "apiName": "RemoveFromBundleStatuses"
+            },
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "DoesAddTravelTime"
+            }
+          ]
+        },
+        {
+          "heading": "Unbundling Settings",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "StatusOnRemovalFromBundle"
+            },
+            {
+              "apiName": "CriteriaForAutoUnbundlingId"
+            },
+            {
+              "apiName": "EmptyBundleStatus"
+            },
+            {
+              "apiName": "DoesDeleteEmptyBundles"
+            },
+            {
+              "apiName": "StatusesNotToUpdateOnUnbundle"
+            }
+          ]
+        },
+        {
+          "heading": "Status Transition Settings",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "BundleStatusesToPropagate"
+            },
+            {
+              "apiName": "MemberStatusesNotToPropagate"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

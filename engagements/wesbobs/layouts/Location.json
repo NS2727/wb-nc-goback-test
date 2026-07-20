@@ -1,0 +1,139 @@
+{
+  "_comment": "Pass 3 — Location record page rebuilt to mirror the production standard Location layout (Bobby's screenshots): Related + Details tabs; Details = Information (2-col) + System Information; Related = Product Items. Service_Resource__c is a POC-only field retained at the foot of Information (not present in prod).",
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "LocationType"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "blocks": [
+        {
+          "type": "section",
+          "_comment": "2-col, ordered so the row-major grid mirrors prod: left col = Name / Type / Description / Parent Location (+ Service Resource, POC-only); right col = Visitor Address / Time Zone / Driving Directions / Inventory Location / Mobile Location.",
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "VisitorAddress"
+            },
+            {
+              "apiName": "LocationType"
+            },
+            {
+              "apiName": "TimeZone"
+            },
+            {
+              "apiName": "Description"
+            },
+            {
+              "apiName": "DrivingDirections"
+            },
+            {
+              "apiName": "ParentLocationId"
+            },
+            {
+              "apiName": "IsInventoryLocation"
+            },
+            {
+              "apiName": "Service_Resource__c"
+            },
+            {
+              "apiName": "IsMobile"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "OwnerId",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "blocks": [
+        {
+          "type": "relatedList",
+          "object": "ProductItem",
+          "relationship": "LocationId",
+          "label": "Product Items",
+          "fields": [
+            "Name",
+            "Product2Id",
+            "QuantityOnHand",
+            "QuantityUnitOfMeasure"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "showNew": true,
+          "emptyMessage": "No inventory at this Location yet."
+        },
+        {
+          "type": "relatedList",
+          "object": "ProductTransfer",
+          "fields": [
+            "DestinationLocationId",
+            "Product2Id",
+            "Name",
+            "QuantitySent",
+            "IsReceived",
+            "SourceProductItemId"
+          ],
+          "relationship": "SourceLocationId",
+          "label": "Transfers Out"
+        },
+        {
+          "type": "relatedList",
+          "object": "ProductTransfer",
+          "fields": [
+            "SourceLocationId",
+            "Product2Id",
+            "Name",
+            "QuantityReceived",
+            "IsReceived",
+            "SourceProductItemId"
+          ],
+          "label": "Transfers In",
+          "relationship": "DestinationLocationId"
+        }
+      ]
+    }
+  ]
+}

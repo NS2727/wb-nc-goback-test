@@ -1,0 +1,78 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `EntityMilestone-Object Milestone Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Details",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "BusinessHoursId",
+              "readOnly": true
+            },
+            {
+              "apiName": "StartDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "ParentEntityId",
+              "readOnly": true
+            },
+            {
+              "apiName": "TargetDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "MilestoneId",
+              "readOnly": true
+            },
+            {
+              "apiName": "TargetResponseInMins",
+              "readOnly": true
+            },
+            {
+              "apiName": "CompletionDate"
+            },
+            {
+              "apiName": "TimeRemainingInMins",
+              "readOnly": true
+            },
+            {
+              "apiName": "IsViolated",
+              "readOnly": true
+            },
+            {
+              "apiName": "ElapsedTimeInMins",
+              "readOnly": true
+            },
+            {
+              "apiName": "IsCompleted",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

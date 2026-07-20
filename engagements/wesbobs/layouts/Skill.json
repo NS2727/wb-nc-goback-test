@@ -1,0 +1,65 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "DeveloperName"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Skill Details",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "DeveloperName"
+            },
+            {
+              "apiName": "Description"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Resources with Skill",
+      "relatedLists": [
+        {
+          "object": "ServiceResourceSkill",
+          "relationship": "SkillId",
+          "label": "Resources with this Skill",
+          "fields": [
+            "Name",
+            "ServiceResourceId",
+            "EffectiveStartDate",
+            "EffectiveEndDate"
+          ],
+          "orderBy": [
+            {
+              "field": "EffectiveStartDate",
+              "direction": "desc"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

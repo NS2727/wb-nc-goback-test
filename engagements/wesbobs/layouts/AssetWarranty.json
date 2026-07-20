@@ -1,0 +1,98 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Name"
+    },
+    {
+      "apiName": "WarrantyType"
+    },
+    {
+      "apiName": "StartDate"
+    },
+    {
+      "apiName": "EndDate"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Warranty Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "AssetId"
+            },
+            {
+              "apiName": "WarrantyType"
+            },
+            {
+              "apiName": "Brand__c"
+            },
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "RegisteredOn__c"
+            }
+          ]
+        },
+        {
+          "heading": "Coverage",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "StartDate"
+            },
+            {
+              "apiName": "EndDate"
+            },
+            {
+              "apiName": "IsActive"
+            }
+          ]
+        },
+        {
+          "heading": "Terms",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "WarrantyTerms"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedDate",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

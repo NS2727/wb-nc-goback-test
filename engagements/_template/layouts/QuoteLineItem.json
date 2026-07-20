@@ -1,0 +1,83 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `QuoteLineItem-Quote Line Item Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "QuoteLineItem Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "LineNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "Subtotal",
+              "readOnly": true
+            },
+            {
+              "apiName": "Product2Id"
+            },
+            {
+              "apiName": "Discount"
+            },
+            {
+              "apiName": "QuoteId"
+            },
+            {
+              "apiName": "TotalPrice",
+              "readOnly": true
+            },
+            {
+              "apiName": "ListPrice",
+              "readOnly": true
+            },
+            {
+              "apiName": "Description"
+            },
+            {
+              "apiName": "UnitPrice"
+            },
+            {
+              "apiName": "Quantity"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

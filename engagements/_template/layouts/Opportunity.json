@@ -1,0 +1,168 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `Opportunity-Opportunity Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Opportunity Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "Amount"
+            },
+            {
+              "apiName": "IsPrivate"
+            },
+            {
+              "apiName": "ExpectedRevenue",
+              "readOnly": true
+            },
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "CloseDate"
+            },
+            {
+              "apiName": "AccountId"
+            },
+            {
+              "apiName": "NextStep"
+            },
+            {
+              "apiName": "Type"
+            },
+            {
+              "apiName": "StageName"
+            },
+            {
+              "apiName": "LeadSource"
+            },
+            {
+              "apiName": "Probability"
+            },
+            {
+              "apiName": "CampaignId"
+            }
+          ]
+        },
+        {
+          "heading": "Additional Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "OrderNumber__c"
+            },
+            {
+              "apiName": "MainCompetitors__c"
+            },
+            {
+              "apiName": "CurrentGenerators__c"
+            },
+            {
+              "apiName": "DeliveryInstallationStatus__c"
+            },
+            {
+              "apiName": "TrackingNumber__c"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Description Information",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "LineItem",
+          "columns": [
+            "Product2",
+            "Quantity",
+            "UnitPrice",
+            "ServiceDate",
+            "Description"
+          ]
+        },
+        {
+          "object": "ContactRole",
+          "columns": [
+            "ContactName",
+            "Role",
+            "ContactTitle",
+            "IsPrimary",
+            "ContactPhone",
+            "ContactEmail",
+            "ContactAccountName"
+          ]
+        },
+        {
+          "object": "Partner",
+          "columns": [
+            "Name",
+            "Role",
+            "Primary"
+          ]
+        },
+        {
+          "object": "Competitor"
+        },
+        {
+          "object": "OpportunityHistory"
+        },
+        {
+          "object": "Quote",
+          "columns": [
+            "Quotenumber",
+            "Name",
+            "Issyncing",
+            "Expirationdate",
+            "Subtotal",
+            "Totalprice",
+            "CreatedBy"
+          ]
+        }
+      ]
+    }
+  ]
+}

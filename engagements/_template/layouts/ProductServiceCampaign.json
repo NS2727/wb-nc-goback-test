@@ -1,0 +1,118 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `ProductServiceCampaign-Product Service Campaign Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "ProductServiceCampaignName"
+            },
+            {
+              "apiName": "Product2Id"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "Priority"
+            }
+          ]
+        },
+        {
+          "heading": "Description",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Description"
+            },
+            {
+              "apiName": "StartDate"
+            },
+            {
+              "apiName": "Type"
+            },
+            {
+              "apiName": "EndDate"
+            },
+            {
+              "apiName": "WorkTypeId"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "ProductServiceCampaignItems",
+          "columns": [
+            "Name",
+            "Asset",
+            "SerializedProduct",
+            "Product2",
+            "Status"
+          ]
+        },
+        {
+          "object": "WorkOrders",
+          "columns": [
+            "Name",
+            "Subject",
+            "Priority",
+            "Status"
+          ]
+        },
+        {
+          "object": "ReturnOrders",
+          "columns": [
+            "Name",
+            "DestinationLocation",
+            "SourceLocation",
+            "Status",
+            "CreatedBy"
+          ]
+        },
+        {
+          "object": "EntityHistory"
+        }
+      ]
+    }
+  ]
+}

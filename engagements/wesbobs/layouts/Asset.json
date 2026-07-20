@@ -1,0 +1,234 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Name"
+    },
+    {
+      "apiName": "SerialNumber"
+    },
+    {
+      "apiName": "Status"
+    },
+    {
+      "apiName": "InstallDate"
+    }
+  ],
+  "headerActions": [
+    {
+      "_comment": "C19/Q33: New Asset Warranty screen flow. Launched from the Asset actions button, NOT a quick action. Prefills Owner, Brand, Asset. [C19]",
+      "label": "New Warranty",
+      "variant": "primary",
+      "handler": "customAction",
+      "name": "assetWarrantyFlow"
+    },
+    {
+      "_comment": "WI9 — retire an asset in place when a go-back replaces it. Sets Status='Replaced' and appends a dated note; SerialNumber and every other field are preserved (service history). Opens MarkAssetReplaced via app.jsx customActions.markAssetReplaced. Hidden once already Replaced.",
+      "label": "Mark Replaced",
+      "handler": "customAction",
+      "name": "markAssetReplaced",
+      "showIfNot": "Status == 'Replaced'"
+    },
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "blocks": [
+        {
+          "type": "section",
+          "heading": "Asset Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "Brand__c"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "AccountId"
+            },
+            {
+              "apiName": "ParentId"
+            },
+            {
+              "apiName": "Product2Id"
+            },
+            {
+              "apiName": "Active_Warranty_Count__c",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "Equipment Identification",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "SerialNumber"
+            },
+            {
+              "apiName": "ManufactureDate"
+            },
+            {
+              "apiName": "InstallDate"
+            },
+            {
+              "apiName": "PurchaseDate"
+            },
+            {
+              "apiName": "UsageEndDate"
+            },
+            {
+              "apiName": "Quantity"
+            },
+            {
+              "apiName": "Price"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "Description",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "Links",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "ManufacturerRegistrationUrl__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedDate",
+              "readOnly": true
+            },
+            {
+              "_comment": "C18/Q32: WorkOrder_Id__c is HIDDEN on the layout — surfaced only via the Related tab.",
+              "apiName": "WorkOrder_Id__c",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_comment": "Jun-12 review (Bobby): Warranties, Work Orders, and child Assets live on a dedicated Related tab instead of being crammed at the bottom of Details.",
+      "id": "tab1",
+      "label": "Related",
+      "blocks": [
+        {
+          "type": "relatedList",
+          "object": "AssetWarranty",
+          "relationship": "AssetId",
+          "label": "Warranties",
+          "fields": [
+            "Name",
+            "WarrantyType",
+            "StartDate",
+            "EndDate",
+            "IsActive",
+            "Brand__c"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            },
+            {
+              "label": "Remove",
+              "handler": "delete",
+              "danger": true,
+              "cascade": []
+            }
+          ],
+          "_showNew_comment": "Inline New suppressed — warranties are created via the 'New Warranty' screen-flow header action (AssetWarrantyFlow), which defaults Owner/Brand and pulls the install date into Start Date + Registered On. [C19]",
+          "showNew": false,
+          "emptyMessage": "No warranties on this asset yet."
+        },
+        {
+          "type": "relatedList",
+          "_comment": "Child assets via Asset.ParentId — sub-equipment (heat strips, air handlers) under this top-level system.",
+          "object": "Asset",
+          "relationship": "ParentId",
+          "label": "Child Assets",
+          "fields": [
+            "Name",
+            "Product2Id",
+            "SerialNumber",
+            "Status"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "emptyMessage": "No child assets linked to this asset."
+        },
+        {
+          "type": "relatedList",
+          "_comment": "C18/Q32: Work Orders related list driven by WorkOrder.AssetId. Shows install WO + any subsequent service WOs for this asset.",
+          "object": "WorkOrder",
+          "relationship": "AssetId",
+          "label": "Work Orders",
+          "fields": [
+            "WorkOrderNumber",
+            "Subject",
+            "Status",
+            "AccountId",
+            "StartDate",
+            "Brand__c"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "orderBy": [
+            {
+              "field": "StartDate",
+              "direction": "desc"
+            }
+          ],
+          "emptyMessage": "No work orders linked to this asset yet."
+        }
+      ]
+    }
+  ]
+}

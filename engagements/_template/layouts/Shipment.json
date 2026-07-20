@@ -1,0 +1,126 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `Shipment-Shipment Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "DestinationLocationId"
+            },
+            {
+              "apiName": "SourceLocationId"
+            },
+            {
+              "apiName": "ShipToAddress"
+            },
+            {
+              "apiName": "ShipFromAddress"
+            },
+            {
+              "apiName": "ShipToName"
+            }
+          ]
+        },
+        {
+          "heading": "Tracking Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "TrackingNumber"
+            },
+            {
+              "apiName": "ExpectedDeliveryDate"
+            },
+            {
+              "apiName": "TrackingUrl"
+            },
+            {
+              "apiName": "ActualDeliveryDate"
+            },
+            {
+              "apiName": "Provider"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "DeliveredToId"
+            }
+          ]
+        },
+        {
+          "heading": "Description",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "EntityHistory"
+        },
+        {
+          "object": "ProcessHistory",
+          "columns": [
+            "CreatedDate",
+            "StepStatus",
+            "OriginalActor",
+            "Actor",
+            "Comments"
+          ]
+        },
+        {
+          "object": "ProductTransfers",
+          "columns": [
+            "Name",
+            "Product2",
+            "SourceProductItem",
+            "QuantityReceived",
+            "DestinationLocation",
+            "IsReceived",
+            "ReceivedBy"
+          ]
+        }
+      ]
+    }
+  ]
+}

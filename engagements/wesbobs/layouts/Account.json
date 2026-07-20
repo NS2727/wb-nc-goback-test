@@ -1,0 +1,392 @@
+{
+  "_comment": "T8.I.A — Account.Type vocabulary swap: Lot/Homeowner/Vendor → Residential/Commercial/Builder/Property Manager/Realtor/Other. All showIf clauses retargeted: 'Lot'→'Residential', 'Type != Lot' → 'Type != Residential' kept the same shape (the lot-flavored UI now serves residential single-site accounts). T8.H added Shipping section.",
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Type"
+    },
+    {
+      "apiName": "ParentId",
+      "showIf": "Type == 'Residential'"
+    },
+    {
+      "apiName": "Subdivision__c",
+      "showIf": "Type == 'Residential'"
+    },
+    {
+      "apiName": "Lot_Number__c",
+      "showIf": "Type == 'Residential'"
+    },
+    {
+      "apiName": "Industry",
+      "showIf": "Type != 'Residential'"
+    },
+    {
+      "apiName": "Phone"
+    },
+    {
+      "apiName": "Account_Manager__c",
+      "showIf": "Type != 'Residential'"
+    },
+    {
+      "apiName": "Program__c",
+      "showIf": "Type != 'Residential'"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "View Account Hierarchy",
+      "icon": "hierarchy",
+      "handler": "navigate",
+      "route": "#/c/AccountHierarchy?accountId={Id}"
+    },
+    {
+      "label": "New NC Opportunity",
+      "variant": "primary",
+      "showIf": "Type == 'Builder' || Type == 'LLC'",
+      "handler": "navigate",
+      "route": "#/n/Opportunity?acc={Id}&modal=custom"
+    },
+    {
+      "label": "View Account Hierarchy",
+      "handler": "navigate",
+      "route": "#/c/AccountHierarchy?accountId={Id}",
+      "overflow": true
+    },
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "blocks": [
+        {
+          "type": "section",
+          "heading": "Details",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "AccountNumber"
+            },
+            {
+              "apiName": "ParentId",
+              "showIf": "Type == 'Residential'"
+            },
+            {
+              "apiName": "Type"
+            },
+            {
+              "apiName": "Website",
+              "showIf": "Type != 'Residential'"
+            },
+            {
+              "apiName": "Phone"
+            },
+            {
+              "apiName": "Primary_Service_Type__c",
+              "showIf": "Type != 'Residential'"
+            },
+            {
+              "apiName": "Industry",
+              "showIf": "Type != 'Residential'"
+            },
+            {
+              "apiName": "Lot_Number__c",
+              "showIf": "Type == 'Residential'"
+            },
+            {
+              "apiName": "Subdivision__c",
+              "showIf": "Type == 'Residential' || Type == 'Lot'"
+            },
+            {
+              "apiName": "Service_Zone__c",
+              "showIf": "Type != 'Residential'"
+            },
+            {
+              "apiName": "County__c"
+            },
+            {
+              "apiName": "Annual_Lot_Target__c",
+              "showIf": "Type == 'Builder' || Type == 'LLC'"
+            },
+            {
+              "apiName": "Assigned_Warehouse__c",
+              "showIf": "Type != 'Residential'"
+            },
+            {
+              "apiName": "Customer_Status__c",
+              "showIf": "Type != 'Residential'"
+            },
+            {
+              "apiName": "Account_Manager__c",
+              "showIf": "Type != 'Residential'"
+            },
+            {
+              "apiName": "Program__c",
+              "showIf": "Type != 'Residential'"
+            },
+            {
+              "apiName": "BNC_Warranty__c",
+              "showIf": "Type == 'Builder' || Type == 'LLC'"
+            },
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "Jurisdiction__c",
+              "showIf": "Type != 'Builder'"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "Pass 3 — Builder financial defaults, gated per-field with the same showIf idiom Default_Deposit_Pct__c used in Details. Default_Deposit_Pct__c moved here from Details; the three billing-% defaults seed WO Rough-In / Trim / Retention percentages in Create Work Orders (SpawnWorkOrdersModal).",
+          "heading": "Financials",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Default_Deposit_Pct__c",
+              "showIf": "Type == 'Builder' || Type == 'LLC'"
+            },
+            {
+              "apiName": "Default_Rough_In_Billing_Pct__c",
+              "showIf": "Type == 'Builder' || Type == 'LLC'"
+            },
+            {
+              "apiName": "Default_Trim_Billing_Pct__c",
+              "showIf": "Type == 'Builder' || Type == 'LLC'"
+            },
+            {
+              "apiName": "Default_Retention_Billing_Pct__c",
+              "showIf": "Type == 'Builder' || Type == 'LLC'"
+            },
+            {
+              "apiName": "Payment_Terms__c",
+              "showIf": "Type == 'Builder' || Type == 'LLC'"
+            },
+            {
+              "apiName": "Wrap_Insurance_Pct__c",
+              "showIf": "Type == 'Builder' || Type == 'LLC'"
+            },
+            {
+              "apiName": "Builder_Discount_Pct__c",
+              "showIf": "Type == 'Builder' || Type == 'LLC'"
+            },
+            {
+              "apiName": "Builder_Discount_Start_Date__c",
+              "showIf": "Type == 'Builder' || Type == 'LLC'"
+            },
+            {
+              "apiName": "Builder_Discount_End_Date__c",
+              "showIf": "Type == 'Builder' || Type == 'LLC'"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "Billing address — where the bill goes (corporate / residential mailing).",
+          "heading": "Addresses",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "BillingAddress"
+            },
+            {
+              "apiName": "ShippingAddress"
+            },
+            {
+              "apiName": "Geolocation__c",
+              "showIf": "Type == 'Residential' || Type == 'Lot'"
+            }
+          ]
+        }
+      ],
+      "default": true
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "blocks": [
+        {
+          "type": "relatedList",
+          "object": "Account",
+          "relationship": "ParentId",
+          "label": "Lots",
+          "showIf": "$parent.Type == 'Builder' || Type == 'LLC'",
+          "fields": [
+            "Name",
+            "Subdivision__c",
+            "Lot_Number__c",
+            "BillingStreet",
+            "BillingCity",
+            "County__c"
+          ],
+          "orderBy": [
+            {
+              "field": "Subdivision__c",
+              "direction": "asc"
+            },
+            {
+              "field": "Lot_Number__c",
+              "direction": "asc"
+            }
+          ],
+          "emptyMessage": "No lot accounts — create them from a Project's Create Work Orders flow."
+        },
+        {
+          "type": "relatedList",
+          "object": "Contact",
+          "relationship": "AccountId",
+          "label": "Contacts",
+          "fields": [
+            "Name",
+            "Title",
+            "Role__c",
+            "Email",
+            "Phone"
+          ]
+        },
+        {
+          "type": "relatedList",
+          "object": "PMT_Project__c",
+          "relationship": "Program__c",
+          "via": "Program__c",
+          "_comment": "LLC layer broke the direct Account__c link (Project.Account__c now points at the per-subdivision LLC, not the builder). Resolve Projects THROUGH the Program that is 1:1 with the Account: match PMT_Project__c.Program__c == Account.Program__c. closed-won-project stamps Program__c on both the builder and the LLC, so this resolves on either.",
+          "label": "Projects",
+          "showIf": "$parent.Type == 'Builder' || $parent.Type == 'LLC' || $parent.Type == 'Commercial'",
+          "fields": [
+            "Name",
+            "Project_Status__c",
+            "Project_Health__c",
+            "Go_Live_Date__c",
+            "OwnerId"
+          ],
+          "orderBy": [
+            {
+              "field": "Go_Live_Date__c",
+              "direction": "asc"
+            }
+          ],
+          "emptyMessage": "No projects tied to this account yet."
+        },
+        {
+          "type": "relatedList",
+          "object": "Opportunity",
+          "relationship": "AccountId",
+          "label": "Opportunities",
+          "fields": [
+            "Name",
+            "StageName",
+            "Type",
+            "Amount",
+            "CloseDate"
+          ]
+        },
+        {
+          "type": "relatedList",
+          "object": "WorkOrder",
+          "relationship": "AccountId",
+          "label": "Work Orders",
+          "showIf": "$parent.Type in ('Residential','Lot')",
+          "fields": [
+            "WorkOrderNumber",
+            "Subject",
+            "Status",
+            "WorkTypeId",
+            "StartDate"
+          ],
+          "orderBy": [
+            {
+              "field": "StartDate",
+              "direction": "desc"
+            }
+          ],
+          "emptyMessage": "No work orders on this account yet."
+        },
+        {
+          "type": "relatedList",
+          "object": "Floor_Plan__c",
+          "relationship": "Builder_Account__c",
+          "label": "Floor Plans",
+          "showIf": "$parent.Type == 'Builder' || $parent.Type == 'LLC'",
+          "fields": [
+            "Name",
+            "Plan_Number__c",
+            "Square_Footage__c",
+            "Bedrooms__c",
+            "Bathrooms__c",
+            "Primary_System_Type__c",
+            "Status__c"
+          ],
+          "showNew": true,
+          "newRoute": "#/n/Floor_Plan__c?Builder_Account__c={Id}&modal=custom"
+        },
+        {
+          "type": "relatedList",
+          "object": "Asset",
+          "relationship": "AccountId",
+          "label": "Equipment / Assets",
+          "fields": [
+            "Name",
+            "SerialNumber",
+            "ParentId",
+            "InstallDate",
+            "Status",
+            "Brand__c"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "emptyMessage": "No equipment registered against this account yet.",
+          "columns": [
+            "Name",
+            "SerialNumber",
+            "ParentId",
+            "InstallDate",
+            "Status",
+            "Brand__c"
+          ]
+        },
+        {
+          "type": "relatedList",
+          "object": "Case",
+          "relationship": "AccountId",
+          "label": "Cases",
+          "fields": [
+            "Name",
+            "Subject",
+            "Status",
+            "Priority",
+            "OwnerId"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "orderBy": [
+            {
+              "field": "CreatedDate",
+              "direction": "desc"
+            }
+          ],
+          "emptyMessage": "No cases on this account."
+        }
+      ]
+    }
+  ]
+}

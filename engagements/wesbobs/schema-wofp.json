@@ -1,0 +1,1678 @@
+{
+  "WorkOrder_Floor_Plan__c": {
+    "apiName": "WorkOrder_Floor_Plan__c",
+    "label": "Work Order Floor Plan",
+    "pluralLabel": "Work Order Floor Plans",
+    "description": "Junction between Opportunity and Floor_Plan__c representing a specific plan being bid on this opportunity. Stamped at snapshot time with plan-inherent properties, then editable per-lot. Drives QuoteLineItem generation via the Bid Matrix.",
+    "keyPrefix": "a2A",
+    "sharingModel": "ControlledByParent",
+    "nameField": {
+      "type": "Text",
+      "label": "OFP Number"
+    },
+    "fields": {
+      "Name": {
+        "apiName": "Name",
+        "standard": true,
+        "label": "WOFP Number",
+        "type": "Text",
+        "length": 80,
+        "description": "Display identifier."
+      },
+      "OwnerId": {
+        "apiName": "OwnerId",
+        "standard": true,
+        "label": "WOFP Owner",
+        "type": "Lookup",
+        "referenceTo": "User",
+        "relationshipName": "OwnedOfps",
+        "deleteConstraint": "Restrict",
+        "description": "Owner, inherited from Opportunity via master-detail in SFDC."
+      },
+      "Work_Order__c": {
+        "apiName": "Work_Order__c",
+        "label": "Work Order",
+        "type": "MasterDetail",
+        "referenceTo": "WorkOrder",
+        "relationshipName": "Opportunity_Floor_Plans__r",
+        "deleteConstraint": "Cascade",
+        "required": true,
+        "description": "Parent opportunity. Master-detail."
+      },
+      "Floor_Plan__c": {
+        "apiName": "Floor_Plan__c",
+        "label": "Source Floor Plan",
+        "type": "Lookup",
+        "referenceTo": "Floor_Plan__c",
+        "relationshipName": "Opportunity_Floor_Plans__r",
+        "deleteConstraint": "Restrict",
+        "description": "Source plan. Optional: 'Start from scratch' OFPs have no source plan; template-based OFPs set it. Restrict preserves reference integrity when present."
+      },
+      "Plan_Number__c": {
+        "apiName": "Plan_Number__c",
+        "label": "Plan Number",
+        "type": "Text",
+        "length": 40,
+        "description": "Snapshot of Floor_Plan__c.Plan_Number__c at stamp time."
+      },
+      "System_Size__c": {
+        "apiName": "System_Size__c",
+        "label": "System Size (tons)",
+        "type": "Number",
+        "precision": 4,
+        "scale": 1,
+        "description": "Selected equipment tonnage."
+      },
+      "Primary_Heat_Pump__c": {
+        "apiName": "Primary_Heat_Pump__c",
+        "label": "Heat Pump / Outdoor Unit",
+        "type": "Text",
+        "length": 80,
+        "description": "Selected heat pump model."
+      },
+      "Primary_Furnace__c": {
+        "apiName": "Primary_Furnace__c",
+        "label": "Furnace",
+        "type": "Text",
+        "length": 80,
+        "description": "Selected furnace model."
+      },
+      "Primary_Coil__c": {
+        "apiName": "Primary_Coil__c",
+        "label": "Coil",
+        "type": "Text",
+        "length": 80,
+        "description": "Selected coil model."
+      },
+      "Primary_Air_Handler__c": {
+        "apiName": "Primary_Air_Handler__c",
+        "label": "Air Handler",
+        "type": "Text",
+        "length": 80,
+        "description": "Selected air handler model."
+      },
+      "Water_Heater__c": {
+        "apiName": "Water_Heater__c",
+        "label": "Water Heater",
+        "type": "Text",
+        "length": 80,
+        "description": "Selected water heater model."
+      },
+      "Gas_Piping__c": {
+        "apiName": "Gas_Piping__c",
+        "label": "Gas Piping",
+        "type": "Text",
+        "length": 80,
+        "description": "Gas piping scope."
+      },
+      "Jumper_Duct__c": {
+        "apiName": "Jumper_Duct__c",
+        "label": "Jumper Duct",
+        "type": "Text",
+        "length": 80,
+        "description": "Jumper duct selection."
+      },
+      "Thermostat__c": {
+        "apiName": "Thermostat__c",
+        "label": "Thermostat",
+        "type": "Text",
+        "length": 80,
+        "description": "Selected thermostat model."
+      },
+      "Supply_Return_Ratio__c": {
+        "apiName": "Supply_Return_Ratio__c",
+        "label": "Supply / Return",
+        "type": "Text",
+        "length": 40,
+        "description": "Supply-to-return ratio \u2014 snapshot from plan, editable per opportunity."
+      },
+      "RVSX50_Count__c": {
+        "apiName": "RVSX50_Count__c",
+        "label": "RVSX50 Count",
+        "type": "Number",
+        "precision": 3,
+        "scale": 0,
+        "description": "Vent grille count \u2014 snapshot from plan."
+      },
+      "Jumper_Duct_Count__c": {
+        "apiName": "Jumper_Duct_Count__c",
+        "label": "Jumper Duct Count",
+        "type": "Number",
+        "precision": 3,
+        "scale": 0,
+        "description": "Jumper duct count \u2014 snapshot from plan."
+      },
+      "Equipment_Subtotal__c": {
+        "apiName": "Equipment_Subtotal__c",
+        "label": "Equipment Subtotal",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "description": "Rollup of equipment BOM lines (Phase 2 declarative rollup)."
+      },
+      "Labor_Subtotal__c": {
+        "apiName": "Labor_Subtotal__c",
+        "label": "Labor + Supplies Subtotal",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "description": "Rollup of labor + supplies lines."
+      },
+      "Accessory_Subtotal__c": {
+        "apiName": "Accessory_Subtotal__c",
+        "label": "Accessory Subtotal",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "description": "Rollup of accessory lines."
+      },
+      "Total_Per_Lot__c": {
+        "apiName": "Total_Per_Lot__c",
+        "label": "Total Per Lot",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "description": "Sum of subtotals. Multiplied by lot count at quote generation."
+      },
+      "System_Options_Text__c": {
+        "apiName": "System_Options_Text__c",
+        "label": "System Options (Text)",
+        "type": "LongTextArea",
+        "length": 32000,
+        "visibleLines": 8,
+        "description": "RT-flow projection of this plan's system options (qty \u00d7 name, one per line) for the Cover Sheet / FSL where related lists can't render. Source = WO_FP_System_Option__c records; synced down to the Work Order copy."
+      },
+      "Project_Options_Text__c": {
+        "apiName": "Project_Options_Text__c",
+        "label": "Project Options (Text)",
+        "type": "LongTextArea",
+        "length": 32000,
+        "visibleLines": 8,
+        "description": "RT-flow projection of this plan's project-level options (qty \u00d7 name) for the Cover Sheet / FSL. Source = WO_FP_Project_Option__c records."
+      },
+      "Equipment_Text__c": {
+        "apiName": "Equipment_Text__c",
+        "label": "Equipment (Text)",
+        "type": "LongTextArea",
+        "length": 32000,
+        "visibleLines": 8,
+        "description": "RT-flow projection of asset-worthy equipment (qty \u00d7 product) resolved from this plan's systems \u2014 SAME resolution as Work Order Line Item creation, so it stays at parity with the WO's WOLI related list."
+      },
+      "Status__c": {
+        "apiName": "Status__c",
+        "label": "Status",
+        "type": "Picklist",
+        "picklistValues": [
+          {
+            "fullName": "Draft",
+            "label": "Draft",
+            "default": false
+          },
+          {
+            "fullName": "Planned",
+            "label": "Planned",
+            "default": true
+          },
+          {
+            "fullName": "Approved",
+            "label": "Approved",
+            "default": false
+          },
+          {
+            "fullName": "In Progress",
+            "label": "In Progress",
+            "default": false
+          },
+          {
+            "fullName": "Complete",
+            "label": "Complete",
+            "default": false
+          }
+        ],
+        "description": "Per-plan progress state within the opportunity."
+      },
+      "Copy_Notes__c": {
+        "apiName": "Copy_Notes__c",
+        "label": "Notes",
+        "type": "LongTextArea",
+        "length": 4000,
+        "visibleLines": 3,
+        "description": "Free-form notes on this OFP."
+      },
+      "Attention__c": {
+        "apiName": "Attention__c",
+        "label": "Attention",
+        "type": "Text",
+        "length": 80,
+        "description": "Builder-side contact this bid is addressed to (Project Information header on the Bid LWC)."
+      },
+      "Job_Number__c": {
+        "apiName": "Job_Number__c",
+        "label": "Job #",
+        "type": "Text",
+        "length": 40,
+        "description": "Builder's job / lot-release number for this plan on the bid."
+      },
+      "Square_Footage__c": {
+        "apiName": "Square_Footage__c",
+        "label": "Sq Ft",
+        "type": "Number",
+        "precision": 6,
+        "scale": 0,
+        "description": "Conditioned square footage \u2014 snapshot from the Floor Plan, editable per opportunity."
+      },
+      "Bid_Date__c": {
+        "apiName": "Bid_Date__c",
+        "label": "Bid Date",
+        "type": "Date",
+        "description": "Date this bid was prepared."
+      },
+      "Estimated_Start_Date__c": {
+        "apiName": "Estimated_Start_Date__c",
+        "label": "Estimated Start Date",
+        "type": "Date",
+        "description": "Target install start for plans on this bid."
+      },
+      "Estimator__c": {
+        "apiName": "Estimator__c",
+        "label": "Estimator",
+        "type": "Picklist",
+        "picklistValues": [
+          {
+            "fullName": "Doug Quinn",
+            "label": "Doug Quinn",
+            "default": true
+          },
+          {
+            "fullName": "Vern Olson",
+            "label": "Vern Olson",
+            "default": false
+          },
+          {
+            "fullName": "Dmitry Vishniakov",
+            "label": "Dmitry Vishniakov",
+            "default": false
+          },
+          {
+            "fullName": "Sam Miller",
+            "label": "Sam Miller",
+            "default": false
+          }
+        ],
+        "description": "Estimator who owns this bid."
+      },
+      "Building_Type__c": {
+        "apiName": "Building_Type__c",
+        "label": "Building Type",
+        "type": "Picklist",
+        "picklistValues": [
+          {
+            "fullName": "Custom Single Family",
+            "label": "Custom Single Family",
+            "default": false
+          },
+          {
+            "fullName": "Production Single Family",
+            "label": "Production Single Family",
+            "default": true
+          },
+          {
+            "fullName": "Production Multi Family",
+            "label": "Production Multi Family",
+            "default": false
+          },
+          {
+            "fullName": "Commercial",
+            "label": "Commercial",
+            "default": false
+          }
+        ],
+        "inlineHelpText": "Drives IFTTT defaults (e.g. Production Multi Family \u2192 60% markup; Commercial \u2192 VRF). Pairs with the Opportunity Record Type \u2014 see OQ Building Type \u2194 Record Type.",
+        "description": "Building type for this plan on the bid. One Bid LWC serves NC Custom + Production via this field."
+      },
+      "Trip_Charge__c": {
+        "apiName": "Trip_Charge__c",
+        "label": "Trip Charge",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "defaultValue": 170,
+        "description": "Per-job trip charge (first appliance) \u2014 OFP/plan level, no quantity, editable, default $170. Summed into the bid total. Replaces the old Trip Charge PLO line (A2, Bobby)."
+      },
+      "System_Count__c": {
+        "apiName": "System_Count__c",
+        "label": "System Count",
+        "type": "Number",
+        "precision": 3,
+        "scale": 0,
+        "description": "Count of WO_FP_System__c children. Stamped client-side by the Bid LWC (rollup parent). @apex-equivalent: declarative COUNT rollup of WO_FP_Systems__r at conversion."
+      },
+      "Systems_Subtotal__c": {
+        "apiName": "Systems_Subtotal__c",
+        "label": "Systems Subtotal",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "description": "Sum of child system Line Totals. Stamped client-side by the Bid LWC. @apex-equivalent: declarative SUM rollup of WO_FP_System__c.Line_Total__c."
+      },
+      "Project_Options_Subtotal__c": {
+        "apiName": "Project_Options_Subtotal__c",
+        "label": "Project Options Subtotal",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "description": "Sum of child project-option Line Totals. Stamped client-side by the Bid LWC. @apex-equivalent: declarative SUM rollup of WO_FP_Project_Option__c.Line_Total__c."
+      },
+      "Bid_Total__c": {
+        "apiName": "Bid_Total__c",
+        "label": "Bid Total (Per Lot)",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "description": "Systems Subtotal + Project Options Subtotal. The roll-up parent total; mirrored onto Total_Per_Lot__c for back-compat with the Bid Matrix and Quote generation. Stamped client-side by the Bid LWC."
+      },
+      "PMT_Project__c": {
+        "apiName": "PMT_Project__c",
+        "label": "PMT Project",
+        "type": "Lookup",
+        "referenceTo": "PMT_Project__c",
+        "relationshipName": "Opportunity_Floor_Plans__r",
+        "deleteConstraint": "SetNull",
+        "description": "Stamped by the Closed-Won flow so the project carries its bid floor plans."
+      },
+      "Source_Opportunity_Floor_Plan__c": {
+        "apiName": "Source_Opportunity_Floor_Plan__c",
+        "standard": false,
+        "label": "Source Opportunity Floor Plan",
+        "type": "Lookup",
+        "referenceTo": "Opportunity_Floor_Plan__c",
+        "relationshipName": "WOFPs_From_OFP",
+        "description": "The Opportunity Floor Plan this Work Order Floor Plan was stamped from (provenance). [WOFP]"
+      }
+    },
+    "compactLayout": {
+      "apiName": "Opportunity_Floor_Plan_Compact",
+      "label": "OFP Compact",
+      "fields": [
+        "Name",
+        "Work_Order__c",
+        "Floor_Plan__c",
+        "System_Size__c",
+        "Total_Per_Lot__c",
+        "Status__c"
+      ]
+    },
+    "listViews": [
+      {
+        "apiName": "recent",
+        "label": "Recently Viewed",
+        "columns": [
+          "Name",
+          "Work_Order__c",
+          "Floor_Plan__c",
+          "Plan_Number__c",
+          "System_Size__c",
+          "Supply_Return_Ratio__c",
+          "Total_Per_Lot__c",
+          "Status__c"
+        ],
+        "filterScope": "Mine",
+        "filters": []
+      }
+    ]
+  },
+  "WO_FP_System__c": {
+    "apiName": "WO_FP_System__c",
+    "label": "WO FP System",
+    "pluralLabel": "WO FP Systems",
+    "description": "One HVAC system on an Work Order Floor Plan bid (Bid LWC HVAC System card). Holds the per-system equipment, fuel/brand, markups, AHRI match, and computed line total. The flattened single-system fields formerly held on WorkOrder_Floor_Plan__c now live here so a plan can carry up to 10 systems.",
+    "keyPrefix": "a2B",
+    "sharingModel": "ControlledByParent",
+    "nameField": {
+      "type": "Text",
+      "label": "System Name"
+    },
+    "fields": {
+      "Name": {
+        "apiName": "Name",
+        "standard": true,
+        "label": "System Name",
+        "type": "Text",
+        "length": 80,
+        "description": "Display name, e.g. 'System 1 \u2014 2.0T Heat Pump'."
+      },
+      "System_Square_Footage__c": {
+        "apiName": "System_Square_Footage__c",
+        "label": "System Square Footage",
+        "type": "Number",
+        "precision": 9,
+        "scale": 0,
+        "description": "Conditioned square footage served by this system. Per-system complement to the plan-level Square_Footage__c; surfaced in the cover-sheet system header and the Bid Includes PDF enumeration."
+      },
+      "OwnerId": {
+        "apiName": "OwnerId",
+        "standard": true,
+        "label": "Owner",
+        "type": "Lookup",
+        "referenceTo": "User",
+        "relationshipName": "OwnedOppFpSystems",
+        "deleteConstraint": "Restrict",
+        "description": "Owner; inherited from the master OFP in SFDC."
+      },
+      "WorkOrder_Floor_Plan__c": {
+        "apiName": "WorkOrder_Floor_Plan__c",
+        "label": "Opp Floor Plan",
+        "type": "MasterDetail",
+        "referenceTo": "WorkOrder_Floor_Plan__c",
+        "relationshipName": "WO_FP_Systems__r",
+        "deleteConstraint": "Cascade",
+        "required": true,
+        "description": "Parent Work Order Floor Plan. Master-detail \u2014 systems die with the plan."
+      },
+      "System_Number__c": {
+        "apiName": "System_Number__c",
+        "label": "System Number",
+        "type": "Number",
+        "precision": 2,
+        "scale": 0,
+        "description": "Ordinal of this system on the plan (1\u201310)."
+      },
+      "Tonnage__c": {
+        "apiName": "Tonnage__c",
+        "label": "Tonnage",
+        "type": "Number",
+        "precision": 4,
+        "scale": 1,
+        "description": "Selected equipment tonnage."
+      },
+      "Air_Handler_Location__c": {
+        "apiName": "Air_Handler_Location__c",
+        "label": "Furnace / Air-Handler Location",
+        "type": "Picklist",
+        "picklistValues": [
+          {
+            "fullName": "Main floor mechanical room",
+            "label": "Main floor mechanical room",
+            "default": true
+          },
+          {
+            "fullName": "Closet",
+            "label": "Closet",
+            "default": false
+          },
+          {
+            "fullName": "Garage",
+            "label": "Garage",
+            "default": false
+          },
+          {
+            "fullName": "Attic",
+            "label": "Attic",
+            "default": false
+          },
+          {
+            "fullName": "Crawlspace",
+            "label": "Crawlspace",
+            "default": false
+          },
+          {
+            "fullName": "Upstairs mechanical room",
+            "label": "Upstairs mechanical room",
+            "default": false
+          },
+          {
+            "fullName": "Basement",
+            "label": "Basement",
+            "default": false
+          },
+          {
+            "fullName": "Other",
+            "label": "Other (specify)",
+            "default": false
+          }
+        ],
+        "description": "Where the furnace / air handler is installed."
+      },
+      "Air_Handler_Location_Custom__c": {
+        "apiName": "Air_Handler_Location_Custom__c",
+        "label": "Custom Location",
+        "type": "Text",
+        "length": 120,
+        "description": "Free-text install location, used when Location is set to Other."
+      },
+      "Fuel_Source__c": {
+        "apiName": "Fuel_Source__c",
+        "label": "Fuel Source",
+        "type": "Picklist",
+        "picklistValues": [
+          {
+            "fullName": "Electric",
+            "label": "Electric",
+            "default": true
+          },
+          {
+            "fullName": "Gas",
+            "label": "Gas",
+            "default": false
+          }
+        ],
+        "inlineHelpText": "IFTTT trigger: Electric hides Heat Pump/Furnace gas options & shows Strip Heat; Gas enables furnace + gas piping.",
+        "description": "Primary fuel source. Drives IFTTT field rules."
+      },
+      "Equipment_Brand__c": {
+        "apiName": "Equipment_Brand__c",
+        "label": "Equipment Brand",
+        "type": "Picklist",
+        "picklistValues": [
+          {
+            "fullName": "Bryant",
+            "label": "Bryant",
+            "default": true
+          },
+          {
+            "fullName": "Goodman",
+            "label": "Goodman",
+            "default": false
+          },
+          {
+            "fullName": "Mitsubishi",
+            "label": "Mitsubishi",
+            "default": false
+          },
+          {
+            "fullName": "Daikin",
+            "label": "Daikin",
+            "default": false
+          }
+        ],
+        "inlineHelpText": "Filters the eligible Equipment Selection list (Brand + Type + Fuel). Mitsubishi/Daikin \u2192 ductless / VRF configs.",
+        "description": "Equipment manufacturer. With Fuel + Type, filters the Selected Equipment dropdown."
+      },
+      "Equipment_Type__c": {
+        "apiName": "Equipment_Type__c",
+        "label": "Equipment Type",
+        "type": "Picklist",
+        "picklistValues": [
+          {
+            "fullName": "Heat Pump/Air Handler/Strip Heat",
+            "label": "Heat Pump/Air Handler/Strip Heat",
+            "default": true
+          },
+          {
+            "fullName": "Heat Pump/Coil/Furnace",
+            "label": "Heat Pump/Coil/Furnace",
+            "default": false
+          },
+          {
+            "fullName": "Air Conditioner/Coil/Furnace",
+            "label": "Air Conditioner/Coil/Furnace",
+            "default": false
+          },
+          {
+            "fullName": "Furnace Only",
+            "label": "Furnace Only",
+            "default": false
+          },
+          {
+            "fullName": "Multi Head Ductless",
+            "label": "Multi Head Ductless",
+            "default": false
+          },
+          {
+            "fullName": "Single Head Ductless",
+            "label": "Single Head Ductless",
+            "default": false
+          },
+          {
+            "fullName": "VRF/VRV",
+            "label": "VRF/VRV",
+            "default": false
+          },
+          {
+            "fullName": "Heat Pump/Air Handler",
+            "label": "Heat Pump/Air Handler",
+            "default": false
+          },
+          {
+            "fullName": "AC/Gas Furnace",
+            "label": "AC/Gas Furnace",
+            "default": false
+          },
+          {
+            "fullName": "Dual Fuel HP/Gas Furnace",
+            "label": "Dual Fuel HP/Gas Furnace",
+            "default": false
+          },
+          {
+            "fullName": "Ductless Mini-Split",
+            "label": "Ductless Mini-Split",
+            "default": false
+          },
+          {
+            "fullName": "VRF",
+            "label": "VRF",
+            "default": false
+          },
+          {
+            "fullName": "Custom",
+            "label": "Custom",
+            "default": false
+          }
+        ],
+        "description": "Combined system configuration (matches Product2.Equip_Config__c). With Brand + Fuel, filters the eligible Equipment Selection list. 'Custom' exposes the individual component dropdowns instead of selecting a pre-built bundle."
+      },
+      "Equipment_Selection__c": {
+        "apiName": "Equipment_Selection__c",
+        "label": "Selected Equipment",
+        "type": "Lookup",
+        "referenceTo": "Product2",
+        "relationshipName": "WO_FP_Systems__r",
+        "deleteConstraint": "SetNull",
+        "description": "The chosen AHRI-matched equipment bundle (Product2 where Is_Bid_Equipment__c=true, filtered by Brand+Type+Fuel+Tonnage). Source of equipment cost, component model numbers, and AHRI data."
+      },
+      "Qty__c": {
+        "apiName": "Qty__c",
+        "label": "Quantity",
+        "type": "Number",
+        "precision": 3,
+        "scale": 0,
+        "description": "Number of identical systems of this configuration on the plan."
+      },
+      "Equip_Markup_Pct__c": {
+        "apiName": "Equip_Markup_Pct__c",
+        "label": "Equipment Markup %",
+        "type": "Percent",
+        "precision": 5,
+        "scale": 2,
+        "inlineHelpText": "Default 70%. Applied to equipment-cost pricing-type lines.",
+        "description": "Markup applied to equipment cost. Default 70."
+      },
+      "Equipment_Sale_Price__c": {
+        "apiName": "Equipment_Sale_Price__c",
+        "label": "Equipment Sale Price (honored)",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "inlineHelpText": "Honored system-level equipment price, snapshotted from the Opportunity Floor Plan system.",
+        "description": "System-level honored equipment price. Mirrors Opp_FP_System__c so the OFP→WOFP snapshot carries it. Blank/0 = no override."
+      },
+      "Outdoor_Unit_Sale_Price__c": {
+        "apiName": "Outdoor_Unit_Sale_Price__c",
+        "label": "Outdoor Unit Sale Price (honored)",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "inlineHelpText": "Honored component-level price for the outdoor unit. WOLI generation prices the outdoor-unit line off this when set.",
+        "description": "Component-level honored price for the Outdoor Unit, snapshotted from the OFP system."
+      },
+      "Air_Handler_Sale_Price__c": {
+        "apiName": "Air_Handler_Sale_Price__c",
+        "label": "Air Handler Sale Price (honored)",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "inlineHelpText": "Honored component-level price for the air handler. WOLI generation prices the air-handler line off this when set.",
+        "description": "Component-level honored price for the Air Handler, snapshotted from the OFP system."
+      },
+      "Coil_Sale_Price__c": {
+        "apiName": "Coil_Sale_Price__c",
+        "label": "Coil Sale Price (honored)",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "inlineHelpText": "Honored component-level price for the evaporator coil. WOLI generation prices the coil line off this when set.",
+        "description": "Component-level honored price for the evaporator Coil, snapshotted from the OFP system."
+      },
+      "Furnace_Sale_Price__c": {
+        "apiName": "Furnace_Sale_Price__c",
+        "label": "Furnace Sale Price (honored)",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "inlineHelpText": "Honored component-level price for the gas furnace. WOLI generation prices the furnace line off this when set.",
+        "description": "Component-level honored price for the gas Furnace, snapshotted from the OFP system."
+      },
+      "Strip_Heat_Sale_Price__c": {
+        "apiName": "Strip_Heat_Sale_Price__c",
+        "label": "Strip Heat Sale Price (honored)",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "inlineHelpText": "Honored component-level price for strip heat. WOLI generation prices the strip-heat line off this when set.",
+        "description": "Component-level honored price for Strip Heat, snapshotted from the OFP system."
+      },
+      "Head_1_Sale_Price__c": {
+        "apiName": "Head_1_Sale_Price__c",
+        "label": "Indoor Head 1 Sale Price (honored)",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "inlineHelpText": "Honored sale price for ductless indoor head 1, snapshotted from the OFP system. WOLI prices the head line off this when set.",
+        "description": "Component-level honored price for ductless Indoor Head 1."
+      },
+      "Head_2_Sale_Price__c": {
+        "apiName": "Head_2_Sale_Price__c",
+        "label": "Indoor Head 2 Sale Price (honored)",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "inlineHelpText": "Honored sale price for ductless indoor head 2, snapshotted from the OFP system. WOLI prices the head line off this when set.",
+        "description": "Component-level honored price for ductless Indoor Head 2."
+      },
+      "Head_3_Sale_Price__c": {
+        "apiName": "Head_3_Sale_Price__c",
+        "label": "Indoor Head 3 Sale Price (honored)",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "inlineHelpText": "Honored sale price for ductless indoor head 3, snapshotted from the OFP system. WOLI prices the head line off this when set.",
+        "description": "Component-level honored price for ductless Indoor Head 3."
+      },
+      "Head_4_Sale_Price__c": {
+        "apiName": "Head_4_Sale_Price__c",
+        "label": "Indoor Head 4 Sale Price (honored)",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "inlineHelpText": "Honored sale price for ductless indoor head 4, snapshotted from the OFP system. WOLI prices the head line off this when set.",
+        "description": "Component-level honored price for ductless Indoor Head 4."
+      },
+      "Head_5_Sale_Price__c": {
+        "apiName": "Head_5_Sale_Price__c",
+        "label": "Indoor Head 5 Sale Price (honored)",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "inlineHelpText": "Honored sale price for ductless indoor head 5, snapshotted from the OFP system. WOLI prices the head line off this when set.",
+        "description": "Component-level honored price for ductless Indoor Head 5."
+      },
+      "Labor_Markup_Pct__c": {
+        "apiName": "Labor_Markup_Pct__c",
+        "label": "Labor Markup %",
+        "type": "Percent",
+        "precision": 5,
+        "scale": 2,
+        "inlineHelpText": "Default 70%. Applied to labor pricing-type lines at $95/hr.",
+        "description": "Markup applied to parts+labor. Default 70."
+      },
+      "Pricing_Type__c": {
+        "apiName": "Pricing_Type__c",
+        "label": "Pricing Type (deprecated)",
+        "type": "Picklist",
+        "picklistValues": [
+          {
+            "fullName": "equip_labor",
+            "label": "Equipment + Supplies/Labor",
+            "default": true
+          },
+          {
+            "fullName": "fixed",
+            "label": "Fixed Bundle",
+            "default": false
+          }
+        ],
+        "inlineHelpText": "Systems always price as Equipment(cost+equip markup) + Supplies/Labor(parts + hours\u00d7rate, +labor markup). Retained for compatibility; not shown on the card.",
+        "description": "Deprecated per-system pricing-type switch. Systems now always combine an equipment line + a supplies/labor build-up."
+      },
+      "Equip_Cost__c": {
+        "apiName": "Equip_Cost__c",
+        "label": "Equipment Cost (snapshot)",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "description": "Builder cost of the selected equipment bundle, snapshotted from Product2.Unit_Price__c at selection. Equip markup applies on top."
+      },
+      "Lineset_Parts__c": {
+        "apiName": "Lineset_Parts__c",
+        "label": "HP Lineset & Condensate Parts",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "description": "Parts cost for the HP lineset & condensate line. Default $650."
+      },
+      "Lineset_Qty__c": {
+        "apiName": "Lineset_Qty__c",
+        "label": "HP Lineset Qty",
+        "type": "Number",
+        "precision": 3,
+        "scale": 0,
+        "description": "Quantity of the HP lineset line. Default 1."
+      },
+      "Misc_Parts__c": {
+        "apiName": "Misc_Parts__c",
+        "label": "MISC Parts",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "description": "Parts cost for the MISC line. Default $435."
+      },
+      "Misc_Qty__c": {
+        "apiName": "Misc_Qty__c",
+        "label": "MISC Qty",
+        "type": "Number",
+        "precision": 3,
+        "scale": 0,
+        "description": "Quantity of the MISC line. Default 1."
+      },
+      "Furnace_PVC_Qty__c": {
+        "apiName": "Furnace_PVC_Qty__c",
+        "label": "Furnace PVC & Condensate Qty",
+        "type": "Number",
+        "precision": 3,
+        "scale": 0,
+        "description": "Quantity of the Furnace PVC & Condensate line (Gas only). Default 1."
+      },
+      "Gas_Pipe_Qty__c": {
+        "apiName": "Gas_Pipe_Qty__c",
+        "label": "Gas Pipe (Furnace) Qty",
+        "type": "Number",
+        "precision": 3,
+        "scale": 0,
+        "description": "Quantity of the Gas Pipe (Furnace) line (Gas only). Default 1."
+      },
+      "Supply_Count__c": {
+        "apiName": "Supply_Count__c",
+        "label": "Supplies (count)",
+        "type": "Number",
+        "precision": 4,
+        "scale": 0,
+        "description": "Number of supply registers. Feeds the builder Excel Supplies column. Default 0."
+      },
+      "Supply_Unit__c": {
+        "apiName": "Supply_Unit__c",
+        "label": "Supply Unit Cost",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "description": "Per-supply parts cost. Default $0."
+      },
+      "Return_Count__c": {
+        "apiName": "Return_Count__c",
+        "label": "Returns (count)",
+        "type": "Number",
+        "precision": 4,
+        "scale": 0,
+        "description": "Number of return grilles. Feeds the builder Excel Returns column. Default 0."
+      },
+      "Return_Unit__c": {
+        "apiName": "Return_Unit__c",
+        "label": "Return Unit Cost",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "description": "Per-return parts cost. Default $0."
+      },
+      "Labor_Hours__c": {
+        "apiName": "Labor_Hours__c",
+        "label": "Labor Hours",
+        "type": "Number",
+        "precision": 5,
+        "scale": 1,
+        "description": "Install labor hours for this system. Priced at Labor Rate. Default 4."
+      },
+      "Labor_Rate__c": {
+        "apiName": "Labor_Rate__c",
+        "label": "Labor Rate ($/hr)",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "description": "Labor rate per hour. Default $95 (bid-design-notes)."
+      },
+      "Complexity_Multiplier__c": {
+        "apiName": "Complexity_Multiplier__c",
+        "label": "Complexity Multiplier",
+        "type": "Number",
+        "precision": 4,
+        "scale": 2,
+        "description": "Checkpoint-Dmitry D-3: mutable, per-system labor multiplier (manual; typically 1.5–5). Feeds the labor-hours formula: Labor Hours = (total Supply + total Return) × this. Default 1.00. Mirrored from Opp_FP_System__c so a WOFP is an exact, per-lot-editable mirror of its source OFP."
+      },
+      "Outdoor_Unit__c": {
+        "apiName": "Outdoor_Unit__c",
+        "label": "Outdoor Unit",
+        "type": "Text",
+        "length": 120,
+        "description": "Outdoor unit / condenser model (migrated from OFP Primary_Heat_Pump__c)."
+      },
+      "Air_Handler__c": {
+        "apiName": "Air_Handler__c",
+        "label": "Air Handler",
+        "type": "Text",
+        "length": 120,
+        "description": "Air handler model (migrated from OFP)."
+      },
+      "Furnace__c": {
+        "apiName": "Furnace__c",
+        "label": "Furnace",
+        "type": "Text",
+        "length": 120,
+        "description": "Furnace model (migrated from OFP)."
+      },
+      "Coil__c": {
+        "apiName": "Coil__c",
+        "label": "Coil",
+        "type": "Text",
+        "length": 120,
+        "description": "Evaporator coil model (migrated from OFP)."
+      },
+      "Filter__c": {
+        "apiName": "Filter__c",
+        "label": "Filter",
+        "type": "Text",
+        "length": 120,
+        "description": "Filter / media size."
+      },
+      "Thermostat__c": {
+        "apiName": "Thermostat__c",
+        "label": "Thermostat",
+        "type": "Text",
+        "length": 120,
+        "description": "Thermostat model (migrated from OFP)."
+      },
+      "Supply_Return_Ratio__c": {
+        "apiName": "Supply_Return_Ratio__c",
+        "label": "Supply / Return",
+        "type": "Text",
+        "length": 40,
+        "description": "Supply-to-return ratio for this system (migrated from OFP)."
+      },
+      "Strip_Heat__c": {
+        "apiName": "Strip_Heat__c",
+        "label": "Strip Heat",
+        "type": "Text",
+        "length": 120,
+        "description": "Strip-heat kit (shown when Fuel Source = Electric)."
+      },
+      "Ductless_Head_Count__c": {
+        "apiName": "Ductless_Head_Count__c",
+        "label": "Ductless Head Count",
+        "type": "Number",
+        "precision": 3,
+        "scale": 0,
+        "description": "Indoor head count for ductless multi-split systems. POC represents ductless within the System (OQ-24); head sub-objects deferred. [Build C-4: now derived from the Head_n_Product__c slots filled in the builder.]"
+      },
+      "Head_1_Product__c": {
+        "apiName": "Head_1_Product__c",
+        "label": "Indoor Head 1",
+        "type": "Lookup",
+        "referenceTo": "Product2",
+        "relationshipName": "Head_1_Product__r",
+        "deleteConstraint": "SetNull",
+        "description": "Ductless indoor head 1. Asset-worthy \u2192 WOLI. [Build C-4]"
+      },
+      "Head_1_Location__c": {
+        "apiName": "Head_1_Location__c",
+        "label": "Head 1 Location",
+        "type": "Text",
+        "length": 120,
+        "description": "Room/zone served by indoor head 1. [Build C-4]"
+      },
+      "Head_2_Product__c": {
+        "apiName": "Head_2_Product__c",
+        "label": "Indoor Head 2",
+        "type": "Lookup",
+        "referenceTo": "Product2",
+        "relationshipName": "Head_2_Product__r",
+        "deleteConstraint": "SetNull",
+        "description": "Ductless indoor head 2. Asset-worthy \u2192 WOLI. [Build C-4]"
+      },
+      "Head_2_Location__c": {
+        "apiName": "Head_2_Location__c",
+        "label": "Head 2 Location",
+        "type": "Text",
+        "length": 120,
+        "description": "Room/zone served by indoor head 2. [Build C-4]"
+      },
+      "Head_3_Product__c": {
+        "apiName": "Head_3_Product__c",
+        "label": "Indoor Head 3",
+        "type": "Lookup",
+        "referenceTo": "Product2",
+        "relationshipName": "Head_3_Product__r",
+        "deleteConstraint": "SetNull",
+        "description": "Ductless indoor head 3. Asset-worthy \u2192 WOLI. [Build C-4]"
+      },
+      "Head_3_Location__c": {
+        "apiName": "Head_3_Location__c",
+        "label": "Head 3 Location",
+        "type": "Text",
+        "length": 120,
+        "description": "Room/zone served by indoor head 3. [Build C-4]"
+      },
+      "Head_4_Product__c": {
+        "apiName": "Head_4_Product__c",
+        "label": "Indoor Head 4",
+        "type": "Lookup",
+        "referenceTo": "Product2",
+        "relationshipName": "Head_4_Product__r",
+        "deleteConstraint": "SetNull",
+        "description": "Ductless indoor head 4. Asset-worthy \u2192 WOLI. [Build C-4]"
+      },
+      "Head_4_Location__c": {
+        "apiName": "Head_4_Location__c",
+        "label": "Head 4 Location",
+        "type": "Text",
+        "length": 120,
+        "description": "Room/zone served by indoor head 4. [Build C-4]"
+      },
+      "Head_5_Product__c": {
+        "apiName": "Head_5_Product__c",
+        "label": "Indoor Head 5",
+        "type": "Lookup",
+        "referenceTo": "Product2",
+        "relationshipName": "Head_5_Product__r",
+        "deleteConstraint": "SetNull",
+        "description": "Ductless indoor head 5. Asset-worthy \u2192 WOLI. [Build C-4]"
+      },
+      "Head_5_Location__c": {
+        "apiName": "Head_5_Location__c",
+        "label": "Head 5 Location",
+        "type": "Text",
+        "length": 120,
+        "description": "Room/zone served by indoor head 5. [Build C-4]"
+      },
+      "AHRI_Ref__c": {
+        "apiName": "AHRI_Ref__c",
+        "label": "AHRI Reference #",
+        "type": "Text",
+        "length": 40,
+        "description": "AHRI certified-match reference number (sample/manual data \u2014 no API integration)."
+      },
+      "SEER2__c": {
+        "apiName": "SEER2__c",
+        "label": "SEER2",
+        "type": "Number",
+        "precision": 4,
+        "scale": 1,
+        "description": "Cooling efficiency rating from the AHRI match."
+      },
+      "EER2__c": {
+        "apiName": "EER2__c",
+        "label": "EER2",
+        "type": "Number",
+        "precision": 4,
+        "scale": 1,
+        "description": "EER2 rating from the AHRI match."
+      },
+      "HSPF2__c": {
+        "apiName": "HSPF2__c",
+        "label": "HSPF2",
+        "type": "Number",
+        "precision": 4,
+        "scale": 1,
+        "description": "Heating efficiency rating from the AHRI match."
+      },
+      "AHRI_Verified__c": {
+        "apiName": "AHRI_Verified__c",
+        "label": "AHRI Verified",
+        "type": "Checkbox",
+        "defaultValue": false,
+        "description": "True when the equipment combination is a certified AHRI match."
+      },
+      "Line_Total__c": {
+        "apiName": "Line_Total__c",
+        "label": "Line Total",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "description": "Computed system total per the selected Pricing Type. Stamped client-side by the Bid LWC; rolls into OFP.Systems_Subtotal__c."
+      },
+      "Air_Handler_Product__c": {
+        "apiName": "Air_Handler_Product__c",
+        "label": "Air Handler Product",
+        "type": "Lookup",
+        "referenceTo": "Product2",
+        "relationshipName": "Air_Handler_Product__r",
+        "deleteConstraint": "SetNull",
+        "description": "Lookup to the Product2 record for the Air Handler component in this system. Used in the Floor Plan LWC editable component slots as an alternative to Parent_Product__c bundle hierarchies. Parity field on both WO_FP_System__c and Floor_Plan_System__c. [FP-data-model]"
+      },
+      "Coil_Product__c": {
+        "apiName": "Coil_Product__c",
+        "label": "Evaporator Coil Product",
+        "type": "Lookup",
+        "referenceTo": "Product2",
+        "relationshipName": "Coil_Product__r",
+        "deleteConstraint": "SetNull",
+        "description": "Lookup to the Product2 record for the Coil component in this system. Used in the Floor Plan LWC editable component slots as an alternative to Parent_Product__c bundle hierarchies. Parity field on both WO_FP_System__c and Floor_Plan_System__c. [FP-data-model]"
+      },
+      "Furnace_Product__c": {
+        "apiName": "Furnace_Product__c",
+        "label": "Gas Furnace Product",
+        "type": "Lookup",
+        "referenceTo": "Product2",
+        "relationshipName": "Furnace_Product__r",
+        "deleteConstraint": "SetNull",
+        "description": "Lookup to the Product2 record for the Furnace component in this system. Used in the Floor Plan LWC editable component slots as an alternative to Parent_Product__c bundle hierarchies. Parity field on both WO_FP_System__c and Floor_Plan_System__c. [FP-data-model]"
+      },
+      "Strip_Heat_Product__c": {
+        "apiName": "Strip_Heat_Product__c",
+        "label": "Strip Heat Product",
+        "type": "Lookup",
+        "referenceTo": "Product2",
+        "relationshipName": "Strip_Heat_Product__r",
+        "deleteConstraint": "SetNull",
+        "description": "Lookup to the Product2 record for the Strip Heat component in this system. Used in the Floor Plan LWC editable component slots as an alternative to Parent_Product__c bundle hierarchies. Parity field on both WO_FP_System__c and Floor_Plan_System__c. [FP-data-model]"
+      },
+      "Outdoor_Unit_Product__c": {
+        "apiName": "Outdoor_Unit_Product__c",
+        "label": "Outdoor Unit Product",
+        "type": "Lookup",
+        "referenceTo": "Product2",
+        "relationshipName": "Outdoor_Unit_Product__r",
+        "deleteConstraint": "SetNull",
+        "description": "Lookup to the Product2 record for the Outdoor Unit / condenser / heat-pump component in this system. Populated by the Floor Plan Bid LWC from the selected bundle's Bundle_Component__c row (role = Outdoor Unit). Asset-worthy \u2014 becomes a Work Order Line Item when Is_Asset__c = true. [Option B]"
+      },
+      "Thermostat_Product__c": {
+        "apiName": "Thermostat_Product__c",
+        "label": "Thermostat Product",
+        "type": "Lookup",
+        "referenceTo": "Product2",
+        "relationshipName": "Thermostat_Product__r",
+        "deleteConstraint": "SetNull",
+        "description": "Lookup to the Product2 record for the Thermostat component in this system. Populated by the Floor Plan Bid LWC from the selected bundle's Bundle_Component__c row (role = Thermostat). Smart/Wi-Fi thermostats are asset-worthy (Is_Asset__c = true) and become Work Order Line Items. [Option B]"
+      },
+      "Filter_Product__c": {
+        "apiName": "Filter_Product__c",
+        "label": "Filter Product",
+        "type": "Lookup",
+        "referenceTo": "Product2",
+        "relationshipName": "Filter_Product__r",
+        "deleteConstraint": "SetNull",
+        "description": "Lookup to the Product2 record for the Filter / media component in this system. Populated by the Floor Plan Bid LWC from the selected bundle's Bundle_Component__c row (role = Filter). Typically a consumable (Is_Asset__c = false), so it does not become a Work Order Line Item. [Option B]"
+      }
+    },
+    "compactLayout": {
+      "apiName": "WO_FP_System_Compact",
+      "label": "System Compact",
+      "fields": [
+        "Name",
+        "WorkOrder_Floor_Plan__c",
+        "Tonnage__c",
+        "Fuel_Source__c",
+        "Equipment_Brand__c",
+        "Line_Total__c"
+      ]
+    },
+    "listViews": [
+      {
+        "apiName": "recent",
+        "label": "Recently Viewed",
+        "columns": [
+          "Name",
+          "WorkOrder_Floor_Plan__c",
+          "System_Number__c",
+          "Tonnage__c",
+          "Fuel_Source__c",
+          "Equipment_Brand__c",
+          "Pricing_Type__c",
+          "Line_Total__c"
+        ],
+        "filterScope": "Mine",
+        "filters": []
+      }
+    ]
+  },
+  "WO_FP_System_Option__c": {
+    "apiName": "WO_FP_System_Option__c",
+    "label": "WO FP System Option",
+    "pluralLabel": "WO FP System Options",
+    "description": "An optional or add-on line attached to a specific WO FP System (e.g. extended warranty, surge protector). Master-detail to the System plus a Lookup to the Work Order Floor Plan so every option on a plan is directly queryable.",
+    "keyPrefix": "a2C",
+    "sharingModel": "ControlledByParent",
+    "nameField": {
+      "type": "Text",
+      "label": "Option Name"
+    },
+    "fields": {
+      "Name": {
+        "apiName": "Name",
+        "standard": true,
+        "label": "Option Name",
+        "type": "Text",
+        "length": 80,
+        "description": "Display name of the option."
+      },
+      "OwnerId": {
+        "apiName": "OwnerId",
+        "standard": true,
+        "label": "Owner",
+        "type": "Lookup",
+        "referenceTo": "User",
+        "relationshipName": "OwnedOppFpSystemOptions",
+        "deleteConstraint": "Restrict",
+        "description": "Owner; inherited from the master System in SFDC."
+      },
+      "WO_FP_System__c": {
+        "apiName": "WO_FP_System__c",
+        "label": "WO FP System",
+        "type": "MasterDetail",
+        "referenceTo": "WO_FP_System__c",
+        "relationshipName": "WO_FP_System_Options__r",
+        "deleteConstraint": "Cascade",
+        "required": true,
+        "description": "Parent system. Master-detail."
+      },
+      "WorkOrder_Floor_Plan__c": {
+        "apiName": "WorkOrder_Floor_Plan__c",
+        "label": "Opp Floor Plan",
+        "type": "Lookup",
+        "referenceTo": "WorkOrder_Floor_Plan__c",
+        "relationshipName": "WO_FP_System_Options__r",
+        "deleteConstraint": "SetNull",
+        "description": "Convenience lookup to the plan so all options for a plan are directly queryable (per Bobby's model)."
+      },
+      "Option_Name__c": {
+        "apiName": "Option_Name__c",
+        "label": "Option",
+        "type": "Text",
+        "length": 120,
+        "description": "Option description."
+      },
+      "Qty__c": {
+        "apiName": "Qty__c",
+        "label": "Quantity",
+        "type": "Number",
+        "precision": 3,
+        "scale": 0,
+        "description": "Quantity of this option."
+      },
+      "Pricing_Type__c": {
+        "apiName": "Pricing_Type__c",
+        "label": "Pricing Type",
+        "type": "Picklist",
+        "picklistValues": [
+          {
+            "fullName": "fixed",
+            "label": "Fixed Bundle",
+            "default": true
+          },
+          {
+            "fullName": "equip",
+            "label": "Equipment (Cost + Markup)",
+            "default": false
+          },
+          {
+            "fullName": "labor",
+            "label": "Labor (Cost + Markup + Labor)",
+            "default": false
+          }
+        ],
+        "description": "Pricing formula for this option line."
+      },
+      "Unit_Price__c": {
+        "apiName": "Unit_Price__c",
+        "label": "Unit Price",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "description": "Per-unit (or per-cost) input to the pricing formula."
+      },
+      "Line_Total__c": {
+        "apiName": "Line_Total__c",
+        "label": "Line Total",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "description": "Computed option total. Stamped client-side by the Bid LWC."
+      },
+      "Optional__c": {
+        "apiName": "Optional__c",
+        "label": "Optional",
+        "type": "Checkbox",
+        "defaultValue": true,
+        "description": "When true, excluded from the base bid total until selected."
+      },
+      "Option_Group__c": {
+        "apiName": "Option_Group__c",
+        "label": "Option Group",
+        "type": "Picklist",
+        "picklistValues": [
+          {
+            "fullName": "Equipment Add-On",
+            "label": "Equipment Add-On",
+            "default": false
+          },
+          {
+            "fullName": "Accessory",
+            "label": "Accessory",
+            "default": false
+          },
+          {
+            "fullName": "Supplies",
+            "label": "Supplies",
+            "default": false
+          },
+          {
+            "fullName": "Warranty",
+            "label": "Warranty",
+            "default": false
+          },
+          {
+            "fullName": "Other",
+            "label": "Other",
+            "default": true
+          }
+        ],
+        "description": "Category used to group/show available system options in the Floor Plan LWC. Starter catalog \u2014 refine with the final NC option list (#4).",
+        "inlineHelpText": "Category this system option belongs to."
+      },
+      "Applies_To_Fuel__c": {
+        "apiName": "Applies_To_Fuel__c",
+        "label": "Applies To Fuel",
+        "type": "Picklist",
+        "picklistValues": [
+          {
+            "fullName": "Any",
+            "label": "Any",
+            "default": true
+          },
+          {
+            "fullName": "Gas",
+            "label": "Gas",
+            "default": false
+          },
+          {
+            "fullName": "Electric",
+            "label": "Electric",
+            "default": false
+          }
+        ],
+        "description": "Fuel-source applicability. The LWC only offers this option when the system's Fuel Source matches (or this is 'Any'). Replaces the hardcoded gas/electric gating.",
+        "inlineHelpText": "Limit this option to Gas or Electric systems; Any = always available."
+      },
+      "Applies_To_Equipment_Type__c": {
+        "apiName": "Applies_To_Equipment_Type__c",
+        "label": "Applies To Equipment Type(s)",
+        "type": "Text",
+        "length": 255,
+        "description": "Semicolon-delimited equipment types this option applies to (e.g. 'Heat Pump;Ductless Mini-Split'). Blank = all types. The LWC matches against the system's Equipment Type. Replaces the hardcoded strip/AC/ductless show conditions.",
+        "inlineHelpText": "Semicolon-delimited equipment types; blank = applies to all."
+      },
+      "Zone_Measure__c": {
+        "apiName": "Zone_Measure__c",
+        "label": "Zone Measure",
+        "type": "Picklist",
+        "picklistValues": [
+          { "fullName": "Supply", "label": "Supply", "default": false },
+          { "fullName": "Return", "label": "Return", "default": false }
+        ],
+        "description": "Checkpoint-Dmitry D-1: when set, this System Option record is a ZONE LINE for the given measure (Supply or Return). Option_Name__c = zone name, Qty__c = register count; aggregates into WO_FP_System__c.Supply_Count__c / Return_Count__c. Excluded from normal option pricing/rendering. Blank on regular options. Mirrored from Opp_FP_System_Option__c so a WOFP mirrors its source OFP."
+      }
+    },
+    "compactLayout": {
+      "apiName": "WO_FP_System_Option_Compact",
+      "label": "System Option Compact",
+      "fields": [
+        "Name",
+        "WO_FP_System__c",
+        "Qty__c",
+        "Unit_Price__c",
+        "Line_Total__c"
+      ]
+    },
+    "listViews": [
+      {
+        "apiName": "recent",
+        "label": "Recently Viewed",
+        "columns": [
+          "Name",
+          "WO_FP_System__c",
+          "WorkOrder_Floor_Plan__c",
+          "Qty__c",
+          "Pricing_Type__c",
+          "Line_Total__c",
+          "Optional__c"
+        ],
+        "filterScope": "Mine",
+        "filters": []
+      }
+    ]
+  },
+  "WO_FP_Project_Option__c": {
+    "apiName": "WO_FP_Project_Option__c",
+    "label": "WO FP Project Option",
+    "pluralLabel": "WO FP Project Options",
+    "description": "A project-wide priced option on an Work Order Floor Plan (once per plan, not per system) \u2014 the six option groups from Adam's /bid: Gas Piping, Bath Fan Upgrades, Permits/Insurance/Service, Fans/Venting/Misc, Tankless & HWT, Bundled Add-Ons.",
+    "keyPrefix": "a2D",
+    "sharingModel": "ControlledByParent",
+    "nameField": {
+      "type": "Text",
+      "label": "Project Option Name"
+    },
+    "fields": {
+      "Name": {
+        "apiName": "Name",
+        "standard": true,
+        "label": "Project Option Name",
+        "type": "Text",
+        "length": 80,
+        "description": "Display name of the project option line."
+      },
+      "OwnerId": {
+        "apiName": "OwnerId",
+        "standard": true,
+        "label": "Owner",
+        "type": "Lookup",
+        "referenceTo": "User",
+        "relationshipName": "OwnedOppFpProjectOptions",
+        "deleteConstraint": "Restrict",
+        "description": "Owner; inherited from the master OFP in SFDC."
+      },
+      "WorkOrder_Floor_Plan__c": {
+        "apiName": "WorkOrder_Floor_Plan__c",
+        "label": "Opp Floor Plan",
+        "type": "MasterDetail",
+        "referenceTo": "WorkOrder_Floor_Plan__c",
+        "relationshipName": "WO_FP_Project_Options__r",
+        "deleteConstraint": "Cascade",
+        "required": true,
+        "description": "Parent Work Order Floor Plan. Master-detail \u2014 project options die with the plan and roll into OFP.Project_Options_Subtotal__c."
+      },
+      "Option_Group__c": {
+        "apiName": "Option_Group__c",
+        "label": "Option Group",
+        "type": "Picklist",
+        "picklistValues": [
+          {
+            "fullName": "Gas Piping",
+            "label": "Gas Piping",
+            "default": false
+          },
+          {
+            "fullName": "Bath Fan Upgrades",
+            "label": "Bath Fan Upgrades",
+            "default": false
+          },
+          {
+            "fullName": "Permits, Insurance & Service",
+            "label": "Permits, Insurance & Service",
+            "default": true
+          },
+          {
+            "fullName": "Fans, Venting & Misc",
+            "label": "Fans, Venting & Misc",
+            "default": false
+          },
+          {
+            "fullName": "Fans",
+            "label": "Fans",
+            "default": false
+          },
+          {
+            "fullName": "ERV & Miscellaneous Venting",
+            "label": "ERV & Miscellaneous Venting",
+            "default": false
+          },
+          {
+            "fullName": "Tankless & HWT",
+            "label": "Tankless & HWT",
+            "default": false
+          },
+          {
+            "fullName": "Bundled Add-Ons",
+            "label": "Bundled Add-Ons",
+            "default": false
+          },
+          {
+            "fullName": "Indoor Air Quality",
+            "label": "Indoor Air Quality",
+            "default": false
+          },
+          {
+            "fullName": "Thermostats & Controllers",
+            "label": "Thermostats & Controllers",
+            "default": false
+          },
+          {
+            "fullName": "Miscellaneous",
+            "label": "Miscellaneous",
+            "default": false
+          }
+        ],
+        "description": "Which /bid option group this line belongs to (nine: Gas Piping, Bath Fan Upgrades, Permits/Insurance/Service, Fans/Venting/Misc, Tankless & HWT, Indoor Air Quality, Thermostats & Controllers, Miscellaneous, Bundled Add-Ons)."
+      },
+      "Item__c": {
+        "apiName": "Item__c",
+        "label": "Item",
+        "type": "Text",
+        "length": 160,
+        "description": "Line item description."
+      },
+      "Location__c": {
+        "apiName": "Location__c",
+        "label": "Location",
+        "type": "Text",
+        "length": 255,
+        "description": "Checkpoint-Dmitry D-4: optional location/note. Shown inline (label 'Location') only when the system is zoned AND this line's Qty > 0, and only on location-enabled sections (Fans, Thermostats, Tankless, ERV). Feeds the builder PDF. Mirrored from Opp_FP_Project_Option__c so a WOFP mirrors its source OFP."
+      },
+      "Description__c": {
+        "apiName": "Description__c",
+        "label": "Description",
+        "type": "Text",
+        "length": 255,
+        "description": "Checkpoint-Dmitry D-5b: editable description shown underneath the 'Fans, Dryer & Range Venting (each)' line row; overrides the proposal wording when filled (e.g. '2 dryers, 1 range'). Mirrored from Opp_FP_Project_Option__c so a WOFP mirrors its source OFP."
+      },
+      "Product__c": {
+        "apiName": "Product__c",
+        "label": "Product",
+        "type": "Lookup",
+        "referenceTo": "Product2",
+        "deleteConstraint": "SetNull",
+        "description": "B4 [T2-16]: catalog product backing this project-option line. Set on catalog lines (drives Is_Asset \u2192 WOLI on Create Work Orders); null for freehand custom lines."
+      },
+      "Qty__c": {
+        "apiName": "Qty__c",
+        "label": "Quantity",
+        "type": "Number",
+        "precision": 4,
+        "scale": 0,
+        "description": "Quantity."
+      },
+      "Pricing_Type__c": {
+        "apiName": "Pricing_Type__c",
+        "label": "Pricing Type",
+        "type": "Picklist",
+        "picklistValues": [
+          {
+            "fullName": "fixed",
+            "label": "Fixed Bundle",
+            "default": true
+          },
+          {
+            "fullName": "equip",
+            "label": "Equipment (Cost + Markup)",
+            "default": false
+          },
+          {
+            "fullName": "labor",
+            "label": "Labor (Cost + Markup + Labor)",
+            "default": false
+          }
+        ],
+        "description": "Pricing formula for this option line."
+      },
+      "Unit_Price__c": {
+        "apiName": "Unit_Price__c",
+        "label": "Sale Price",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "description": "Editable per-unit SALE price \u2014 drives Line Total and the bid totals. Defaults to List Price; the estimator may override. (e.g. custom gas line default $360)."
+      },
+      "List_Price__c": {
+        "apiName": "List_Price__c",
+        "label": "List Price",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "description": "Read-only catalog/list price for the line. Sale Price defaults to this and is shown alongside it as the reference price."
+      },
+      "Line_Total__c": {
+        "apiName": "Line_Total__c",
+        "label": "Line Total",
+        "type": "Currency",
+        "precision": 16,
+        "scale": 2,
+        "description": "Computed project-option total. Stamped client-side by the Bid LWC."
+      },
+      "Note__c": {
+        "apiName": "Note__c",
+        "label": "Note",
+        "type": "LongTextArea",
+        "length": 4000,
+        "visibleLines": 3,
+        "description": "Free-form note (e.g. ReVent\u2192Panasonic fan upgrade detail)."
+      },
+      "Is_Custom__c": {
+        "apiName": "Is_Custom__c",
+        "label": "Custom Line",
+        "type": "Checkbox",
+        "defaultValue": false,
+        "description": "True for user-added custom lines (e.g. a bespoke gas line). Preset catalog lines are false; only custom lines show the red remove (\u00d7) control and allow editing the Item + Price."
+      },
+      "Add_As_Option__c": {
+        "apiName": "Add_As_Option__c",
+        "standard": false,
+        "label": "Add as Option",
+        "type": "Checkbox",
+        "defaultValue": false,
+        "description": "When checked, this line is a customer-selectable option: it appears in the proposal's Options section WITH price, instead of in the priced main bid. Settable per line in any option group."
+      },
+      "Apply_To_All_Plans__c": {
+        "apiName": "Apply_To_All_Plans__c",
+        "standard": false,
+        "label": "Apply to All Plans",
+        "type": "Checkbox",
+        "defaultValue": false,
+        "description": "When checked, pressing Save on the bid editor copies this option line (qty + price + option flag) to every other floor plan on the opportunity. B3 (Bobby/Olivia)."
+      }
+    },
+    "compactLayout": {
+      "apiName": "WO_FP_Project_Option_Compact",
+      "label": "Project Option Compact",
+      "fields": [
+        "Name",
+        "WorkOrder_Floor_Plan__c",
+        "Option_Group__c",
+        "Qty__c",
+        "Line_Total__c"
+      ]
+    },
+    "listViews": [
+      {
+        "apiName": "recent",
+        "label": "Recently Viewed",
+        "columns": [
+          "Name",
+          "WorkOrder_Floor_Plan__c",
+          "Option_Group__c",
+          "Item__c",
+          "Qty__c",
+          "Unit_Price__c",
+          "Line_Total__c"
+        ],
+        "filterScope": "Mine",
+        "filters": []
+      }
+    ]
+  }
+}

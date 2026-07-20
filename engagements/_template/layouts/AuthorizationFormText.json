@@ -1,0 +1,68 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `AuthorizationFormText-Authorization Form Text Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "DetailAuthorizationFormText"
+            },
+            {
+              "apiName": "AuthorizationFormId"
+            },
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "Locale"
+            },
+            {
+              "apiName": "FullAuthorizationFormUrl"
+            },
+            {
+              "apiName": "SummaryAuthFormText"
+            },
+            {
+              "apiName": "ContentDocumentId"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "AuthorizationFormConsentRelatedList",
+          "columns": [
+            "Name",
+            "ConsentGiver",
+            "Status"
+          ]
+        },
+        {
+          "object": "EntityHistory"
+        }
+      ]
+    }
+  ]
+}

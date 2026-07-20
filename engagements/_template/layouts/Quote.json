@@ -1,0 +1,162 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `Quote-Quote Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Quote Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "QuoteNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "ExpirationDate"
+            },
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "IsSyncing",
+              "readOnly": true
+            },
+            {
+              "apiName": "OpportunityId"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "AccountId",
+              "readOnly": true
+            },
+            {
+              "apiName": "Description"
+            }
+          ]
+        },
+        {
+          "heading": "Totals",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Subtotal",
+              "readOnly": true
+            },
+            {
+              "apiName": "Tax"
+            },
+            {
+              "apiName": "Discount",
+              "readOnly": true
+            },
+            {
+              "apiName": "ShippingHandling"
+            },
+            {
+              "apiName": "TotalPrice",
+              "readOnly": true
+            },
+            {
+              "apiName": "GrandTotal",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Prepared for",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "ContactId"
+            },
+            {
+              "apiName": "Phone"
+            },
+            {
+              "apiName": "Email"
+            },
+            {
+              "apiName": "Fax"
+            }
+          ]
+        },
+        {
+          "heading": "Address Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "BillingName"
+            },
+            {
+              "apiName": "ShippingName"
+            },
+            {
+              "apiName": "BillingAddress"
+            },
+            {
+              "apiName": "ShippingAddress"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "QuoteLineItem",
+          "columns": [
+            "Product2",
+            "UnitPrice",
+            "Quantity",
+            "Subtotal",
+            "Discount",
+            "TotalPrice",
+            "ListPrice"
+          ]
+        },
+        {
+          "object": "QuoteDocument",
+          "columns": [
+            "Name",
+            "Discount",
+            "Grandtotal",
+            "CreatedBy"
+          ]
+        }
+      ]
+    }
+  ]
+}

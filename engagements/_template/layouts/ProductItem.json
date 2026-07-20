@@ -1,0 +1,117 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `ProductItem-Product Item Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Product2Id"
+            },
+            {
+              "apiName": "LocationId"
+            },
+            {
+              "apiName": "QuantityOnHand"
+            },
+            {
+              "apiName": "QuantityUnitOfMeasure"
+            },
+            {
+              "apiName": "SerialNumber"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "EntityHistory"
+        },
+        {
+          "object": "ProductItemTransaction",
+          "columns": [
+            "Name",
+            "RelatedRecord",
+            "TransactionType",
+            "Quantity"
+          ]
+        },
+        {
+          "object": "ReturnOrderLineItems",
+          "columns": [
+            "Name",
+            "ReturnOrder",
+            "DestinationLocation",
+            "SourceLocation",
+            "CreatedBy"
+          ]
+        },
+        {
+          "object": "ProductTransfers",
+          "columns": [
+            "Name",
+            "SourceLocation",
+            "DestinationLocation",
+            "QuantityReceived",
+            "IsReceived",
+            "ReceivedBy",
+            "LastModifiedDate"
+          ]
+        },
+        {
+          "object": "SerializedProducts",
+          "columns": [
+            "Name",
+            "Product2",
+            "SerialNumber"
+          ]
+        },
+        {
+          "object": "ProcessHistory",
+          "columns": [
+            "CreatedDate",
+            "StepStatus",
+            "OriginalActor",
+            "Actor",
+            "Comments"
+          ]
+        }
+      ]
+    }
+  ]
+}

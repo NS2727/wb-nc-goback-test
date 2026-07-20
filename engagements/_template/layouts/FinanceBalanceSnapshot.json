@@ -1,0 +1,143 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `FinanceBalanceSnapshot-Finance Balance Snapshot Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Details",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "FinanceTransactionId"
+            },
+            {
+              "apiName": "AccountId"
+            },
+            {
+              "apiName": "LegalEntityId"
+            },
+            {
+              "apiName": "ReferenceEntityId"
+            },
+            {
+              "apiName": "ReferenceEntityType"
+            },
+            {
+              "apiName": "OriginalReferenceEntityType",
+              "readOnly": true
+            },
+            {
+              "apiName": "EventType"
+            },
+            {
+              "apiName": "OriginalEventType",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "AmountInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "TotalAmountWithTax"
+            },
+            {
+              "apiName": "Balance"
+            },
+            {
+              "apiName": "ChargeAmount"
+            },
+            {
+              "apiName": "AdjustmentAmount"
+            },
+            {
+              "apiName": "Subtotal"
+            },
+            {
+              "apiName": "TaxAmount"
+            },
+            {
+              "apiName": "ImpactAmount"
+            }
+          ]
+        },
+        {
+          "heading": "DateInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "TransactionDate"
+            },
+            {
+              "apiName": "EffectiveDate"
+            },
+            {
+              "apiName": "DueDate"
+            }
+          ]
+        },
+        {
+          "heading": "FinanceSystemIntegrationInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "FinanceSystemName"
+            },
+            {
+              "apiName": "FinanceSystemTransactionNumber"
+            },
+            {
+              "apiName": "FinanceSystemIntegrationMode"
+            },
+            {
+              "apiName": "FinanceSystemIntegrationStatus"
+            }
+          ]
+        },
+        {
+          "heading": "SystemInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

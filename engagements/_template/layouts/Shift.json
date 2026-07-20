@@ -1,0 +1,75 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `Shift-Shift Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "StartTime"
+            },
+            {
+              "apiName": "EndTime"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "JobProfileId"
+            },
+            {
+              "apiName": "ServiceTerritoryId"
+            },
+            {
+              "apiName": "ServiceResourceId"
+            },
+            {
+              "apiName": "TimeSlotType"
+            },
+            {
+              "apiName": "Label"
+            },
+            {
+              "apiName": "StatusCategory",
+              "readOnly": true
+            },
+            {
+              "apiName": "RecordsetFilterCriteriaId"
+            },
+            {
+              "apiName": "IsNonStandard"
+            },
+            {
+              "apiName": "IsHolidayShift"
+            },
+            {
+              "apiName": "BackgroundColor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `EmailMessage-Email Message Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "RelatedToId",
+              "readOnly": true
+            },
+            {
+              "apiName": "Status",
+              "readOnly": true
+            },
+            {
+              "apiName": "MessageDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Address Information",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "FromAddress"
+            },
+            {
+              "apiName": "FromName",
+              "readOnly": true
+            },
+            {
+              "apiName": "ToAddress"
+            },
+            {
+              "apiName": "CcAddress"
+            },
+            {
+              "apiName": "BccAddress"
+            }
+          ]
+        },
+        {
+          "heading": "Message Content",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Subject"
+            },
+            {
+              "apiName": "HtmlBody"
+            },
+            {
+              "apiName": "TextBody"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "EmailMessagePeople",
+          "columns": [
+            "Name",
+            "Type"
+          ]
+        }
+      ]
+    }
+  ]
+}

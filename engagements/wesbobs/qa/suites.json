@@ -1,0 +1,18 @@
+[
+  {
+    "id": "nc-regression",
+    "label": "NC — Data & Automations",
+    "description": "Headless: schema + NC automations (Closed-Won→Project, stage tasks, permits, Rough-In QC task, QC pass/fail, asset-on-close, rollups, billing, consumption). Self-cleaning.",
+    "file": "qa/nc-regression.js",
+    "fn": "__qaNC",
+    "tier": 1
+  },
+  {
+    "id": "nc-ui",
+    "label": "NC — UI Walkthrough",
+    "description": "Drives the rendered UI: Floor Plans tab, New Appointment (Project + Job Notes), New Permit placement, Create Work Orders → per-unit WOLIs. Self-cleaning.",
+    "file": "qa/nc-ui.js",
+    "fn": "__qaNCUI",
+    "tier": 2
+  }
+]

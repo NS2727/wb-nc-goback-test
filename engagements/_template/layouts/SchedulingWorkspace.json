@@ -1,0 +1,76 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `SchedulingWorkspace-Scheduling Workspace Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "General Information",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "Description"
+            },
+            {
+              "apiName": "StartDate"
+            },
+            {
+              "apiName": "TimeHorizon"
+            },
+            {
+              "apiName": "Type"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "OwnerId"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "SchedulingWorkspaceTerritories",
+          "columns": [
+            "Name",
+            "ServiceTerritory",
+            "IsCollapsed"
+          ]
+        }
+      ]
+    }
+  ]
+}

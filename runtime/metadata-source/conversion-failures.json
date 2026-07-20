@@ -1,0 +1,80 @@
+{
+  "objectConversionFailures": {},
+  "unmappedFieldTypes": [
+    {
+      "object": "AlternativePaymentMethod",
+      "field": "GatewayToken",
+      "sfType": "encryptedstring"
+    },
+    {
+      "object": "AuditTrailFileExport",
+      "field": "FileReferenceBody",
+      "sfType": "base64"
+    },
+    {
+      "object": "BatchJobPart",
+      "field": "FailedRecFileBody",
+      "sfType": "base64"
+    },
+    {
+      "object": "BatchJobPart",
+      "field": "RecordFileBody",
+      "sfType": "base64"
+    },
+    {
+      "object": "CardPaymentMethod",
+      "field": "GatewayTokenEncrypted",
+      "sfType": "encryptedstring"
+    },
+    {
+      "object": "ContentVersion",
+      "field": "VersionData",
+      "sfType": "base64"
+    },
+    {
+      "object": "DigitalSignature",
+      "field": "DocumentBody",
+      "sfType": "base64"
+    },
+    {
+      "object": "DigitalWallet",
+      "field": "GatewayTokenEncrypted",
+      "sfType": "encryptedstring"
+    },
+    {
+      "object": "Event",
+      "field": "Subject",
+      "sfType": "combobox"
+    },
+    {
+      "object": "OpportunityCompetitor",
+      "field": "CompetitorName",
+      "sfType": "combobox"
+    },
+    {
+      "object": "OpportunityRelatedDeleteLog",
+      "field": "Value",
+      "sfType": "anyType"
+    },
+    {
+      "object": "SOSSession",
+      "field": "OpentokSession",
+      "sfType": "encryptedstring"
+    },
+    {
+      "object": "ServiceReport",
+      "field": "DocumentBody",
+      "sfType": "base64"
+    },
+    {
+      "object": "Task",
+      "field": "Subject",
+      "sfType": "combobox"
+    },
+    {
+      "object": "Attachment",
+      "field": "Body",
+      "sfType": "base64"
+    }
+  ]
+}

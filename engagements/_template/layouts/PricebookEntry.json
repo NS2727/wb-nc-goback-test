@@ -1,0 +1,65 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `PricebookEntry-Price Book Entry Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Product2Id"
+            },
+            {
+              "apiName": "IsActive"
+            },
+            {
+              "apiName": "Pricebook2Id"
+            },
+            {
+              "apiName": "ProductCode",
+              "readOnly": true
+            },
+            {
+              "apiName": "UnitPrice"
+            },
+            {
+              "apiName": "StandardPrice"
+            },
+            {
+              "apiName": "UseStandardPrice"
+            },
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

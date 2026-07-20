@@ -1,0 +1,100 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `WorkPlanSelectionRule-Work Plan Selection Rule Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "WorkPlanSelectionRuleNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "Description"
+            },
+            {
+              "apiName": "WorkPlanTemplateId"
+            },
+            {
+              "apiName": "AssetId"
+            },
+            {
+              "apiName": "WorkTypeId"
+            },
+            {
+              "apiName": "Product2Id"
+            },
+            {
+              "apiName": "LocationId"
+            },
+            {
+              "apiName": "ServiceTerritoryId"
+            },
+            {
+              "apiName": "ServiceContractId"
+            },
+            {
+              "apiName": "AccountId"
+            },
+            {
+              "apiName": "IsActive"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "ProcessHistory",
+          "columns": [
+            "CreatedDate",
+            "StepStatus",
+            "OriginalActor",
+            "Actor",
+            "Comments"
+          ]
+        },
+        {
+          "object": "EntityHistory"
+        }
+      ]
+    }
+  ]
+}

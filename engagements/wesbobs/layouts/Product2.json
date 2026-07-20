@@ -1,0 +1,187 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "ProductCode"
+    },
+    {
+      "apiName": "Family"
+    },
+    {
+      "apiName": "Manufacturer__c"
+    },
+    {
+      "apiName": "Unit_Price__c"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Clone",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "blocks": [
+        {
+          "type": "section",
+          "heading": "Details",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "ProductCode"
+            },
+            {
+              "apiName": "Family"
+            },
+            {
+              "apiName": "Manufacturer__c"
+            },
+            {
+              "apiName": "Unit_Price__c"
+            },
+            {
+              "apiName": "IsActive"
+            },
+            {
+              "apiName": "Description"
+            },
+            {
+              "apiName": "Is_Asset__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "T8.N Item B/D — Distribution metadata for the new dual-brand catalog. Carrier_Brand__c drives which brand-aligned pricebooks the parser fans out PricebookEntries into.",
+          "heading": "Distribution",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Carrier_Brand__c"
+            },
+            {
+              "apiName": "NC_Bid_Section__c"
+            },
+            {
+              "apiName": "Display_Always__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "Ductless head metadata — drives the head builder's max-heads cap + BTU-load tally.",
+          "heading": "Equipment Metadata",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Is_Bid_Equipment__c"
+            },
+            {
+              "apiName": "Is_Ductless_Head__c"
+            },
+            {
+              "apiName": "BTU__c"
+            },
+            {
+              "apiName": "Max_Heads__c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_comment": "T8.M — Related tab. Surfaces ProductItem inventory rows so a catalog browser can see at-a-glance how much stock exists across Locations for this product.",
+      "id": "related",
+      "label": "Related",
+      "blocks": [
+        {
+          "type": "relatedList",
+          "object": "ProductItem",
+          "relationship": "Product2Id",
+          "label": "Product Items",
+          "fields": [
+            "Name",
+            "LocationId",
+            "QuantityOnHand",
+            "QuantityUnitOfMeasure"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "footer": [
+            {
+              "kind": "sum",
+              "field": "QuantityOnHand",
+              "label": "Total Units"
+            }
+          ],
+          "emptyMessage": "No inventory rows exist for this product yet."
+        },
+        {
+          "type": "relatedList",
+          "_comment": "Option B — poor-man's product bundle. When this product is an AHRI-matched equipment bundle (Is_Bid_Equipment__c=true), these are the component products it contains. Reusable across bundles (M:N via Bundle_Component__c).",
+          "object": "Bundle_Component__c",
+          "relationship": "Bundle_Product__c",
+          "label": "Bundle Components",
+          "fields": [
+            "Name",
+            "Component_Product__c",
+            "Component_Role__c",
+            "Quantity__c"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            },
+            {
+              "label": "Remove",
+              "handler": "delete",
+              "danger": true,
+              "cascade": []
+            }
+          ],
+          "emptyMessage": "This product has no bundle components (not a bundle, or components not yet mapped)."
+        },
+        {
+          "type": "relatedList",
+          "_comment": "Option B — the reverse side: bundles that include THIS product as a component.",
+          "object": "Bundle_Component__c",
+          "relationship": "Component_Product__c",
+          "label": "Member of Bundles",
+          "fields": [
+            "Name",
+            "Bundle_Product__c",
+            "Component_Role__c",
+            "Quantity__c"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "emptyMessage": "This product is not used as a component in any bundle."
+        }
+      ]
+    }
+  ]
+}

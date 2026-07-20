@@ -1,0 +1,88 @@
+{
+  "_comment": "T8.L Item A — Notification__c record page. Minimal layout because notifications are primarily consumed via the bell dropdown, not the record page. Record page exists for audit / drill-in scenarios.",
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Notification_Type__c"
+    },
+    {
+      "apiName": "Recipient__c"
+    },
+    {
+      "apiName": "Read__c"
+    },
+    {
+      "apiName": "Sent_At__c"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Notification",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name",
+              "readOnly": true
+            },
+            {
+              "apiName": "Notification_Type__c"
+            },
+            {
+              "apiName": "Recipient__c"
+            },
+            {
+              "apiName": "Read__c"
+            },
+            {
+              "apiName": "Sent_At__c"
+            },
+            {
+              "apiName": "OwnerId"
+            }
+          ]
+        },
+        {
+          "heading": "Content",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Title__c"
+            },
+            {
+              "apiName": "Body__c"
+            }
+          ]
+        },
+        {
+          "heading": "Target",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Target_Object__c",
+              "readOnly": true
+            },
+            {
+              "apiName": "Target_Record_Id__c",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

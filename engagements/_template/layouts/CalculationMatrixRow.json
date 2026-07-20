@@ -1,0 +1,56 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `CalculationMatrixRow-Decision Matrix Row Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "CalculationMatrixVersionId"
+            },
+            {
+              "apiName": "StartDateTime"
+            },
+            {
+              "apiName": "EndDateTime"
+            },
+            {
+              "apiName": "InputData"
+            },
+            {
+              "apiName": "OutputData"
+            },
+            {
+              "apiName": "IsVersionEnabled"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

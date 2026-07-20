@@ -1,0 +1,126 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `Contract-Contract Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Contract Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Pricebook2Id"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "StartDate"
+            },
+            {
+              "apiName": "ContractNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "EndDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "AccountId"
+            },
+            {
+              "apiName": "ContractTerm"
+            },
+            {
+              "apiName": "CustomerSignedId"
+            },
+            {
+              "apiName": "OwnerExpirationNotice"
+            },
+            {
+              "apiName": "CustomerSignedTitle"
+            },
+            {
+              "apiName": "CompanySignedId"
+            },
+            {
+              "apiName": "CustomerSignedDate"
+            },
+            {
+              "apiName": "CompanySignedDate"
+            }
+          ]
+        },
+        {
+          "heading": "Address Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "BillingAddress"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "ActivatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "ActivatedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Description Information",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "SpecialTerms"
+            },
+            {
+              "apiName": "Description"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "EntityHistory"
+        }
+      ]
+    }
+  ]
+}

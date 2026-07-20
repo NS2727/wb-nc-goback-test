@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>POC Cloud — Read Explainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cirrius-30:#b85a14;
+    --cirrius-40:#d2660f;
+    --cirrius-50:#f47b20;
+    --cirrius-80:#fbcfac;
+    --cirrius-90:#fde4cf;
+    --cirrius-95:#fef1e6;
+    --ink:#1a1a1a;
+    --body:#3e3e3c;
+    --muted:#5c5c5c;
+    --line:#e5e5e5;
+    --line-soft:#ecebea;
+    --surface:#ffffff;
+    --surface-2:#fafaf9;
+    --surface-3:#f3f3f3;
+    --green-50:#2e844a;
+    --green-95:#e7f5ec;
+    --shadow-card:0 4px 24px 10px rgba(0,0,0,0.06);
+    --shadow-soft:0 1px 0 0 rgba(0,0,0,0.06), 0 2px 8px 0 rgba(60,30,0,0.04);
+    --display-font:'Outfit', 'ITC Avant Garde Gothic', system-ui, sans-serif;
+    --body-font:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --mono-font:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body {
+    background:
+      radial-gradient(80% 50% at 12% 0%, var(--cirrius-95) 0%, transparent 55%),
+      radial-gradient(60% 40% at 100% 0%, #fef1ee 0%, transparent 55%),
+      var(--surface-3);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: var(--body);
+    font-family: var(--body-font);
+    font-size: 15.5px;
+    line-height: 1.6;
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Topbar — same as landing */
+  .topbar {
+    display:flex; align-items:center; gap:12px;
+    padding: 14px 28px;
+    border-bottom: 1px solid rgba(0,22,66,0.06);
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(8px);
+    position: sticky; top: 0; z-index: 20;
+  }
+  .brand-link { display: inline-flex; align-items: center; text-decoration: none; }
+  .brand-logo { height: 32px; width: auto; display: block; }
+  .brand-fallback {
+    display: inline-flex; align-items: center;
+    font-family: var(--display-font); font-weight: 700;
+    font-size: 18px; letter-spacing: 0.08em;
+    color: var(--cirrius-50);
+    padding: 0 4px;
+  }
+  .top-name {
+    font-family: var(--display-font); font-weight:700;
+    color: var(--ink); font-size:15px; letter-spacing:-0.01em;
+  }
+  .top-name small {
+    color: var(--muted); font-weight:500; font-family: var(--body-font);
+    margin-left:6px; font-size:12px; letter-spacing:0;
+  }
+  .top-actions { margin-left:auto; display:flex; gap:6px; align-items:center; }
+  .top-actions a {
+    color: var(--body); text-decoration: none;
+    font-size: 13px; font-weight: 500;
+    padding: 7px 12px; border-radius: 9999px;
+    transition: background 0.12s, color 0.12s;
+  }
+  .top-actions a:hover { background: var(--cirrius-95); color: var(--ink); }
+  .top-actions a.action-primary {
+    color: var(--cirrius-40); font-weight: 600;
+    background: var(--cirrius-95);
+  }
+  .top-actions a.action-primary:hover {
+    background: var(--cirrius-90); color: var(--cirrius-30);
+  }
+
+  /* Page shell */
+  .page {
+    max-width: 860px; margin: 0 auto;
+    padding: 56px 32px 96px;
+  }
+
+  /* Hero */
+  .hero h1 {
+    font-family: var(--display-font);
+    font-weight: 700;
+    font-size: 44px; line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 0 0 12px;
+  }
+  .hero-sub {
+    font-size: 18px; color: var(--muted);
+    margin: 0 0 36px;
+    line-height: 1.45;
+  }
+
+  /* Section heads */
+  h2.s {
+    font-family: var(--display-font);
+    font-weight: 700; font-size: 24px;
+    color: var(--ink);
+    margin: 56px 0 16px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    letter-spacing: -0.012em;
+  }
+  h2.s:first-of-type { border-top: 0; padding-top: 0; }
+  h3.s {
+    font-family: var(--display-font);
+    font-weight: 700; font-size: 16px;
+    color: var(--ink);
+    margin: 28px 0 10px;
+    letter-spacing: -0.005em;
+  }
+  h4.s {
+    font-family: var(--body-font);
+    font-weight: 600; font-size: 13px;
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 20px 0 8px;
+  }
+
+  p, ul, ol { margin: 0 0 14px; }
+  ul, ol { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  strong { color: var(--ink); }
+  code {
+    font-family: var(--mono-font); font-size: 13.5px;
+    background: var(--surface-3); padding: 1px 6px;
+    border-radius: 3px; color: var(--body);
+  }
+  a { color: var(--cirrius-40); }
+  a:hover { color: var(--cirrius-30); }
+
+  /* Layer diagram */
+  .layers {
+    display: flex; flex-direction: column; gap: 0;
+    margin: 16px 0 24px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .layer {
+    display: grid; grid-template-columns: 200px 1fr;
+    gap: 16px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .layer:last-child { border-bottom: 0; }
+  .layer-name {
+    font-family: var(--display-font); font-weight: 700;
+    color: var(--ink); font-size: 14px;
+  }
+  .layer-name code {
+    display: block; font-size: 11.5px;
+    background: transparent; padding: 0;
+    color: var(--cirrius-40); margin-top: 2px;
+  }
+  .layer-desc { font-size: 14px; color: var(--body); line-height: 1.5; }
+
+  /* Heads-up callout box (Setup tooling preamble) */
+  .callout {
+    background: var(--cirrius-95);
+    border-left: 4px solid var(--cirrius-50);
+    padding: 16px 20px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0 20px;
+  }
+  .callout p { margin: 0 0 8px; }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout ul { margin: 8px 0; }
+
+  /* Accordion */
+  .accordion {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .accordion-head {
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 18px;
+    cursor: pointer;
+    font-family: var(--display-font);
+    font-weight: 600; font-size: 15px;
+    color: var(--ink);
+    background: var(--surface);
+    border: 0; width: 100%;
+    text-align: left;
+  }
+  .accordion-head:hover { background: var(--surface-2); }
+  .accordion-caret {
+    width: 14px; height: 14px;
+    transition: transform 0.18s;
+    color: var(--cirrius-40); flex-shrink: 0;
+  }
+  .accordion[aria-expanded="true"] .accordion-caret { transform: rotate(90deg); }
+  .accordion-body {
+    padding: 4px 18px 18px;
+    border-top: 1px solid var(--line-soft);
+    color: var(--body); font-size: 14.5px;
+  }
+  .accordion[aria-expanded="false"] .accordion-body { display: none; }
+  .accordion-todo {
+    background: var(--cirrius-95);
+    border-left: 3px solid var(--cirrius-50);
+    padding: 10px 14px;
+    border-radius: 0 4px 4px 0;
+    font-size: 13.5px;
+    color: var(--body);
+  }
+  .accordion-todo strong { color: var(--cirrius-30); }
+
+  /* Footer */
+  footer.foot {
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(0,22,66,0.08);
+    display: flex; gap: 24px; flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  footer.foot a { color: var(--body); text-decoration: none; font-weight: 500; }
+  footer.foot a:hover { color: var(--cirrius-40); }
+  footer.foot .build {
+    margin-left: auto;
+    font-family: var(--mono-font); font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Mobile */
+  @media (max-width: 880px) {
+    .page { padding: 36px 22px 80px; }
+    .hero h1 { font-size: 32px; }
+    .layer { grid-template-columns: 1fr; gap: 4px; }
+    .top-actions a:not(.action-primary) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a href="https://cirriussolutions.com" target="_blank" rel="noopener noreferrer" class="brand-link">
+    <img class="brand-logo" src="assets/cirrius-logo-horizontal-color.png" alt="Cirrius Solutions"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"/>
+    <span class="brand-fallback" style="display:none;">CIRRIUS</span>
+  </a>
+  <div class="top-name">POC Cloud<small>Salesforce simulation engine</small></div>
+  <div class="top-actions">
+    <a href="howto.html" class="action-primary" aria-current="page">Read Explainer</a>
+    <a href="index.html">Engagements</a>
+    <a href="docs/CONVENTIONS.md">Conventions</a>
+    <a href="docs/ROADMAP.md">Roadmap</a>
+    <a href="docs/EXTENDING.md">Extending</a>
+    <a href="Review.html">Review</a>
+  </div>
+</header>
+
+<div class="page">
+
+  <section class="hero">
+    <h1>POC Cloud &mdash; what it is and how to use it</h1>
+    <p class="hero-sub">A metadata-driven Salesforce demo environment that produces deployable artifacts. Author once, demo to the client, ship the same metadata to a real SFDC org on sign-off.</p>
+  </section>
+
+  <!-- 1 — What this is -->
+  <h2 class="s">What this is</h2>
+  <ul>
+    <li>Browser-only Salesforce simulator. No org, no login, no API call.</li>
+    <li>Authored as JSON metadata that maps 1:1 to Salesforce Metadata API shapes (<code>schema.json</code> &rarr; CustomObject XML, <code>layouts/&lt;Obj&gt;.json</code> &rarr; FlexiPage, etc.).</li>
+    <li>Engagement-scoped: each <code>engagements/&lt;slug&gt;/</code> is a self-contained POC.</li>
+    <li>Runs from any static host: <code>python3 -m http.server</code>, GitHub Pages, Claude Design, etc. No npm build step.</li>
+  </ul>
+
+  <!-- 2 — Why we build it this way -->
+  <h2 class="s">Why we build it this way</h2>
+  <ul>
+    <li><strong>Discovery-to-deploy in one workspace.</strong> Same artifacts that drive the demo become user stories and metadata-API XML on deploy.</li>
+    <li><strong>Claude is the primary author.</strong> The structure is optimized for LLM tooling &mdash; file-per-concept, predictable shapes, lint rules that catch drift.</li>
+    <li><strong>Client sign-off becomes a deployment.</strong> When the client signs off on what they see in the demo, "what they see" is metadata that already maps to a real SFDC project.</li>
+  </ul>
+
+  <!-- 3 — Why metadata-defined matters (promoted) -->
+  <h2 class="s">Why metadata-defined artifacts matter</h2>
+  <ul>
+    <li><strong>Discovery &rarr; metadata-API XML.</strong> Every JSON file maps to a real SFDC metadata type with a 1:1 converter pass.</li>
+    <li><strong>User stories from layouts.</strong> A layout file <em>is</em> a user story &mdash; "On the Account record, in the Account Info section, the user can edit Name, Type, Phone&hellip;" Claude can lift these as Jira/Linear tickets.</li>
+    <li><strong>Sign-off becomes a deployable manifest.</strong> When the client signs off in the demo, the JSON they signed off on is the source of truth the implementation pod builds from.</li>
+    <li><strong>No drift between "what we showed" and "what we built".</strong> This is the core promise &mdash; and the reason we accept the constraint of authoring everything as metadata up front.</li>
+  </ul>
+
+  <!-- 4 — The layers -->
+  <h2 class="s">The layers</h2>
+  <div class="layers">
+    <div class="layer">
+      <div class="layer-name">Engagement metadata <code>engagements/&lt;slug&gt;/</code></div>
+      <div class="layer-desc">Manifest, schema, seed, layouts, optional component bundles. Self-contained per engagement.</div>
+    </div>
+    <div class="layer">
+      <div class="layer-name">Runtime <code>runtime/</code></div>
+      <div class="layer-desc">Generic React app. Reads engagement metadata at boot and renders Lightning-style record pages, list views, tabs, related lists, custom components.</div>
+    </div>
+    <div class="layer">
+      <div class="layer-name">Setup <code>runtime/admin/setup.html</code></div>
+      <div class="layer-desc">Engagement-specific config UI: Engagement Info, App &amp; Nav, Page Layouts, Schema Explorer.</div>
+    </div>
+    <div class="layer">
+      <div class="layer-name">Schema Picker <code>runtime/admin/schema-picker.html</code></div>
+      <div class="layer-desc">Engagement-agnostic scaffolder. Builds new engagements from the SF metadata source; non-destructive updates to existing ones.</div>
+    </div>
+    <div class="layer">
+      <div class="layer-name">Layout &amp; metadata source <code>runtime/metadata-source/</code> + <code>engagements/_template/layouts/</code></div>
+      <div class="layer-desc">Canonical SF describe + layout templates, refreshed via <code>scripts/build_metadata_source.py</code> and <code>scripts/convert_layouts.py</code>.</div>
+    </div>
+  </div>
+
+  <!-- 5 — What works -->
+  <h2 class="s">What works</h2>
+
+  <h3 class="s">Schema &amp; data model</h3>
+  <ul>
+    <li>All standard scalar field types &mdash; Text, Number, Currency, Percent, Date, DateTime, Email, Phone, URL, Checkbox, Picklist, MultiselectPicklist, LongTextArea, Lookup, MasterDetail, AutoNumber.</li>
+    <li><strong>Formulas</strong> &mdash; written in real SFDC formula syntax. <code>IF</code>, <code>AND</code>, <code>OR</code>, <code>CASE</code>, arithmetic, date math, picklist comparisons.</li>
+    <li><strong>Rollups</strong> &mdash; SUM / MIN / MAX / COUNT / AVG with optional filter clauses. Recompute automatically on child mutations.</li>
+    <li><strong>Validation rules</strong> &mdash; declared per object, blocking save when expression evaluates true.</li>
+    <li><strong>Cascade delete</strong> &mdash; <code>deleteConstraint: 'Cascade' | 'Restrict' | 'SetNull'</code> on Lookup/MasterDetail; runtime honors at delete time.</li>
+    <li><strong>Polymorphic lookups</strong> &mdash; <code>Task.WhatId</code>, <code>Activity.WhoId</code>, etc., narrowed via a <code>&lt;Field&gt;Type__c</code> sidecar picklist.</li>
+    <li><strong>Record Types</strong> &mdash; <code>salesProcess</code> (allowed Stage / Status values), layout-per-RT, <code>typeBinding</code> for auto-Type-default at create.</li>
+    <li><strong>Address compounds</strong> &mdash; <code>BillingAddress</code>/<code>ShippingAddress</code> expand to 5 sub-inputs on edit, concatenate to multi-line on display.</li>
+    <li><strong>Audit fields</strong> &mdash; CreatedBy/Date, LastModifiedBy/Date, SystemModstamp stamped by the runtime, locked read-only everywhere.</li>
+  </ul>
+
+  <h3 class="s">UI &amp; record pages</h3>
+  <ul>
+    <li><strong>Lightning-style record pages</strong> &mdash; Highlights, Header Actions, Path, tabs, sections, related lists, custom-component embeds.</li>
+    <li><strong>Tabs with mixed content</strong> &mdash; fields, related lists, and component embeds interleave inside the same tab.</li>
+    <li><strong>Inline edit</strong> &mdash; pencil or double-click swaps any cell to its native field input. Address compounds expand inline (5 inputs).</li>
+    <li><strong>List views</strong> &mdash; pin/unpin per object, column sort by header click, search-this-list, select-fields-to-display dual-list picker, gear menu, refresh, per-row action caret (View / Edit / Clone / Delete).</li>
+    <li><strong>App Launcher</strong> &mdash; mini flyout + full modal, switches between Lightning Apps.</li>
+    <li><strong>Permissions / personas</strong> &mdash; switch users via the avatar menu; perms gate read/edit/delete on objects and fields. Test "as Sales Rep" / "as CSR" scenarios in one session.</li>
+  </ul>
+
+  <h3 class="s">Data lifecycle</h3>
+  <ul>
+    <li><strong>Seed-driven hydration</strong> &mdash; <code>seed.json</code> populates the in-memory org on every load.</li>
+    <li><strong>Edit persistence within session</strong> &mdash; mutations live in memory + localStorage. Refresh keeps changes.</li>
+    <li><strong>Reset</strong> &mdash; Demo Controls &rarr; "Reset Database" wipes local mutations and rehydrates from seed.</li>
+    <li><strong>Seed bumps</strong> &mdash; bumping <code>manifest.seedVersion</code> invalidates persisted state automatically.</li>
+  </ul>
+
+  <h3 class="s">Automations</h3>
+  <ul>
+    <li><strong>Triggers</strong> &mdash; engagement-declared automation handlers (<code>automations.json</code>) fire on create/update/delete with standard <code>before</code> / <code>after</code> / record-set semantics.</li>
+    <li><strong>Notification model</strong> &mdash; <code>Notification__c</code> (or per-engagement equivalent) for in-app alerts.</li>
+  </ul>
+
+  <h3 class="s">Setup tooling</h3>
+  <div class="callout">
+    <p><strong>Heads up &mdash; the intent here is to author <em>with</em> Claude, not to do manual setup.</strong> The Setup tools exist to make small spot-edits cheap (no token spend on dictating exact field-by-field changes to Claude) and to give non-LLM operators a way to nudge the system. Rule of thumb:</p>
+    <ul>
+      <li><strong>One field off one layout?</strong> Setup is cheapest &mdash; open the editor, click delete, save.</li>
+      <li><strong>One field off a hundred layouts?</strong> Ask Claude.</li>
+      <li><strong>Restructure an object's record page?</strong> Setup if you're working visually; Claude if the change is patternable across multiple objects.</li>
+    </ul>
+    <p>Setup is the surgical tool. Claude is the bulldozer. Both exist on purpose.</p>
+  </div>
+  <ul>
+    <li><strong>Engagement Info</strong> &mdash; edit displayName / client / industry / description.</li>
+    <li><strong>App &amp; Nav</strong> &mdash; declare multiple Lightning Apps, edit each app's nav menu (sobj list + custom workspace tabs).</li>
+    <li><strong>Page Layouts editor</strong> &mdash; per-object visual editor with tab strip, block list (Section / Related List / Component), drag-to-reorder field chips, View / Edit Layout variant toggle, Highlights mini-card, all-fields palette.</li>
+    <li><strong>Schema Explorer</strong> &mdash; read-only browser of every object/field/relationship in the engagement.</li>
+    <li><strong>Schema Picker</strong> &mdash; engagement-agnostic. Pick objects from the SF metadata source; scaffolds manifest + schema + seed + layout copies into <code>engagements/&lt;slug&gt;/</code>.</li>
+  </ul>
+
+  <h3 class="s">Optional components</h3>
+  <p>Two installable bundles today (FSL Mobile, Dispatch Console). Each ships its own <code>.jsx</code>, a <code>component.json</code> declaring required objects + manifestPatch, and integrates via the Schema Picker's optional components panel.</p>
+
+  <h3 class="s">Demo menu (avatar icon, top-right)</h3>
+  <p>Click your avatar in the top-right of the runtime to open the demo menu. It exposes:</p>
+  <ul>
+    <li><strong>Switch user</strong> &mdash; change persona on the fly. Permission gates re-apply immediately, so "as Sales Rep" / "as CSR" scenarios swap without a re-login.</li>
+    <li><strong>Automations panel</strong> &mdash; view every registered automation handler, read what each one does (description pulled from the handler source), sort by object, and selectively <strong>disable any of them at runtime</strong>. Useful when demoing "what changes if this trigger doesn't fire?"</li>
+    <li><strong>Notification controls</strong> &mdash; toggle whether system-generated notifications fire to your own user. Some demo scenarios want you to receive the ping yourself; others want the recipient to be a different persona. Configurable per session.</li>
+    <li><strong>Reset Database</strong> &mdash; wipe local mutations and rehydrate from seed.</li>
+    <li><strong>Surface picker (desktop &harr; mobile)</strong> &mdash; switch viewport without resizing the browser. Engagement's mobile shell renders if registered.</li>
+    <li><strong>Setup</strong> &mdash; jump into Setup for the active engagement.</li>
+    <li><strong>Exit POC</strong> &mdash; back to the landing page.</li>
+  </ul>
+  <p>The Automations panel duplicates what Setup-level docs say, but in-flight: you don't need to leave the demo to triage trigger behavior.</p>
+
+  <!-- 6 — Things you can manipulate -->
+  <h2 class="s">Things you can manipulate</h2>
+
+  <h4 class="s">Feature flags / toggles (engagement)</h4>
+  <ul>
+    <li><code>manifest.activeModules.{schema, seed, layouts, flows, automations, permissions}</code> &mdash; switch whole subsystems on or off.</li>
+    <li><code>manifest.defaultApp</code> + <code>manifest.apps[*]</code> &mdash; multi-app config.</li>
+    <li><code>manifest.homePages</code> &mdash; per-Profile home component override.</li>
+    <li><code>manifest.automations.&lt;id&gt;</code> &mdash; register/unregister an automation handler.</li>
+    <li><code>manifest.components.&lt;Name&gt;</code> &mdash; register a bespoke component for layout embeds.</li>
+  </ul>
+
+  <h4 class="s">Per-record UI overrides</h4>
+  <ul>
+    <li><code>&lt;Object&gt;__Edit.json</code> &mdash; override the Edit modal's layout independent of the view layout.</li>
+    <li>Per-section <code>recordTypes: [...]</code> &mdash; show a section only when the record's RT matches.</li>
+    <li>Per-field <code>readOnly: true</code> &mdash; lock a specific cell in edit mode.</li>
+    <li><code>showIf</code> expressions on tabs / sections / highlights / fields &mdash; runtime evaluates against the record.</li>
+  </ul>
+
+  <h4 class="s">Demo-only controls (avatar menu)</h4>
+  <p>See <em>Demo menu</em> above for the full list.</p>
+
+  <!-- 7 — How to build with this -->
+  <h2 class="s">How to build with this</h2>
+  <p><strong>Working assumption.</strong> Focused prompt patterns will land here after the team has validated approaches across a few real engagements. Until then, the general guidance:</p>
+  <p>Supply Claude Cowork with as much context for a given change as possible &mdash; discovery call transcript, post-call internal sync transcript, screenshots, smaller POCs you're cribbing from, sketches, anything. Ask Claude to:</p>
+  <ol>
+    <li>Read <code>README.md</code> and the relevant <code>docs/*.md</code> for current conventions.</li>
+    <li>Review the materials you supplied.</li>
+    <li><strong>Draft a build plan before touching files.</strong></li>
+  </ol>
+  <p>The more detailed your build plan up-front, the fewer turns you'll need to implement the changes. Iterate on the plan in chat; resist the urge to dive into JSX edits before you and Claude agree on what the end state looks like.</p>
+  <p>When designing faux screenflows, be diligent in reminding Claude to <strong>only use viable Salesforce patterns</strong> &mdash; some things will be embellished for presentation when they do not actually work that way. The point of this POC is sign-off-ready demos that map cleanly to a real implementation. If you don't catch the embellishment in the demo, you'll catch it as scope on the build.</p>
+
+  <div class="accordion" aria-expanded="false">
+    <button class="accordion-head" data-acc-toggle aria-expanded="false">
+      <svg class="accordion-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 4 10 8 6 12"/></svg>
+      Building from client meetings or artifacts
+    </button>
+    <div class="accordion-body">
+      <div class="accordion-todo">
+        <strong>TODO &mdash; placeholder.</strong> Prompt pattern will land after team validation. The general approach: feed Claude the discovery materials + ask for a build plan + iterate.
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" aria-expanded="false">
+    <button class="accordion-head" data-acc-toggle aria-expanded="false">
+      <svg class="accordion-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 4 10 8 6 12"/></svg>
+      Building from a smaller POC
+    </button>
+    <div class="accordion-body">
+      <div class="accordion-todo">
+        <strong>TODO &mdash; placeholder.</strong> Prompt pattern will land after team validation. The general approach: clone the smaller POC, rename, identify what's reusable vs needs replacing, build plan.
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" aria-expanded="false">
+    <button class="accordion-head" data-acc-toggle aria-expanded="false">
+      <svg class="accordion-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 4 10 8 6 12"/></svg>
+      Building screenflows, automation, and new surfaces
+    </button>
+    <div class="accordion-body">
+      <div class="accordion-todo">
+        <strong>TODO &mdash; placeholder.</strong> Prompt pattern will land after team validation. General approach: clear scope, real Salesforce capabilities only, draft a build plan that names the surfaces and the metadata that backs them.
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <a href="README.md">README</a>
+    <a href="docs/ROADMAP.md">Roadmap</a>
+    <a href="docs/EXTENDING.md">Extending</a>
+    <a href="docs/CONVENTIONS.md">Conventions</a>
+    <span class="build">POC Cloud &middot; explainer</span>
+  </footer>
+
+</div>
+
+<script>
+  // Accordion toggle — collapsed by default.
+  document.querySelectorAll('[data-acc-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const accordion = btn.closest('.accordion');
+      const expanded = accordion.getAttribute('aria-expanded') === 'true';
+      accordion.setAttribute('aria-expanded', String(!expanded));
+      btn.setAttribute('aria-expanded', String(!expanded));
+    });
+  });
+</script>
+
+</body>
+</html>

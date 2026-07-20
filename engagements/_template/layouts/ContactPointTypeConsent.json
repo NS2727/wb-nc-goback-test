@@ -1,0 +1,81 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `ContactPointTypeConsent-Contact Point Type Consent Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "ContactPointType"
+            },
+            {
+              "apiName": "PartyId"
+            },
+            {
+              "apiName": "BusinessBrandId"
+            },
+            {
+              "apiName": "PartyRoleId"
+            },
+            {
+              "apiName": "PrivacyConsentStatus"
+            },
+            {
+              "apiName": "DataUsePurposeId"
+            },
+            {
+              "apiName": "EffectiveTo"
+            },
+            {
+              "apiName": "EffectiveFrom"
+            },
+            {
+              "apiName": "CaptureContactPointType"
+            },
+            {
+              "apiName": "CaptureSource"
+            },
+            {
+              "apiName": "DoubleConsentCaptureDate"
+            },
+            {
+              "apiName": "CaptureDate"
+            },
+            {
+              "apiName": "EngagementChannelTypeId"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "EntityHistory"
+        }
+      ]
+    }
+  ]
+}

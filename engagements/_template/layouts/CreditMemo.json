@@ -1,0 +1,121 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `CreditMemo-Credit Memo Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreditMemoNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreditDate"
+            },
+            {
+              "apiName": "DocumentNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "BillingAccountId"
+            },
+            {
+              "apiName": "Description"
+            },
+            {
+              "apiName": "ReferenceEntityId"
+            },
+            {
+              "apiName": "BillToContactId"
+            }
+          ]
+        },
+        {
+          "heading": "CreditMemoAmountInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "TotalChargeAmount",
+              "readOnly": true
+            },
+            {
+              "apiName": "TotalAdjustmentAmount",
+              "readOnly": true
+            },
+            {
+              "apiName": "TotalTaxAmount",
+              "readOnly": true
+            },
+            {
+              "apiName": "TotalAmount",
+              "readOnly": true
+            },
+            {
+              "apiName": "TotalAmountWithTax",
+              "readOnly": true
+            },
+            {
+              "apiName": "TotalCreditAmountApplied",
+              "readOnly": true
+            },
+            {
+              "apiName": "TotalCreditAmountUnapplied",
+              "readOnly": true
+            },
+            {
+              "apiName": "NetCreditsApplied",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "SystemInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedDate",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

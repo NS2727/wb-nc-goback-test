@@ -1,0 +1,142 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `ServiceContract-Service Contract Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Service Contract Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "StatusIndicator",
+              "readOnly": true
+            },
+            {
+              "apiName": "ContractNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "StartDate"
+            },
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "EndDate"
+            },
+            {
+              "apiName": "Description"
+            },
+            {
+              "apiName": "Term"
+            },
+            {
+              "apiName": "AccountId"
+            },
+            {
+              "apiName": "SpecialTerms"
+            },
+            {
+              "apiName": "ContactId"
+            },
+            {
+              "apiName": "LineItemCount",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Totals",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Subtotal",
+              "readOnly": true
+            },
+            {
+              "apiName": "ShippingHandling"
+            },
+            {
+              "apiName": "Discount",
+              "readOnly": true
+            },
+            {
+              "apiName": "Tax"
+            },
+            {
+              "apiName": "TotalPrice",
+              "readOnly": true
+            },
+            {
+              "apiName": "GrandTotal",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Address Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "BillingAddress"
+            },
+            {
+              "apiName": "ShippingAddress"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "ContractLineItem",
+          "columns": [
+            "Name",
+            "Name",
+            "Startdate",
+            "Enddate",
+            "Status",
+            "Name",
+            "Quantity",
+            "UnitPrice"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `CalcProcStepRelationship-Expression Set Step Relationship Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Name",
+              "readOnly": true
+            },
+            {
+              "apiName": "ParentCalcProcStepId"
+            },
+            {
+              "apiName": "CalcProcStepId"
+            },
+            {
+              "apiName": "RelationshipType"
+            },
+            {
+              "apiName": "CalcProcVersionId"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

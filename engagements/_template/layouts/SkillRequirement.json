@@ -1,0 +1,66 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `SkillRequirement-Skill Requirement Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "SkillNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "RelatedRecordId"
+            },
+            {
+              "apiName": "SkillId"
+            },
+            {
+              "apiName": "SkillLevel"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "EntityHistory"
+        }
+      ]
+    }
+  ]
+}

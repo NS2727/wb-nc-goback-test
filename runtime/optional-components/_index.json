@@ -1,0 +1,7 @@
+{
+  "_comment": "List of platform-blessed optional component bundles the schema picker can install into an engagement. Each id corresponds to a folder under runtime/optional-components/<id>/ containing component.json + the JSX files. Hand-edit when new bundles are added.",
+  "components": [
+    "fsl-mobile",
+    "dispatch-console"
+  ]
+}

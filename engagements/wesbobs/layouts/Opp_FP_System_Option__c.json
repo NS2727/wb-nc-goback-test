@@ -1,0 +1,74 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Opp_FP_System__c"
+    },
+    {
+      "apiName": "Qty__c"
+    },
+    {
+      "apiName": "Pricing_Type__c"
+    },
+    {
+      "apiName": "Unit_Price__c"
+    },
+    {
+      "apiName": "Line_Total__c"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "blocks": [
+        {
+          "type": "section",
+          "heading": "Option",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "Opp_FP_System__c"
+            },
+            {
+              "apiName": "Opportunity_Floor_Plan__c"
+            },
+            {
+              "apiName": "Option_Name__c"
+            },
+            {
+              "apiName": "Qty__c"
+            },
+            {
+              "apiName": "Pricing_Type__c"
+            },
+            {
+              "apiName": "Unit_Price__c"
+            },
+            {
+              "apiName": "Optional__c"
+            },
+            {
+              "apiName": "Line_Total__c",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

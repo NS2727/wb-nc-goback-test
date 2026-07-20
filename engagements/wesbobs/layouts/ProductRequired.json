@@ -1,0 +1,60 @@
+{
+  "_comment": "T8.L Item P — Product Required layout. Minimal — these rows are typically seen via the Products Required related list on a Work Order, not via their own record page.",
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Product2Id"
+    },
+    {
+      "apiName": "QuantityRequired"
+    },
+    {
+      "apiName": "Parent_Line_Item__c"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name",
+              "readOnly": true
+            },
+            {
+              "apiName": "Product2Id"
+            },
+            {
+              "apiName": "QuantityRequired"
+            },
+            {
+              "apiName": "Parent_Line_Item__c"
+            },
+            {
+              "apiName": "Parent_Record_Type__c",
+              "readOnly": true
+            },
+            {
+              "apiName": "OwnerId"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

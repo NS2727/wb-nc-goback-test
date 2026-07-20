@@ -1,0 +1,140 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `ApptBundlePolicy-Appointment Bundle Policy Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "Priority"
+            },
+            {
+              "apiName": "IsManualBundling"
+            },
+            {
+              "apiName": "IsAutomaticBundling"
+            }
+          ]
+        },
+        {
+          "heading": "Validation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "FilterCriteriaId"
+            },
+            {
+              "apiName": "LimitDurationOfBundle"
+            },
+            {
+              "apiName": "LimitAmountOfBundleMembers"
+            },
+            {
+              "apiName": "CanAllowSchleDepndInBundle"
+            }
+          ]
+        },
+        {
+          "heading": "Duration Calculation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "BundleStartTimeFieldName"
+            },
+            {
+              "apiName": "BundleEndTimeFieldName"
+            },
+            {
+              "apiName": "IsTimeCalcByBundleDurationFld"
+            },
+            {
+              "apiName": "ConstantTimeValue"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "ApptBundleSortPolicies",
+          "columns": [
+            "Name",
+            "SortFieldName",
+            "SortDirection"
+          ]
+        },
+        {
+          "object": "ApptBundleRestrictPolicies",
+          "columns": [
+            "Name",
+            "RestrictionFieldName",
+            "DoesAllowEmpty"
+          ]
+        },
+        {
+          "object": "ApptBundlePropagatePolicies",
+          "columns": [
+            "Name",
+            "ShouldUpdateOnAdd",
+            "ShouldUpdateOnRemove"
+          ]
+        },
+        {
+          "object": "ApptBundleAggrPolicies",
+          "columns": [
+            "Name",
+            "AggregationOrder",
+            "FilterCriteria"
+          ]
+        },
+        {
+          "object": "ApptBundlePolicySvcTerrs",
+          "columns": [
+            "Name",
+            "ServiceTerritory"
+          ]
+        }
+      ]
+    }
+  ]
+}

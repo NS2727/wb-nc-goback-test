@@ -1,0 +1,88 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `ExpenseReport-Expense Report Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "ExpenseReportNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "TotalExpenseAmount",
+              "readOnly": true
+            },
+            {
+              "apiName": "Title"
+            },
+            {
+              "apiName": "Description"
+            }
+          ]
+        },
+        {
+          "heading": "SystemInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "ExpenseReportEntries",
+          "columns": [
+            "Name",
+            "Title",
+            "TransactionDate",
+            "Amount",
+            "ExpenseType",
+            "Expense"
+          ]
+        },
+        {
+          "object": "EntityHistory"
+        },
+        {
+          "object": "ProcessHistory",
+          "columns": [
+            "CreatedDate",
+            "StepStatus",
+            "OriginalActor",
+            "Actor",
+            "Comments"
+          ]
+        }
+      ]
+    }
+  ]
+}

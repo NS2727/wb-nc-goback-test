@@ -1,0 +1,91 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Field_Resource__c"
+    },
+    {
+      "apiName": "Entry_Type__c"
+    },
+    {
+      "apiName": "Travel_Time__c"
+    },
+    {
+      "apiName": "Job_Time__c"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Time Entry",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "Field_Resource__c"
+            },
+            {
+              "apiName": "Entry_Type__c"
+            },
+            {
+              "apiName": "Service_Appointment__c"
+            },
+            {
+              "apiName": "Work_Order__c"
+            },
+            {
+              "apiName": "Travel_Home__c"
+            }
+          ]
+        },
+        {
+          "_comment": "§2.7 — Time-of-day entered via the Record Time flow; read-only here. Durations stamped by FRA_StampDurations (Travel_Time doubles when Travel Home).",
+          "heading": "Times",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Travel_Start__c",
+              "readOnly": true
+            },
+            {
+              "apiName": "Travel_End__c",
+              "readOnly": true
+            },
+            {
+              "apiName": "Job_Start__c",
+              "readOnly": true
+            },
+            {
+              "apiName": "Job_End__c",
+              "readOnly": true
+            },
+            {
+              "apiName": "Travel_Time__c",
+              "readOnly": true
+            },
+            {
+              "apiName": "Job_Time__c",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

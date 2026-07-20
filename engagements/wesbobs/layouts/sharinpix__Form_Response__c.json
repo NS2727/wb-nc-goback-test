@@ -1,0 +1,105 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "sharinpix__Form_Template__c"
+    },
+    {
+      "apiName": "sharinpix__Parent_Type__c"
+    },
+    {
+      "apiName": "sharinpix__Submitted_Date__c"
+    },
+    {
+      "apiName": "sharinpix__Answer_Count__c"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "blocks": [
+        {
+          "type": "component",
+          "component": "SharinPixResponseView",
+          "salesforceEquivalent": "LWC"
+        },
+        {
+          "type": "section",
+          "heading": "Form Response",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "sharinpix__Form_Template__c"
+            },
+            {
+              "apiName": "sharinpix__Parent_Type__c"
+            },
+            {
+              "apiName": "sharinpix__Work_Order__c"
+            },
+            {
+              "apiName": "sharinpix__Service_Appointment__c"
+            },
+            {
+              "apiName": "sharinpix__Permit__c"
+            },
+            {
+              "apiName": "sharinpix__Submitted_Date__c"
+            },
+            {
+              "apiName": "sharinpix__Submitted_By__c"
+            },
+            {
+              "apiName": "sharinpix__Pdf_Url__c"
+            },
+            {
+              "apiName": "sharinpix__Answer_Count__c",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "type": "relatedList",
+          "object": "sharinpix__Form_Answer__c",
+          "relationship": "sharinpix__Form_Response__c",
+          "label": "Form Answers",
+          "fields": [
+            "sharinpix__Order__c",
+            "sharinpix__Question__c",
+            "sharinpix__Question_Type__c",
+            "sharinpix__Value__c",
+            "sharinpix__Media_Url__c"
+          ],
+          "orderBy": [
+            {
+              "field": "sharinpix__Order__c",
+              "direction": "asc"
+            }
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "emptyMessage": "No answers."
+        }
+      ]
+    }
+  ]
+}

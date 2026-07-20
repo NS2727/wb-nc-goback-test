@@ -1,0 +1,74 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Product__c"
+    },
+    {
+      "apiName": "Quantity__c"
+    },
+    {
+      "apiName": "Unit_Price__c"
+    },
+    {
+      "apiName": "Category__c"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "blocks": [
+        {
+          "type": "section",
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Floor_Plan__c"
+            },
+            {
+              "apiName": "Product__c"
+            },
+            {
+              "apiName": "Category__c"
+            },
+            {
+              "apiName": "Event_Number__c"
+            },
+            {
+              "apiName": "Quantity__c"
+            },
+            {
+              "apiName": "Unit_Price__c"
+            },
+            {
+              "apiName": "Optional__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "Note",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Note__c"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

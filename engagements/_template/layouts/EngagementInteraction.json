@@ -1,0 +1,92 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `EngagementInteraction-Engagement Interaction Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "InitiatingAttendeeId"
+            },
+            {
+              "apiName": "EndDateTime"
+            },
+            {
+              "apiName": "StartDateTime"
+            },
+            {
+              "apiName": "CommunicationChannel"
+            },
+            {
+              "apiName": "Sentiment"
+            },
+            {
+              "apiName": "ContextId"
+            },
+            {
+              "apiName": "ExternalIdentifier"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "Type"
+            },
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "Reason"
+            },
+            {
+              "apiName": "Duration",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "EngagementAttendees",
+          "columns": [
+            "Name",
+            "Engagement",
+            "ExternalAttendee",
+            "InternalAttendee",
+            "StartDateTime",
+            "EndDateTime"
+          ]
+        },
+        {
+          "object": "EngagementTopics",
+          "columns": [
+            "Name",
+            "Engagement",
+            "RelatedPerson"
+          ]
+        }
+      ]
+    }
+  ]
+}

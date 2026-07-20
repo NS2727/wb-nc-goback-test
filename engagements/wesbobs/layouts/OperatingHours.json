@@ -1,0 +1,68 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "TimeZone"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Schedule Details",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "TimeZone"
+            },
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "Description"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "relatedLists": [
+        {
+          "object": "ServiceTerritory",
+          "relationship": "OperatingHoursId",
+          "label": "Territories on this Schedule",
+          "fields": [
+            "Name",
+            "City",
+            "State",
+            "IsActive"
+          ],
+          "orderBy": [
+            {
+              "field": "Name",
+              "direction": "asc"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

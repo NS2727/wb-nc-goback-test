@@ -1,0 +1,103 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `Event-Event Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Calendar Event Details",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "Location"
+            },
+            {
+              "apiName": "Subject"
+            },
+            {
+              "apiName": "StartDateTime"
+            },
+            {
+              "apiName": "WhoId"
+            },
+            {
+              "apiName": "EndDateTime"
+            },
+            {
+              "apiName": "Phone",
+              "readOnly": true
+            },
+            {
+              "apiName": "IsAllDayEvent"
+            },
+            {
+              "apiName": "Email",
+              "readOnly": true
+            },
+            {
+              "apiName": "WhatId"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Description Information",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "RelatedEventAttendeeAccept"
+        },
+        {
+          "object": "RelatedEventAttendeeNotDecided"
+        },
+        {
+          "object": "RelatedEventAttendeeDecline"
+        },
+        {
+          "object": "ActivityAttachment"
+        }
+      ]
+    }
+  ]
+}

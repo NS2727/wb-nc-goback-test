@@ -1,0 +1,114 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `AlternativePaymentMethod-Alternative Payment Method Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Alternative Payment Method",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "NickName"
+            },
+            {
+              "apiName": "Email"
+            },
+            {
+              "apiName": "AccountId"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "ProcessingMode"
+            }
+          ]
+        },
+        {
+          "heading": "GatewayDetails",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "PaymentGatewayId"
+            },
+            {
+              "apiName": "GatewayToken"
+            },
+            {
+              "apiName": "GatewayTokenDetails"
+            }
+          ]
+        },
+        {
+          "heading": "AdditionalInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CompanyName"
+            },
+            {
+              "apiName": "PaymentMethodAddress"
+            },
+            {
+              "apiName": "Comments"
+            }
+          ]
+        },
+        {
+          "heading": "SystemInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "MacAddress"
+            },
+            {
+              "apiName": "IpAddress"
+            },
+            {
+              "apiName": "Phone"
+            },
+            {
+              "apiName": "AuditEmail"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

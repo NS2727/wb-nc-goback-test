@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>POC Cloud — Schema Explorer</title>
+    <!-- Pinned SLDS (see docs/CONVENTIONS.md / cs-build-poc skill) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/design-system/2.28.0/styles/salesforce-lightning-design-system.min.css"
+    />
+    <style>
+      :root {
+        --nav-navy: #032d60;
+        --panel-bg: #f3f3f3;
+        --rail-bg: #ffffff;
+        --rail-border: #dddbda;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: var(--panel-bg);
+        font-family: 'Salesforce Sans', Arial, sans-serif;
+      }
+
+      /* Global header bar (internal admin styling — not a client demo shell). */
+      .admin-header {
+        height: 48px;
+        background: var(--nav-navy);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        padding: 0 1rem;
+        gap: 1rem;
+      }
+      .admin-header .title {
+        font-size: 0.9375rem;
+        font-weight: 600;
+      }
+      .admin-header .muted {
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 0.8125rem;
+      }
+      .admin-header .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        color: rgba(255,255,255,.78);
+        text-decoration: none;
+        font-size: 0.8125rem;
+        padding: 0.25rem 0.625rem;
+        border-radius: 0.25rem;
+        border: 1px solid rgba(255,255,255,.18);
+        margin-right: 0.5rem;
+      }
+      .admin-header .back-link:hover {
+        background: rgba(255,255,255,.08);
+        color: #fff;
+      }
+      .admin-header input[type='search'] {
+        margin-left: auto;
+        width: 320px;
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+        border: 0;
+        border-radius: 0.25rem;
+        padding: 0.375rem 0.625rem;
+        font-size: 0.8125rem;
+      }
+      .admin-header input[type='search']::placeholder {
+        color: rgba(255, 255, 255, 0.55);
+      }
+
+      /* Two-column layout: object rail + detail panel. */
+      .explorer {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        height: calc(100vh - 48px);
+      }
+      .object-rail {
+        background: var(--rail-bg);
+        border-right: 1px solid var(--rail-border);
+        overflow-y: auto;
+      }
+      .object-rail h2 {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #444;
+        margin: 1rem 1rem 0.5rem;
+      }
+      .object-rail ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .object-rail li {
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+        font-size: 0.8125rem;
+        border-left: 3px solid transparent;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .object-rail li:hover {
+        background: #f3f3f3;
+      }
+      .object-rail li.active {
+        background: #e5f5fe;
+        border-left-color: #0176d3;
+      }
+      .object-rail li .badge {
+        font-size: 0.625rem;
+        background: #e5e5e5;
+        color: #3e3e3c;
+        border-radius: 0.75rem;
+        padding: 0 0.5rem;
+        height: 1rem;
+        display: inline-flex;
+        align-items: center;
+      }
+      .object-rail li.standard .badge {
+        background: #dde6f3;
+        color: #0b5cab;
+      }
+      .object-rail li .apiName {
+        color: #6b6b6b;
+        font-family: 'SF Mono', Monaco, 'Consolas', monospace;
+        font-size: 0.6875rem;
+      }
+
+      /* Detail pane. */
+      .detail {
+        overflow-y: auto;
+        padding: 1.5rem 2rem 3rem;
+      }
+      .detail .header-card {
+        background: #fff;
+        border: 1px solid var(--rail-border);
+        border-radius: 0.25rem;
+        padding: 1.25rem 1.5rem;
+        margin-bottom: 1rem;
+      }
+      .detail .header-card h1 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin: 0;
+        color: #080707;
+      }
+      .detail .header-card .desc {
+        margin-top: 0.5rem;
+        color: #3e3e3c;
+        font-size: 0.8125rem;
+        line-height: 1.5;
+      }
+      .detail .header-card .meta {
+        margin-top: 0.875rem;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.75rem 1rem;
+      }
+      .detail .header-card .meta dt {
+        font-size: 0.6875rem;
+        color: #6b6b6b;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 0.125rem;
+      }
+      .detail .header-card .meta dd {
+        font-size: 0.8125rem;
+        color: #080707;
+        margin: 0;
+        font-family: 'SF Mono', Monaco, 'Consolas', monospace;
+      }
+      .detail .section {
+        background: #fff;
+        border: 1px solid var(--rail-border);
+        border-radius: 0.25rem;
+        margin-bottom: 1rem;
+      }
+      .detail .section > h3 {
+        font-size: 0.875rem;
+        font-weight: 700;
+        margin: 0;
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid var(--rail-border);
+        background: #fafaf9;
+        color: #080707;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .detail table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.8125rem;
+      }
+      .detail table th {
+        text-align: left;
+        font-weight: 600;
+        font-size: 0.75rem;
+        color: #3e3e3c;
+        padding: 0.625rem 1rem;
+        background: #fafaf9;
+        border-bottom: 1px solid var(--rail-border);
+      }
+      .detail table td {
+        padding: 0.625rem 1rem;
+        border-bottom: 1px solid #f3f3f3;
+        vertical-align: top;
+      }
+      .detail table tr:last-child td {
+        border-bottom: 0;
+      }
+      .detail td.api {
+        font-family: 'SF Mono', Monaco, 'Consolas', monospace;
+        font-size: 0.75rem;
+        color: #080707;
+      }
+      .detail td.type {
+        font-family: 'SF Mono', Monaco, 'Consolas', monospace;
+        font-size: 0.75rem;
+        color: #0b5cab;
+      }
+      .detail td.type .modifier {
+        color: #6b6b6b;
+        font-size: 0.6875rem;
+        display: block;
+      }
+      .chip {
+        display: inline-block;
+        background: #e5e5e5;
+        color: #3e3e3c;
+        font-size: 0.6875rem;
+        padding: 0.0625rem 0.5rem;
+        border-radius: 0.75rem;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+      .chip.required {
+        background: #fde5e5;
+        color: #b60554;
+      }
+      .chip.standard {
+        background: #dde6f3;
+        color: #0b5cab;
+      }
+      .chip.custom {
+        background: #fef3d3;
+        color: #8a580b;
+      }
+      .chip.default {
+        background: #cdf5da;
+        color: #065f32;
+      }
+      .picklist-values {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+      }
+      .picklist-values li {
+        font-family: 'SF Mono', Monaco, 'Consolas', monospace;
+        font-size: 0.6875rem;
+        padding: 0.125rem 0.5rem;
+        background: #f4f6f9;
+        border: 1px solid #dddbda;
+        border-radius: 0.125rem;
+      }
+      .picklist-values li.default {
+        background: #e6f8ec;
+        border-color: #8dd0a4;
+        color: #065f32;
+      }
+      .incoming-refs {
+        padding: 0.75rem 1rem;
+        background: #fafaf9;
+        border-top: 1px solid var(--rail-border);
+        font-size: 0.8125rem;
+        color: #3e3e3c;
+      }
+      .incoming-refs .ref {
+        font-family: 'SF Mono', Monaco, 'Consolas', monospace;
+        font-size: 0.75rem;
+        color: #0b5cab;
+        margin-right: 0.75rem;
+        cursor: pointer;
+      }
+      .incoming-refs .ref:hover {
+        text-decoration: underline;
+      }
+      .landing {
+        padding: 3rem;
+        color: #3e3e3c;
+      }
+      .landing code {
+        font-family: 'SF Mono', Monaco, 'Consolas', monospace;
+        background: #f3f3f3;
+        padding: 0 0.25rem;
+        border-radius: 0.125rem;
+      }
+      .error-banner {
+        background: #fde5e5;
+        color: #b60554;
+        padding: 0.75rem 1rem;
+        border-radius: 0.25rem;
+        font-size: 0.8125rem;
+      }
+      details > summary {
+        cursor: pointer;
+        font-size: 0.75rem;
+        color: #0b5cab;
+        padding: 0.25rem 0;
+      }
+      .formula-code {
+        display: block;
+        white-space: pre-wrap;
+        background: #f3f3f3;
+        border-radius: 0.125rem;
+        padding: 0.5rem 0.625rem;
+        margin-top: 0.375rem;
+        font-family: 'SF Mono', Monaco, 'Consolas', monospace;
+        font-size: 0.75rem;
+        color: #080707;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="admin-header">
+      <a class="back-link" href="../../index.html" title="Back to Engagements landing">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 12L6 8l4-4"/></svg>
+        Engagements
+      </a>
+      <span class="title">POC Cloud — Schema Explorer</span>
+      <span class="muted" id="engagement-label"></span>
+      <input id="filter" type="search" placeholder="Filter objects or fields…" />
+    </div>
+
+    <div id="app"></div>
+
+    <script type="module">
+      // ------------------------------------------------------------------
+      // Data loading.
+      // ------------------------------------------------------------------
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('engagement');
+      const app = document.getElementById('app');
+      const engagementLabel = document.getElementById('engagement-label');
+
+      if (!slug) {
+        renderLanding();
+      } else {
+        load(slug).catch((err) => {
+          app.innerHTML =
+            '<div class="landing"><div class="error-banner">Failed to load engagement <code>' +
+            escapeHtml(slug) +
+            '</code>: ' +
+            escapeHtml(err.message) +
+            '</div></div>';
+        });
+      }
+
+      async function renderLanding() {
+        app.innerHTML = `
+          <div class="landing">
+            <h1 class="slds-text-heading_medium">Schema Explorer</h1>
+            <p>
+              Browse the metadata for any POC Cloud engagement. Pick one below,
+              or open it via <code>?engagement=&lt;slug&gt;</code>.
+            </p>
+            <div id="engagement-list" style="margin-top:1.25rem;">
+              <div style="color:#706e6b;font-size:0.875rem;">Loading engagement list&hellip;</div>
+            </div>
+            <p style="margin-top:1.5rem;font-size:0.8125rem;color:#706e6b;">
+              Don't see your engagement? Scaffold it in the
+              <a href="schema-picker.html" class="slds-text-link">Schema Picker</a>.
+            </p>
+          </div>
+        `;
+        const listEl = document.getElementById('engagement-list');
+        try {
+          const indexRes = await fetch('../../engagements/_index.json');
+          if (!indexRes.ok) throw new Error(`${indexRes.status} ${indexRes.statusText}`);
+          const index = await indexRes.json();
+          const slugs = Array.isArray(index.engagements) ? index.engagements : [];
+          if (slugs.length === 0) {
+            listEl.innerHTML = '<div style="color:#706e6b;font-size:0.875rem;">No engagements registered yet.</div>';
+            return;
+          }
+          const manifestResults = await Promise.all(slugs.map(async (slug) => {
+            try {
+              const r = await fetch(`../../engagements/${slug}/manifest.json`);
+              return [slug, r.ok ? await r.json() : null];
+            } catch (_) {
+              return [slug, null];
+            }
+          }));
+          const rows = manifestResults.map(([slug, manifest]) => {
+            const display = (manifest && manifest.displayName) || slug;
+            const client = (manifest && manifest.client) || '';
+            const industry = (manifest && manifest.industry) || '';
+            const subtitle = [`<code style="font-family:'SF Mono',Monaco,monospace;">${escapeHtml(slug)}</code>`,
+              client && escapeHtml(client),
+              industry && escapeHtml(industry)].filter(Boolean).join(' · ');
+            return `
+              <a href="?engagement=${encodeURIComponent(slug)}"
+                 style="display:flex;flex-direction:column;gap:2px;padding:0.625rem 0.875rem;border:1px solid var(--rail-border);border-radius:0.25rem;text-decoration:none;color:inherit;background:#fff;margin-bottom:0.5rem;">
+                <div style="font-weight:600;color:#032d60;">${escapeHtml(display)}</div>
+                <div style="font-size:0.75rem;color:#706e6b;">${subtitle}</div>
+              </a>`;
+          }).join('');
+          listEl.innerHTML = rows;
+        } catch (err) {
+          listEl.innerHTML = `<div style="color:#ea001e;font-size:0.875rem;">Couldn't read engagements/_index.json: ${escapeHtml(err.message)}</div>`;
+        }
+      }
+
+      async function load(slug) {
+        const base = '../../engagements/' + slug;
+        const [schema, manifest] = await Promise.all([
+          fetchJson(base + '/schema.json'),
+          fetchJson(base + '/manifest.json').catch(() => null),
+        ]);
+        engagementLabel.textContent = manifest
+          ? manifest.displayName + ' · ' + slug
+          : slug;
+        mount(schema, manifest);
+      }
+
+      async function fetchJson(url) {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(res.status + ' ' + res.statusText + ' for ' + url);
+        return res.json();
+      }
+
+      // ------------------------------------------------------------------
+      // Render.
+      // ------------------------------------------------------------------
+      function mount(schema, manifest) {
+        const objects = schema.objects || {};
+        const inboundRefs = buildInboundRefs(objects);
+
+        app.innerHTML = `
+          <div class="explorer">
+            <aside class="object-rail" id="rail"></aside>
+            <main class="detail" id="detail"></main>
+          </div>
+        `;
+        const rail = document.getElementById('rail');
+        const detail = document.getElementById('detail');
+
+        const state = {
+          selected: Object.keys(objects)[0] || null,
+          filter: '',
+        };
+
+        function renderRail() {
+          const names = Object.keys(objects).sort((a, b) => {
+            // Standard first, then custom; alpha within each group.
+            const asStd = objects[a].standard ? 0 : 1;
+            const bsStd = objects[b].standard ? 0 : 1;
+            if (asStd !== bsStd) return asStd - bsStd;
+            return a.localeCompare(b);
+          });
+          const q = state.filter.trim().toLowerCase();
+          let stdHtml = '';
+          let cstHtml = '';
+          for (const name of names) {
+            const obj = objects[name];
+            const hits = q
+              ? name.toLowerCase().includes(q) ||
+                (obj.label || '').toLowerCase().includes(q) ||
+                Object.keys(obj.fields || {}).some((f) => f.toLowerCase().includes(q))
+              : true;
+            if (!hits) continue;
+            const fieldCount = Object.keys(obj.fields || {}).length;
+            const itemHtml = `
+              <li data-name="${name}" class="${obj.standard ? 'standard' : 'custom'} ${name === state.selected ? 'active' : ''}">
+                <span>
+                  <div>${escapeHtml(obj.label || name)}</div>
+                  <div class="apiName">${escapeHtml(name)}</div>
+                </span>
+                <span class="badge">${fieldCount}</span>
+              </li>
+            `;
+            if (obj.standard) stdHtml += itemHtml;
+            else cstHtml += itemHtml;
+          }
+          rail.innerHTML = `
+            <h2>Standard</h2>
+            <ul>${stdHtml || '<li style="color:#a8a8a8;padding:0.5rem 1rem">— none —</li>'}</ul>
+            <h2>Custom</h2>
+            <ul>${cstHtml || '<li style="color:#a8a8a8;padding:0.5rem 1rem">— none —</li>'}</ul>
+          `;
+          for (const li of rail.querySelectorAll('li[data-name]')) {
+            li.addEventListener('click', () => {
+              state.selected = li.getAttribute('data-name');
+              renderRail();
+              renderDetail();
+            });
+          }
+        }
+
+        function renderDetail() {
+          const name = state.selected;
+          if (!name) {
+            detail.innerHTML = '<div class="landing">Pick an object on the left.</div>';
+            return;
+          }
+          const obj = objects[name];
+          const fields = obj.fields || {};
+          const fieldEntries = Object.entries(fields);
+
+          const stats = aggregateFieldStats(fieldEntries);
+          const incoming = inboundRefs[name] || [];
+
+          detail.innerHTML = `
+            <section class="header-card">
+              <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.25rem">
+                <span class="chip ${obj.standard ? 'standard' : 'custom'}">
+                  ${obj.standard ? 'Standard' : 'Custom'}
+                </span>
+                <span style="font-family:'SF Mono', Monaco, monospace;font-size:0.75rem;color:#6b6b6b">
+                  ${escapeHtml(name)}
+                </span>
+              </div>
+              <h1>${escapeHtml(obj.label || name)}</h1>
+              <div class="desc">${escapeHtml(obj.description || '(no description)')}</div>
+              <dl class="meta">
+                <div><dt>Plural label</dt><dd>${escapeHtml(obj.pluralLabel || '—')}</dd></div>
+                <div><dt>Name field</dt><dd>${renderNameField(obj.nameField)}</dd></div>
+                <div><dt>Key prefix</dt><dd>${escapeHtml(obj.keyPrefix || '—')}</dd></div>
+                <div><dt>Sharing model</dt><dd>${escapeHtml(obj.sharingModel || 'ReadWrite')}</dd></div>
+                <div><dt>Fields</dt><dd>${fieldEntries.length} (${stats.custom} custom, ${stats.standard} std)</dd></div>
+                <div><dt>Lookups</dt><dd>${stats.lookup}</dd></div>
+                <div><dt>Master-Detail</dt><dd>${stats.masterDetail}</dd></div>
+                <div><dt>Formulas / Rollups</dt><dd>${stats.formula} / ${stats.rollup}</dd></div>
+              </dl>
+            </section>
+
+            ${renderFieldsSection(fieldEntries)}
+
+            ${renderCompactLayout(obj)}
+            ${renderListViews(obj)}
+
+            ${incoming.length
+              ? `<section class="section">
+                   <h3>Referenced by <span class="chip">${incoming.length}</span></h3>
+                   <div class="incoming-refs">
+                     ${incoming
+                       .map(
+                         (r) =>
+                           `<span class="ref" data-goto="${escapeHtml(r.object)}">${escapeHtml(r.object)}.${escapeHtml(r.field)}</span>`,
+                       )
+                       .join('')}
+                   </div>
+                 </section>`
+              : ''}
+          `;
+
+          for (const el of detail.querySelectorAll('[data-goto]')) {
+            el.addEventListener('click', () => {
+              state.selected = el.getAttribute('data-goto');
+              renderRail();
+              renderDetail();
+              detail.scrollTo({ top: 0 });
+            });
+          }
+        }
+
+        function renderFieldsSection(entries) {
+          const q = state.filter.trim().toLowerCase();
+          const visible = q
+            ? entries.filter(
+                ([n, f]) =>
+                  n.toLowerCase().includes(q) ||
+                  (f.label || '').toLowerCase().includes(q) ||
+                  (f.type || '').toLowerCase().includes(q),
+              )
+            : entries;
+          if (!visible.length) {
+            return `<section class="section"><h3>Fields</h3>
+              <div style="padding:1rem;color:#6b6b6b;font-size:0.8125rem">No fields match the current filter.</div>
+            </section>`;
+          }
+          const rows = visible.map(([n, f]) => renderFieldRow(n, f)).join('');
+          return `
+            <section class="section">
+              <h3>Fields <span class="chip">${visible.length}${q ? ' / ' + entries.length : ''}</span></h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:28%">Field</th>
+                    <th style="width:20%">Type</th>
+                    <th style="width:12%">Flags</th>
+                    <th>Detail</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </section>
+          `;
+        }
+
+        function renderFieldRow(name, f) {
+          const flags = [];
+          if (f.required) flags.push('<span class="chip required">Required</span>');
+          if (f.unique) flags.push('<span class="chip">Unique</span>');
+          if (f.externalId) flags.push('<span class="chip">Ext ID</span>');
+          if (f.standard) flags.push('<span class="chip standard">Std</span>');
+          else flags.push('<span class="chip custom">Custom</span>');
+
+          const typeCell = `
+            <td class="type">${escapeHtml(f.type || '?')}
+              ${typeModifier(f)}
+            </td>
+          `;
+          return `
+            <tr>
+              <td class="api">
+                <div><strong>${escapeHtml(f.label || name)}</strong></div>
+                <div style="color:#6b6b6b">${escapeHtml(name)}</div>
+              </td>
+              ${typeCell}
+              <td>${flags.join(' ')}</td>
+              <td>${renderFieldDetail(f)}</td>
+            </tr>
+          `;
+        }
+
+        function typeModifier(f) {
+          if (f.type === 'Lookup' || f.type === 'MasterDetail') {
+            return `<span class="modifier">→ ${escapeHtml(f.referenceTo || '?')}</span>`;
+          }
+          if (f.type === 'Text' && f.length) {
+            return `<span class="modifier">len ${f.length}</span>`;
+          }
+          if (f.type === 'Number' || f.type === 'Currency' || f.type === 'Percent') {
+            return `<span class="modifier">${f.precision || '?'}.${f.scale || 0}</span>`;
+          }
+          if (f.type === 'Formula') {
+            return `<span class="modifier">→ ${escapeHtml(f.returnType || '?')}</span>`;
+          }
+          if (f.type === 'AutoNumber') {
+            return `<span class="modifier">${escapeHtml(f.displayFormat || '')}</span>`;
+          }
+          return '';
+        }
+
+        function renderFieldDetail(f) {
+          const parts = [];
+          if (f.description) {
+            parts.push(
+              `<div style="color:#3e3e3c;line-height:1.5">${escapeHtml(f.description)}</div>`,
+            );
+          }
+          if (f.type === 'Lookup' || f.type === 'MasterDetail') {
+            const constraint = f.deleteConstraint || (f.type === 'MasterDetail' ? 'Cascade' : '—');
+            parts.push(`
+              <div style="margin-top:0.375rem;font-size:0.75rem">
+                <span class="chip">rel <code style="font-family:monospace">${escapeHtml(f.relationshipName || '—')}</code></span>
+                <span class="chip">delete ${escapeHtml(constraint)}</span>
+              </div>
+            `);
+          }
+          if (f.type === 'Picklist' || f.type === 'MultiselectPicklist') {
+            const values = f.picklistValues || f.values || [];
+            parts.push(renderPicklistValues(values));
+          }
+          if (f.type === 'Formula') {
+            parts.push(
+              `<details><summary>Formula</summary><code class="formula-code">${escapeHtml(
+                f.formula || '(not set)',
+              )}</code></details>`,
+            );
+          }
+          if (f.type === 'RollupSummary' || f.type === 'Rollup') {
+            parts.push(`
+              <div style="margin-top:0.375rem;font-size:0.75rem">
+                <span class="chip">${escapeHtml(f.summaryOperation || 'SUM')}</span>
+                via
+                <code style="font-family:monospace">${escapeHtml(f.summaryForeignKey || '?')}</code>
+                ${f.summarizedField ? 'of <code style="font-family:monospace">' + escapeHtml(f.summarizedField) + '</code>' : '(COUNT)'}
+              </div>
+            `);
+          }
+          if (f.type === 'Checkbox' && 'defaultValue' in f) {
+            parts.push(
+              `<div style="margin-top:0.375rem;font-size:0.75rem"><span class="chip">default ${f.defaultValue}</span></div>`,
+            );
+          }
+          return parts.join('') || '<span style="color:#a8a8a8">—</span>';
+        }
+
+        function renderPicklistValues(values) {
+          if (!values.length) {
+            return '<div style="color:#a8a8a8;font-size:0.75rem">(no values)</div>';
+          }
+          const items = values
+            .map((v) => {
+              if (typeof v === 'string') {
+                return `<li>${escapeHtml(v)}</li>`;
+              }
+              return `<li class="${v.default ? 'default' : ''}">${escapeHtml(v.fullName || v.value || v.label)}</li>`;
+            })
+            .join('');
+          return `<ul class="picklist-values" style="margin-top:0.375rem">${items}</ul>`;
+        }
+
+        function renderCompactLayout(obj) {
+          const cl = obj.compactLayout;
+          if (!cl) return '';
+          return `
+            <section class="section">
+              <h3>Compact layout <span class="chip">${escapeHtml(cl.apiName || '')}</span></h3>
+              <div style="padding:0.75rem 1rem;font-size:0.8125rem">
+                ${(cl.fields || [])
+                  .map((f) => '<span class="chip" style="margin-right:0.25rem">' + escapeHtml(f) + '</span>')
+                  .join('')}
+              </div>
+            </section>
+          `;
+        }
+
+        function renderListViews(obj) {
+          const lvs = obj.listViews || [];
+          if (!lvs.length) return '';
+          return `
+            <section class="section">
+              <h3>List views <span class="chip">${lvs.length}</span></h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:20%">Label</th>
+                    <th style="width:15%">Scope</th>
+                    <th>Columns</th>
+                    <th style="width:25%">Filters</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${lvs
+                    .map(
+                      (lv) => `
+                    <tr>
+                      <td class="api">
+                        <div><strong>${escapeHtml(lv.label || lv.apiName)}</strong></div>
+                        <div style="color:#6b6b6b">${escapeHtml(lv.apiName || '')}</div>
+                      </td>
+                      <td>${escapeHtml(lv.filterScope || 'Everything')}</td>
+                      <td>${(lv.columns || [])
+                        .map((c) => '<span class="chip" style="margin:1px">' + escapeHtml(c) + '</span>')
+                        .join('')}</td>
+                      <td>${(lv.filters || [])
+                        .map(
+                          (fl) =>
+                            '<div style="font-size:0.75rem;font-family:monospace">' +
+                            escapeHtml(fl.field) +
+                            ' ' +
+                            escapeHtml(fl.operation || 'equals') +
+                            ' ' +
+                            escapeHtml(JSON.stringify(fl.value)) +
+                            '</div>',
+                        )
+                        .join('') || '<span style="color:#a8a8a8">—</span>'}</td>
+                        .join('') || '<span style="color:#a8a8a8">—</span>'}</td>
+                    </tr>`,
+                    )
+                    .join('')}
+                </tbody>
+              </table>
+            </section>
+          `;
+        }
+
+        renderRail();
+        renderDetail();
+
+        document.getElementById('filter').addEventListener('input', (e) => {
+          state.filter = e.target.value;
+          renderRail();
+          renderDetail();
+        });
+      }
+
+      // ------------------------------------------------------------------
+      // Helpers.
+      // ------------------------------------------------------------------
+      function buildInboundRefs(objects) {
+        const inbound = {};
+        for (const [name, obj] of Object.entries(objects)) {
+          for (const [fname, fdef] of Object.entries(obj.fields || {})) {
+            if (fdef.type === 'Lookup' || fdef.type === 'MasterDetail') {
+              const target = fdef.referenceTo;
+              if (!inbound[target]) inbound[target] = [];
+              inbound[target].push({ object: name, field: fname, type: fdef.type });
+            }
+          }
+        }
+        return inbound;
+      }
+
+      function aggregateFieldStats(entries) {
+        const out = {
+          standard: 0,
+          custom: 0,
+          lookup: 0,
+          masterDetail: 0,
+          formula: 0,
+          rollup: 0,
+          picklist: 0,
+        };
+        for (const [, f] of entries) {
+          if (f.standard) out.standard++;
+          else out.custom++;
+          if (f.type === 'Lookup') out.lookup++;
+          if (f.type === 'MasterDetail') out.masterDetail++;
+          if (f.type === 'Formula') out.formula++;
+          if (f.type === 'RollupSummary' || f.type === 'Rollup') out.rollup++;
+          if (f.type === 'Picklist' || f.type === 'MultiselectPicklist') out.picklist++;
+        }
+        return out;
+      }
+
+      function renderNameField(nf) {
+        if (!nf) return '—';
+        if (typeof nf === 'string') return escapeHtml(nf);
+        const base = nf.type || 'Text';
+        return escapeHtml(nf.displayFormat ? base + ' ' + nf.displayFormat : base);
+      }
+
+      function escapeHtml(v) {
+        if (v == null) return '';
+        return String(v)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+    </script>
+  </body>
+</html>

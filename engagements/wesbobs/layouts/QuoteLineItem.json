@@ -1,0 +1,75 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Product2Id"
+    },
+    {
+      "apiName": "Quantity"
+    },
+    {
+      "apiName": "UnitPrice"
+    },
+    {
+      "apiName": "TotalPrice"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Line Item",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "QuoteId"
+            },
+            {
+              "apiName": "Product2Id"
+            },
+            {
+              "apiName": "Category__c"
+            },
+            {
+              "apiName": "Event_Number__c"
+            },
+            {
+              "apiName": "Quantity"
+            },
+            {
+              "apiName": "UnitPrice"
+            },
+            {
+              "apiName": "TotalPrice"
+            },
+            {
+              "apiName": "Source_OFP__c"
+            }
+          ]
+        },
+        {
+          "heading": "Description",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

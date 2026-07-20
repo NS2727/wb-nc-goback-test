@@ -1,0 +1,169 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `Campaign-Campaign Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Campaign Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "NumberOfLeads",
+              "readOnly": true
+            },
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "NumberOfConvertedLeads",
+              "readOnly": true
+            },
+            {
+              "apiName": "IsActive"
+            },
+            {
+              "apiName": "NumberOfContacts",
+              "readOnly": true
+            },
+            {
+              "apiName": "Type"
+            },
+            {
+              "apiName": "NumberOfResponses",
+              "readOnly": true
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "NumberOfOpportunities",
+              "readOnly": true
+            },
+            {
+              "apiName": "StartDate"
+            },
+            {
+              "apiName": "NumberOfWonOpportunities",
+              "readOnly": true
+            },
+            {
+              "apiName": "EndDate"
+            },
+            {
+              "apiName": "AmountAllOpportunities",
+              "readOnly": true
+            },
+            {
+              "apiName": "ExpectedRevenue"
+            },
+            {
+              "apiName": "AmountWonOpportunities",
+              "readOnly": true
+            },
+            {
+              "apiName": "BudgetedCost"
+            },
+            {
+              "apiName": "ActualCost"
+            },
+            {
+              "apiName": "ExpectedResponse"
+            },
+            {
+              "apiName": "NumberSent"
+            },
+            {
+              "apiName": "ParentId"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Description Information",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "CampaignHierarchy",
+          "columns": [
+            "Name",
+            "TotalNumLeads",
+            "TotConvertedLeads",
+            "TotContacts",
+            "TotOpportunities",
+            "TotWonOpportunities",
+            "TotAmountWon",
+            "TotAmountAll",
+            "TotNumResponses",
+            "TotNumSent",
+            "TotExpRevenue",
+            "TotBudgetedCost",
+            "TotActualCost"
+          ]
+        },
+        {
+          "object": "Opportunity",
+          "columns": [
+            "Name",
+            "StageName",
+            "Amount",
+            "CloseDate"
+          ]
+        },
+        {
+          "object": "CampaignMember",
+          "columns": [
+            "MemberType",
+            "Status",
+            "FullName",
+            "Title",
+            "FirstName",
+            "LastName",
+            "Company"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `TimeSlot-Time Slot Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "DayOfWeek"
+            },
+            {
+              "apiName": "Type"
+            },
+            {
+              "apiName": "StartTime"
+            },
+            {
+              "apiName": "EndTime"
+            },
+            {
+              "apiName": "OperatingHoursId"
+            },
+            {
+              "apiName": "RecordsetFilterCriteriaId"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "AppointmentTopicTimeSlots",
+          "columns": [
+            "Name",
+            "OperatingHours",
+            "WorkType",
+            "WorkTypeGroup"
+          ]
+        },
+        {
+          "object": "EntityHistory"
+        }
+      ]
+    }
+  ]
+}

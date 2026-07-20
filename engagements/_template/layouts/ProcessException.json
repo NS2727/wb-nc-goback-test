@@ -1,0 +1,69 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `ProcessException-Process Exception Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "ProcessExceptionInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "ProcessExceptionNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "Category"
+            },
+            {
+              "apiName": "Severity"
+            },
+            {
+              "apiName": "Priority"
+            },
+            {
+              "apiName": "AttachedToId"
+            },
+            {
+              "apiName": "Message"
+            },
+            {
+              "apiName": "CaseId"
+            },
+            {
+              "apiName": "Description"
+            },
+            {
+              "apiName": "ExternalReference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

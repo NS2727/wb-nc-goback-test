@@ -1,0 +1,122 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `Entitlement-Entitlement Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Entitlement Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "Status",
+              "readOnly": true
+            },
+            {
+              "apiName": "Type"
+            },
+            {
+              "apiName": "StatusIndicator",
+              "readOnly": true
+            },
+            {
+              "apiName": "AccountId"
+            },
+            {
+              "apiName": "StartDate"
+            },
+            {
+              "apiName": "ServiceContractId"
+            },
+            {
+              "apiName": "EndDate"
+            },
+            {
+              "apiName": "AssetId"
+            },
+            {
+              "apiName": "BusinessHoursId"
+            },
+            {
+              "apiName": "IsPerIncident"
+            },
+            {
+              "apiName": "SlaProcessId"
+            },
+            {
+              "apiName": "CasesPerEntitlement"
+            },
+            {
+              "apiName": "RemainingCases"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "Milestone",
+          "columns": [
+            "Milestone",
+            "Description",
+            "Criteria",
+            "MinutesToComplete"
+          ]
+        },
+        {
+          "object": "Case",
+          "columns": [
+            "CaseNumber",
+            "Name",
+            "Subject",
+            "Priority",
+            "CreatedDate",
+            "Status",
+            "OwnerName"
+          ]
+        },
+        {
+          "object": "EntitlementContact",
+          "columns": [
+            "Name",
+            "Name"
+          ]
+        }
+      ]
+    }
+  ]
+}

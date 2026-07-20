@@ -1,0 +1,70 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `DocumentChecklistItem-Document Checklist Item Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "DocumentTypeId"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "ParentRecordId"
+            },
+            {
+              "apiName": "WhoId"
+            },
+            {
+              "apiName": "Instruction"
+            },
+            {
+              "apiName": "IsRequired"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "ProcessHistory",
+          "columns": [
+            "CreatedDate",
+            "StepStatus",
+            "OriginalActor",
+            "Actor",
+            "Comments"
+          ]
+        }
+      ]
+    }
+  ]
+}

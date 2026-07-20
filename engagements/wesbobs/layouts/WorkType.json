@@ -1,0 +1,135 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "EstimatedDuration"
+    },
+    {
+      "apiName": "DurationType"
+    },
+    {
+      "apiName": "IsActive"
+    },
+    {
+      "apiName": "OwnerId"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Work Type Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "EstimatedDuration"
+            },
+            {
+              "apiName": "DurationType"
+            },
+            {
+              "apiName": "IsActive"
+            },
+            {
+              "apiName": "Due_Date_Offset__c"
+            }
+          ]
+        },
+        {
+          "heading": "Description",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedDate",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "relatedLists": [
+        {
+          "object": "WorkOrder",
+          "relationship": "WorkTypeId",
+          "label": "Work Orders",
+          "fields": [
+            "WorkOrderNumber",
+            "Subject",
+            "Status",
+            "AccountId",
+            "OwnerId"
+          ],
+          "orderBy": [
+            {
+              "field": "CreatedDate",
+              "direction": "desc"
+            }
+          ],
+          "emptyMessage": "No work orders are using this work type yet."
+        },
+        {
+          "object": "ServiceAppointment",
+          "relationship": "WorkTypeId",
+          "label": "Service Appointments",
+          "fields": [
+            "AppointmentNumber",
+            "Subject",
+            "Status",
+            "SchedStartTime",
+            "OwnerId"
+          ],
+          "orderBy": [
+            {
+              "field": "SchedStartTime",
+              "direction": "desc"
+            }
+          ],
+          "emptyMessage": "No service appointments use this work type yet."
+        }
+      ]
+    }
+  ]
+}

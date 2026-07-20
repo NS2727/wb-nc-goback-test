@@ -1,0 +1,60 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `ActionPlanTemplateVersion-Action Plan Template Version Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Action Plan Template Version Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name",
+              "readOnly": true
+            },
+            {
+              "apiName": "ActivationDateTime",
+              "readOnly": true
+            },
+            {
+              "apiName": "ActionPlanTemplateId"
+            },
+            {
+              "apiName": "InactivationDateTime",
+              "readOnly": true
+            },
+            {
+              "apiName": "Status"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "ActionPlanTemplateItems",
+          "columns": [
+            "Name"
+          ]
+        }
+      ]
+    }
+  ]
+}

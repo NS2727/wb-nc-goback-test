@@ -1,0 +1,85 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `OpportunityLineItem-Opportunity Product Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Product Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "OpportunityId"
+            },
+            {
+              "apiName": "ServiceDate"
+            },
+            {
+              "apiName": "Product2Id"
+            },
+            {
+              "apiName": "TotalPrice",
+              "readOnly": true
+            },
+            {
+              "apiName": "ProductCode",
+              "readOnly": true
+            },
+            {
+              "apiName": "ListPrice",
+              "readOnly": true
+            },
+            {
+              "apiName": "UnitPrice"
+            },
+            {
+              "apiName": "Quantity"
+            }
+          ]
+        },
+        {
+          "heading": "Details",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Details",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

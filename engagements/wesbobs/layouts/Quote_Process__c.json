@@ -1,0 +1,98 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "System_Type__c"
+    },
+    {
+      "apiName": "Primary_Label__c"
+    },
+    {
+      "apiName": "Active__c"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Clone",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Template Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "System_Type__c"
+            },
+            {
+              "apiName": "Primary_Label__c"
+            },
+            {
+              "apiName": "Active__c"
+            },
+            {
+              "apiName": "OwnerId"
+            }
+          ]
+        },
+        {
+          "heading": "Description",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description__c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "relatedLists": [
+        {
+          "label": "Process Lines",
+          "childSobj": "Quote_Process_Line__c",
+          "relationshipField": "Quote_Process__c",
+          "columns": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "Role__c"
+            },
+            {
+              "apiName": "Product__c"
+            },
+            {
+              "apiName": "Default_Quantity__c"
+            },
+            {
+              "apiName": "Secondary_Formula__c"
+            },
+            {
+              "apiName": "Optional__c"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

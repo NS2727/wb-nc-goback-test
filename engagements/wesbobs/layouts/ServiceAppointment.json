@@ -1,0 +1,336 @@
+{
+  "_comment": "T8.I.N — reordered to match Bobby's reference field-service SA layout. T8.I.P — path removed (encourages mobile-app-driven status updates per Hannah). General Information / Address / Time Constraints / Schedule / Dispatcher Console / Notes.",
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "WorkOrderId"
+    },
+    {
+      "apiName": "Status"
+    },
+    {
+      "apiName": "SchedStartTime"
+    },
+    {
+      "apiName": "OwnerId"
+    },
+    {
+      "apiName": "WorkTypeId"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Add Required Products",
+      "variant": "primary",
+      "handler": "customAction",
+      "name": "addRequiredProducts",
+      "showIf": "Parent_Work_Order_Line_Item__c != null"
+    },
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "blocks": [
+        {
+          "type": "section",
+          "_comment": "T8.I.N — renamed from Appointment Information. Folded the old Classification section in here (WorkTypeId / Department / RevenueType / Equipment).",
+          "heading": "General Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "AppointmentNumber"
+            },
+            {
+              "apiName": "ServiceTerritoryId"
+            },
+            {
+              "apiName": "WorkOrderId"
+            },
+            {
+              "apiName": "Parent_Work_Order_Line_Item__c"
+            },
+            {
+              "apiName": "Project__c",
+              "readOnly": true
+            },
+            {
+              "apiName": "AccountId"
+            },
+            {
+              "apiName": "ContactId"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "Disposition__c"
+            },
+            {
+              "apiName": "WorkTypeId"
+            },
+            {
+              "apiName": "Department__c"
+            },
+            {
+              "apiName": "RevenueType__c"
+            },
+            {
+              "apiName": "Job_Type__c"
+            },
+            {
+              "apiName": "Brand__c"
+            },
+            {
+              "apiName": "Job_Subtype__c"
+            },
+            {
+              "apiName": "AssignedResource__c"
+            },
+            {
+              "apiName": "Equipment__c"
+            },
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "FSL__InternalSLRGeolocation__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "Description",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Subject"
+            },
+            {
+              "blank": true
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "T8.I.N — Address moved up to slot 2 in the section order.",
+          "heading": "Address",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Address"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "T8.I.N — split out from old Schedule section. Earliest Start / Due Date / Arrival Window define the customer-promised window the dispatcher schedules within.",
+          "heading": "Time Constraints",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "EarliestStartTime"
+            },
+            {
+              "apiName": "ArrivalWindowStartTime"
+            },
+            {
+              "apiName": "DueDate"
+            },
+            {
+              "apiName": "ArrivalWindowEndTime"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "Scheduled Times",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "SchedStartTime"
+            },
+            {
+              "apiName": "Duration"
+            },
+            {
+              "apiName": "SchedEndTime"
+            },
+            {
+              "_comment": "Stamped by the SA_MultiDay automation (working-hours span crosses a calendar day). Read-only on layout so schedulers see multi-day state without hand-editing it.",
+              "apiName": "Multi_Day__c",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "Actual Times",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "ActualStartTime"
+            },
+            {
+              "apiName": "ActualDuration"
+            },
+            {
+              "apiName": "ActualEndTime"
+            },
+            {
+              "blank": true
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "T8.I.N — Dispatcher Console fields at the bottom (territory, assigned resource). Hidden by default in Bobby's typical layout but kept visible here for the demo.",
+          "heading": "Dispatcher Console",
+          "columns": 2,
+          "fields": []
+        },
+        {
+          "type": "section",
+          "heading": "Notes",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Job_Notes__c"
+            },
+            {
+              "apiName": "Technician_Notes__c"
+            },
+            {
+              "apiName": "Notes__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById"
+            },
+            {
+              "apiName": "LastModifiedById"
+            },
+            {
+              "apiName": "CreatedDate"
+            },
+            {
+              "apiName": "LastModifiedDate"
+            },
+            {
+              "apiName": "sharinpix__Form_Token__c"
+            },
+            {
+              "blank": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "blocks": [
+        {
+          "type": "relatedList",
+          "object": "AssignedResource",
+          "relationship": "ServiceAppointmentId",
+          "label": "Assigned Resources",
+          "fields": [
+            "Name",
+            "ServiceResourceId",
+            "EstimatedTravelTime",
+            "ActualTravelTime"
+          ],
+          "orderBy": [
+            {
+              "field": "Name",
+              "direction": "asc"
+            }
+          ],
+          "emptyMessage": "No resources assigned yet. Use Get Candidates or Book Appointment."
+        },
+        {
+          "type": "relatedList",
+          "_comment": "Pass 3 (Hannah): completed SharinPix forms launched from this appointment.",
+          "object": "sharinpix__Form_Response__c",
+          "relationship": "sharinpix__Service_Appointment__c",
+          "label": "Form Responses",
+          "fields": [
+            "Name",
+            "sharinpix__Form_Template__c",
+            "sharinpix__Submitted_Date__c",
+            "sharinpix__Submitted_By__c"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "emptyMessage": "No completed SharinPix forms yet."
+        },
+        {
+          "type": "relatedList",
+          "_comment": "§2.7 FRA — crew-member time entries logged against this appointment via the Record Time flow.",
+          "object": "Field_Resource_Appointment__c",
+          "relationship": "Service_Appointment__c",
+          "label": "Time Entries",
+          "fields": [
+            "Name",
+            "Field_Resource__c",
+            "Entry_Type__c",
+            "Travel_Time__c",
+            "Job_Time__c"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "footer": [
+            {
+              "kind": "sum",
+              "field": "Travel_Time__c",
+              "label": "Total Travel"
+            },
+            {
+              "kind": "sum",
+              "field": "Job_Time__c",
+              "label": "Total Job"
+            }
+          ],
+          "emptyMessage": "No time entries logged yet. Crew logs time via the Record Time flow on the mobile app."
+        },
+        {
+          "type": "relatedList",
+          "object": "Task",
+          "relationship": "WhatId",
+          "label": "Open Activities",
+          "fields": [
+            "Subject",
+            "Status",
+            "Priority",
+            "ActivityDate"
+          ],
+          "where": "Status != 'Completed'"
+        }
+      ]
+    }
+  ]
+}

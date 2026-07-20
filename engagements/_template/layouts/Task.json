@@ -1,0 +1,91 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `Task-Task Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Task Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "Subject"
+            },
+            {
+              "apiName": "WhoId"
+            },
+            {
+              "apiName": "ActivityDate"
+            },
+            {
+              "apiName": "WhatId"
+            },
+            {
+              "apiName": "Phone",
+              "readOnly": true
+            },
+            {
+              "apiName": "Email",
+              "readOnly": true
+            },
+            {
+              "apiName": "Priority"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Description Information",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "ActivityAttachment"
+        }
+      ]
+    }
+  ]
+}

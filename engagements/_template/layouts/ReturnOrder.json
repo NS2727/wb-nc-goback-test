@@ -1,0 +1,182 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `ReturnOrder-Return Order Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "ReturnOrderNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "ReturnedById"
+            },
+            {
+              "apiName": "CaseId"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "AccountId"
+            },
+            {
+              "apiName": "ContactId"
+            },
+            {
+              "apiName": "ProductRequestId"
+            },
+            {
+              "apiName": "OwnerId"
+            }
+          ]
+        },
+        {
+          "heading": "Shipping Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "SourceLocationId"
+            },
+            {
+              "apiName": "DestinationLocationId"
+            },
+            {
+              "apiName": "ShipmentType"
+            },
+            {
+              "apiName": "ShipFromAddress"
+            },
+            {
+              "apiName": "ExpectedArrivalDate"
+            }
+          ]
+        },
+        {
+          "heading": "Description",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "ReturnOrderLineItems",
+          "columns": [
+            "Name",
+            "DestinationLocation",
+            "SourceLocation",
+            "CreatedBy"
+          ]
+        },
+        {
+          "object": "EntityHistory"
+        },
+        {
+          "object": "ProcessHistory",
+          "columns": [
+            "CreatedDate",
+            "StepStatus",
+            "OriginalActor",
+            "Actor",
+            "Comments"
+          ]
+        },
+        {
+          "object": "ProductTransfers",
+          "columns": [
+            "Name",
+            "Product2",
+            "SourceProductItem",
+            "QuantityReceived",
+            "DestinationLocation",
+            "IsReceived",
+            "ReceivedBy"
+          ]
+        },
+        {
+          "object": "WorkOrders",
+          "columns": [
+            "Name",
+            "Subject",
+            "Account",
+            "Priority",
+            "Status"
+          ]
+        },
+        {
+          "object": "WorkOrderLineItems",
+          "columns": [
+            "Name",
+            "WorkOrder",
+            "Subject",
+            "Priority",
+            "Status"
+          ]
+        },
+        {
+          "object": "ProcessExceptions",
+          "columns": [
+            "Name",
+            "Status",
+            "Category",
+            "Priority",
+            "Severity",
+            "CreatedDate"
+          ]
+        },
+        {
+          "object": "Shipment",
+          "columns": [
+            "Name",
+            "TrackingNumber",
+            "TrackingUrl",
+            "Provider",
+            "Status",
+            "ExpectedDeliveryDate",
+            "TotalItemsQuantity"
+          ]
+        }
+      ]
+    }
+  ]
+}

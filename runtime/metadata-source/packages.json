@@ -1,0 +1,1893 @@
+{
+  "metadata": {
+    "generatedAt": "2026-05-29T04:08:39.361534Z",
+    "sourceObjects": 426,
+    "packageCount": 17,
+    "generator": "scripts/build_packages.py"
+  },
+  "packages": [
+    {
+      "id": "core",
+      "label": "Core Platform",
+      "description": "Universal objects every engagement uses: security model, users, files, audit, contact data.",
+      "icon": "\ud83c\udfdb\ufe0f",
+      "defaultChecked": true,
+      "objectCount": 83,
+      "objects": [
+        "Account",
+        "AccountContactRole",
+        "Address",
+        "ApprovalSubmission",
+        "ApprovalSubmissionDetail",
+        "ApprovalWorkItem",
+        "Attachment",
+        "AuthorizationForm",
+        "AuthorizationFormConsent",
+        "AuthorizationFormDataUse",
+        "AuthorizationFormText",
+        "BusinessBrand",
+        "BusinessProcess",
+        "BusinessProfile",
+        "ChangeRequest",
+        "ChangeRequestRelatedIssue",
+        "ChangeRequestRelatedItem",
+        "CommSubscription",
+        "CommSubscriptionChannelType",
+        "CommSubscriptionConsent",
+        "CommSubscriptionTiming",
+        "Contact",
+        "ContactPointAddress",
+        "ContactPointConsent",
+        "ContactPointEmail",
+        "ContactPointPhone",
+        "ContactPointTypeConsent",
+        "ContentDocument",
+        "ContentDocumentLink",
+        "ContentVersion",
+        "Customer",
+        "DataUseLegalBasis",
+        "DataUsePurpose",
+        "DigitalSignature",
+        "DocumentChecklistItem",
+        "DuplicateRecordItem",
+        "DuplicateRecordSet",
+        "EmailMessage",
+        "Event",
+        "FieldPermissions",
+        "Group",
+        "GroupMember",
+        "Idea",
+        "Image",
+        "Incident",
+        "IncidentRelatedItem",
+        "Individual",
+        "JobProfile",
+        "Lead",
+        "LegalEntity",
+        "Macro",
+        "MacroInstruction",
+        "MacroUsage",
+        "Note",
+        "ObjectPermissions",
+        "PartnerRole",
+        "PartyConsent",
+        "PermissionSet",
+        "PermissionSetAssignment",
+        "PrivacyJobSession",
+        "PrivacyRTBFRequest",
+        "Problem",
+        "ProblemIncident",
+        "ProblemRelatedItem",
+        "Profile",
+        "QuickText",
+        "QuickTextUsage",
+        "Recommendation",
+        "RecordAction",
+        "RecordActnSelItemExtrc",
+        "RecordAlert",
+        "RecordAlertActionableTarget",
+        "RecordType",
+        "Seller",
+        "Site",
+        "Task",
+        "Topic",
+        "TopicAssignment",
+        "User",
+        "UserLocalWebServerIdentity",
+        "UserPrioritizedRecord",
+        "UserProvisioningRequest",
+        "UserRole"
+      ]
+    },
+    {
+      "id": "sales",
+      "label": "Sales Cloud",
+      "description": "Opportunities, quotes, products, pricebooks, campaigns \u2014 the sales pipeline.",
+      "icon": "\ud83d\udcb0",
+      "defaultChecked": false,
+      "objectCount": 22,
+      "objects": [
+        "AdvAccountForecastFact",
+        "AdvAcctForecastFactAdj",
+        "AdvAcctForecastSetPartner",
+        "AdvAcctForecastSetUse",
+        "Campaign",
+        "CampaignMember",
+        "ConsumptionRate",
+        "ConsumptionSchedule",
+        "ContactRequest",
+        "Opportunity",
+        "OpportunityCompetitor",
+        "OpportunityContactRole",
+        "OpportunityLineItem",
+        "OpportunityRelatedDeleteLog",
+        "Pricebook2",
+        "PricebookEntry",
+        "Product2",
+        "ProductConsumptionSchedule",
+        "ProductWarrantyTerm",
+        "Quote",
+        "QuoteLineItem",
+        "QuoteLineItemRelatedObject"
+      ]
+    },
+    {
+      "id": "service",
+      "label": "Service Cloud",
+      "description": "Case management, entitlements, milestones, solutions, knowledge.",
+      "icon": "\ud83c\udfa7",
+      "defaultChecked": false,
+      "objectCount": 33,
+      "objects": [
+        "Asset",
+        "AssetAccountParticipant",
+        "AssetAction",
+        "AssetActionSource",
+        "AssetContactParticipant",
+        "AssetDowntimePeriod",
+        "AssetRelationship",
+        "AssetStatePeriod",
+        "AssetWarranty",
+        "Case",
+        "CaseContactRole",
+        "CaseMilestone",
+        "CaseRelatedIssue",
+        "ContactRequest",
+        "Entitlement",
+        "EntitlementContact",
+        "EntityMilestone",
+        "MessagingEndUser",
+        "MessagingSession",
+        "ProductFulfillmentLocation",
+        "ProductServiceCampaign",
+        "ProductServiceCampaignItem",
+        "ReturnOrder",
+        "ReturnOrderLineItem",
+        "SOSSession",
+        "SOSSessionActivity",
+        "SerializedProduct",
+        "SerializedProductTransaction",
+        "ServiceContract",
+        "Solution",
+        "Swarm",
+        "SwarmMember",
+        "WarrantyTerm"
+      ]
+    },
+    {
+      "id": "field-service",
+      "label": "Field Service",
+      "description": "Work orders, service appointments, mobile workforce, scheduling, inventory at field locations.",
+      "icon": "\ud83d\udd27",
+      "defaultChecked": false,
+      "objectCount": 82,
+      "objects": [
+        "AppointmentTopicTimeSlot",
+        "ApptBundleAggrDurDnscale",
+        "ApptBundleAggrPolicy",
+        "ApptBundleConfig",
+        "ApptBundlePolicy",
+        "ApptBundlePolicySvcTerr",
+        "ApptBundlePropagatePolicy",
+        "ApptBundleRestrictPolicy",
+        "ApptBundleSortPolicy",
+        "AssignedResource",
+        "AssociatedLocation",
+        "EngagementChannelType",
+        "Expense",
+        "ExpenseReport",
+        "ExpenseReportEntry",
+        "GeolocationBasedAction",
+        "Location",
+        "LocationGroup",
+        "LocationGroupAssignment",
+        "MaintenanceAsset",
+        "MaintenancePlan",
+        "MaintenanceWorkRule",
+        "OperatingHours",
+        "OperatingHoursHoliday",
+        "ProductAvailabilityProjection",
+        "ProductConsumed",
+        "ProductConsumedState",
+        "ProductItem",
+        "ProductItemTransaction",
+        "ProductRequest",
+        "ProductRequestLineItem",
+        "ProductRequired",
+        "ProductTransfer",
+        "ProductTransferState",
+        "ResourceAbsence",
+        "ResourcePreference",
+        "SchedulingConstraint",
+        "SchedulingWorkspace",
+        "SchedulingWorkspaceTerritory",
+        "ServiceAppointment",
+        "ServiceAppointmentCapacityUsage",
+        "ServiceCrew",
+        "ServiceCrewMember",
+        "ServiceReport",
+        "ServiceResource",
+        "ServiceResourceCapacity",
+        "ServiceResourcePreference",
+        "ServiceResourceSkill",
+        "ServiceTerritory",
+        "ServiceTerritoryLocation",
+        "ServiceTerritoryMember",
+        "Shift",
+        "ShiftPattern",
+        "ShiftPatternEntry",
+        "ShiftTemplate",
+        "Shipment",
+        "ShipmentItem",
+        "SignatureTask",
+        "SignatureTaskLineItem",
+        "Skill",
+        "SkillRequirement",
+        "TimeSheet",
+        "TimeSheetEntry",
+        "TimeSlot",
+        "TravelMode",
+        "Visit",
+        "VisitedParty",
+        "Visitor",
+        "WorkCapacityAvailability",
+        "WorkCapacityLimit",
+        "WorkCapacityUsage",
+        "WorkOrder",
+        "WorkOrderLineItem",
+        "WorkPlan",
+        "WorkPlanSelectionRule",
+        "WorkPlanTemplate",
+        "WorkPlanTemplateEntry",
+        "WorkStep",
+        "WorkStepTemplate",
+        "WorkType",
+        "WorkTypeGroup",
+        "WorkTypeGroupMember"
+      ]
+    },
+    {
+      "id": "commerce-order",
+      "label": "Commerce & Order Management",
+      "description": "Orders, shipments, returns, fulfillment.",
+      "icon": "\ud83d\udce6",
+      "defaultChecked": false,
+      "objectCount": 2,
+      "objects": [
+        "Order",
+        "OrderItem"
+      ]
+    },
+    {
+      "id": "revenue-billing",
+      "label": "Revenue & Billing",
+      "description": "Invoices, credit memos, payments, refunds, finance transactions.",
+      "icon": "\ud83e\uddfe",
+      "defaultChecked": false,
+      "objectCount": 25,
+      "objects": [
+        "AlternativePaymentMethod",
+        "CardPaymentMethod",
+        "ContractLineOutcome",
+        "ContractLineOutcomeData",
+        "CostBook",
+        "CostBookEntry",
+        "CreditMemo",
+        "CreditMemoInvApplication",
+        "CreditMemoLine",
+        "DigitalWallet",
+        "FinanceBalanceSnapshot",
+        "FinanceTransaction",
+        "Invoice",
+        "InvoiceLine",
+        "Payment",
+        "PaymentAuthAdjustment",
+        "PaymentAuthorization",
+        "PaymentGateway",
+        "PaymentGroup",
+        "PaymentLineInvoice",
+        "PaymentMethod",
+        "Refund",
+        "RefundLinePayment",
+        "RevenueAsyncOperation",
+        "RevenueTransactionErrorLog"
+      ]
+    },
+    {
+      "id": "contracts",
+      "label": "Contracts & Agreements",
+      "description": "Contracts, contract line items, related contact roles.",
+      "icon": "\ud83d\udcdc",
+      "defaultChecked": false,
+      "objectCount": 3,
+      "objects": [
+        "Contract",
+        "ContractContactRole",
+        "ContractLineItem"
+      ]
+    },
+    {
+      "id": "industries-common",
+      "label": "Industries Common",
+      "description": "Shared toolkit across vertical clouds \u2014 assessments, action plans, calculations, scorecards.",
+      "icon": "\ud83c\udfed",
+      "defaultChecked": false,
+      "objectCount": 40,
+      "objects": [
+        "ActionPlan",
+        "ActionPlanItemDependency",
+        "ActionPlanTmplItmAssessmentInd",
+        "ActionPlnTmplItmDependency",
+        "AssessmentIndDefinedValue",
+        "AssessmentIndicatorDefinition",
+        "AssessmentTask",
+        "AssessmentTaskContentDocument",
+        "AssessmentTaskDefinition",
+        "AssessmentTaskIndDefinition",
+        "AssessmentTaskOrder",
+        "AttributeDefinition",
+        "AttributePicklist",
+        "AttributePicklistValue",
+        "BusinessProfile",
+        "CalcMatrixColumnRange",
+        "CalcProcStepRelationship",
+        "CalculationMatrix",
+        "CalculationMatrixActionLog",
+        "CalculationMatrixColumn",
+        "CalculationMatrixRow",
+        "CalculationMatrixVersion",
+        "CalculationProcedure",
+        "CalculationProcedureStep",
+        "CalculationProcedureVariable",
+        "CalculationProcedureVersion",
+        "DecisionTblFileImportData",
+        "DynamicDataCapture",
+        "ExpressionFilter",
+        "ExpressionFilterCriteria",
+        "ExpressionSet",
+        "ExpressionSetVersion",
+        "JournalType",
+        "ProcessException",
+        "ReceivedDocument",
+        "ReceivedDocumentType",
+        "Scorecard",
+        "ScorecardAssociation",
+        "ScorecardMetric",
+        "UnitOfMeasure"
+      ]
+    },
+    {
+      "id": "manufacturing",
+      "label": "Manufacturing Cloud",
+      "description": "Sales agreements, account-based forecasting, manufacturing programs. (Most objects require Manufacturing Cloud license.)",
+      "icon": "\ud83c\udfd7\ufe0f",
+      "defaultChecked": false,
+      "objectCount": 0,
+      "objects": []
+    },
+    {
+      "id": "omnistudio",
+      "label": "OmniStudio",
+      "description": "OmniScript, FlexCards, data raptors, integration procedures.",
+      "icon": "\ud83e\udde9",
+      "defaultChecked": false,
+      "objectCount": 12,
+      "objects": [
+        "OmniComponentErrorLog",
+        "OmniDataPack",
+        "OmniDataTransform",
+        "OmniDataTransformItem",
+        "OmniESignatureTemplate",
+        "OmniGlobalAutoNumber",
+        "OmniProcess",
+        "OmniProcessCompilation",
+        "OmniProcessElement",
+        "OmniProcessTransientData",
+        "OmniScriptSavedSession",
+        "OmniUiCard"
+      ]
+    },
+    {
+      "id": "chatter-social",
+      "label": "Chatter & Social",
+      "description": "Feed posts, comments, likes, collaboration groups.",
+      "icon": "\ud83d\udcac",
+      "defaultChecked": false,
+      "objectCount": 4,
+      "objects": [
+        "ChatterActivity",
+        "CollaborationGroup",
+        "CollaborationGroupMember",
+        "FeedItem"
+      ]
+    },
+    {
+      "id": "flow-orchestration",
+      "label": "Flow Orchestration",
+      "description": "Orchestrator flows, stage instances, work items.",
+      "icon": "\ud83d\udd00",
+      "defaultChecked": false,
+      "objectCount": 7,
+      "objects": [
+        "FlowOrchestration",
+        "FlowOrchestrationInstance",
+        "FlowOrchestrationLog",
+        "FlowOrchestrationStageInstance",
+        "FlowOrchestrationStepInstance",
+        "FlowOrchestrationVersion",
+        "FlowOrchestrationWorkItem"
+      ]
+    },
+    {
+      "id": "engagement-marketing",
+      "label": "Engagement & Marketing",
+      "description": "Engagement attendees, interactions, topics, channel types.",
+      "icon": "\ud83d\udce3",
+      "defaultChecked": false,
+      "objectCount": 5,
+      "objects": [
+        "EngagementAttendee",
+        "EngagementInteraction",
+        "EngagementInterface",
+        "EngagementTopic",
+        "ExternalEventMapping"
+      ]
+    },
+    {
+      "id": "ai-einstein",
+      "label": "AI & Einstein",
+      "description": "ML models, prompts, predictions, analytics tokens.",
+      "icon": "\ud83e\udd16",
+      "defaultChecked": false,
+      "objectCount": 10,
+      "objects": [
+        "AiJobRun",
+        "AnalyticsUserAttrFuncTkn",
+        "MLModel",
+        "MLModelFactor",
+        "MLModelFactorComponent",
+        "PromptAction",
+        "PromptError",
+        "Recommendation",
+        "ReportAnomalyEventStore",
+        "TableauHostMapping"
+      ]
+    },
+    {
+      "id": "platform-admin",
+      "label": "Platform Admin & DevOps",
+      "description": "Audit trails, batch jobs, DevOps Center, org metrics, data masking, recordset filters.",
+      "icon": "\u2699\ufe0f",
+      "defaultChecked": false,
+      "objectCount": 27,
+      "objects": [
+        "AsyncOperationTracker",
+        "AuditTrailFileExport",
+        "BatchJob",
+        "BatchJobPart",
+        "BatchJobPartFailedRecord",
+        "ConvEntryRelatedRecordCopy",
+        "ConversationApiLog",
+        "ConversationApiLogObjSum",
+        "ConversationEntryCopy",
+        "DataMaskCustomValueLibrary",
+        "DevopsActivityLog",
+        "DevopsEnvironment",
+        "DevopsRequestInfo",
+        "EmpUserProvisionProcessErr",
+        "OrgDeleteRequest",
+        "OrgMetricScanSummary",
+        "OtherComponentTask",
+        "RecordsetFilterCriteria",
+        "RecordsetFilterCriteriaRule",
+        "RecordsetFltrCritMonitor",
+        "RecurrenceSchedule",
+        "SecurityHealthCheckAlertRecipient",
+        "SecurityHealthCheckResult",
+        "SetupDataSynchronization",
+        "SfdcPartnerSbscrOffer",
+        "SfdcPartnerSbscrOfferItem",
+        "StreamingChannel"
+      ]
+    },
+    {
+      "id": "data-storage",
+      "label": "Data Storage & Capture",
+      "description": "Unstructured storage, dynamic data capture, content version-related.",
+      "icon": "\ud83d\uddc4\ufe0f",
+      "defaultChecked": false,
+      "objectCount": 3,
+      "objects": [
+        "DandBCompany",
+        "DynamicDataCapture",
+        "UnstructuredStorageSpace"
+      ]
+    },
+    {
+      "id": "misc",
+      "label": "Miscellaneous",
+      "description": "Long-tail and niche objects \u2014 collapsed by default in the Schema Picker.",
+      "icon": "\ud83d\udcce",
+      "defaultChecked": false,
+      "objectCount": 72,
+      "objects": [
+        "ActionPlanItem",
+        "ActionPlanTemplateItem",
+        "ActionPlanTemplateVersion",
+        "Announcement",
+        "ApiAnomalyEventStore",
+        "BatchJobDefinition",
+        "BusinessHours",
+        "Calendar",
+        "CallCenter",
+        "CaseComment",
+        "CollaborationRoom",
+        "Community",
+        "ConnectedApplication",
+        "ContentAsset",
+        "ContentBody",
+        "ContentWorkspace",
+        "Conversation",
+        "ConversationEntry",
+        "ConversationParticipant",
+        "CredentialStuffingEventStore",
+        "Dashboard",
+        "DashboardComponent",
+        "DecisionMatrixDefinition",
+        "DecisionMatrixDefinitionVersion",
+        "DecisionTable",
+        "DuplicateJob",
+        "DuplicateRule",
+        "EmailTemplate",
+        "EmpUserProvisioningProcess",
+        "EnhancedLetterhead",
+        "ExpressionSetDefinition",
+        "ExpressionSetDefinitionVersion",
+        "ExternalDataSource",
+        "FSL__Scheduling_Policy__c",
+        "FeedComment",
+        "FlowInterview",
+        "Folder",
+        "GuestUserAnomalyEventStore",
+        "Holiday",
+        "IdeaComment",
+        "ListEmail",
+        "LoginAnomalyEventStore",
+        "MLPredictionDefinition",
+        "MLRecommendationDefinition",
+        "ManagedContentVariant",
+        "MessagingChannel",
+        "MessagingChannelUsage",
+        "MilestoneType",
+        "NamedCredential",
+        "OpportunityHistory",
+        "OrgMetric",
+        "Organization",
+        "OutgoingEmail",
+        "PaymentGatewayProvider",
+        "Period",
+        "PermissionSetGroup",
+        "PermissionSetLicense",
+        "PrivacyPolicyDefinition",
+        "PromptVersion",
+        "RecordAlertCategory",
+        "Report",
+        "SOSDeployment",
+        "ServiceReportLayout",
+        "SessionHijackingEventStore",
+        "SkillType",
+        "SlaProcess",
+        "ThreatDetectionFeedback",
+        "TransactionSecurityPolicy",
+        "UniversalAnomalyEventStore",
+        "UserLicense",
+        "UserProvAccount",
+        "UserProvisioningConfig"
+      ]
+    }
+  ],
+  "objectIndex": {
+    "Account": [
+      "core"
+    ],
+    "AccountContactRole": [
+      "core"
+    ],
+    "ActionPlan": [
+      "industries-common"
+    ],
+    "ActionPlanItem": [
+      "misc"
+    ],
+    "ActionPlanItemDependency": [
+      "industries-common"
+    ],
+    "ActionPlanTemplateItem": [
+      "misc"
+    ],
+    "ActionPlanTemplateVersion": [
+      "misc"
+    ],
+    "ActionPlanTmplItmAssessmentInd": [
+      "industries-common"
+    ],
+    "ActionPlnTmplItmDependency": [
+      "industries-common"
+    ],
+    "Address": [
+      "core"
+    ],
+    "AdvAccountForecastFact": [
+      "sales"
+    ],
+    "AdvAcctForecastFactAdj": [
+      "sales"
+    ],
+    "AdvAcctForecastSetPartner": [
+      "sales"
+    ],
+    "AdvAcctForecastSetUse": [
+      "sales"
+    ],
+    "AiJobRun": [
+      "ai-einstein"
+    ],
+    "AlternativePaymentMethod": [
+      "revenue-billing"
+    ],
+    "AnalyticsUserAttrFuncTkn": [
+      "ai-einstein"
+    ],
+    "Announcement": [
+      "misc"
+    ],
+    "ApiAnomalyEventStore": [
+      "misc"
+    ],
+    "AppointmentTopicTimeSlot": [
+      "field-service"
+    ],
+    "ApprovalSubmission": [
+      "core"
+    ],
+    "ApprovalSubmissionDetail": [
+      "core"
+    ],
+    "ApprovalWorkItem": [
+      "core"
+    ],
+    "ApptBundleAggrDurDnscale": [
+      "field-service"
+    ],
+    "ApptBundleAggrPolicy": [
+      "field-service"
+    ],
+    "ApptBundleConfig": [
+      "field-service"
+    ],
+    "ApptBundlePolicy": [
+      "field-service"
+    ],
+    "ApptBundlePolicySvcTerr": [
+      "field-service"
+    ],
+    "ApptBundlePropagatePolicy": [
+      "field-service"
+    ],
+    "ApptBundleRestrictPolicy": [
+      "field-service"
+    ],
+    "ApptBundleSortPolicy": [
+      "field-service"
+    ],
+    "AssessmentIndDefinedValue": [
+      "industries-common"
+    ],
+    "AssessmentIndicatorDefinition": [
+      "industries-common"
+    ],
+    "AssessmentTask": [
+      "industries-common"
+    ],
+    "AssessmentTaskContentDocument": [
+      "industries-common"
+    ],
+    "AssessmentTaskDefinition": [
+      "industries-common"
+    ],
+    "AssessmentTaskIndDefinition": [
+      "industries-common"
+    ],
+    "AssessmentTaskOrder": [
+      "industries-common"
+    ],
+    "Asset": [
+      "service"
+    ],
+    "AssetAccountParticipant": [
+      "service"
+    ],
+    "AssetAction": [
+      "service"
+    ],
+    "AssetActionSource": [
+      "service"
+    ],
+    "AssetContactParticipant": [
+      "service"
+    ],
+    "AssetDowntimePeriod": [
+      "service"
+    ],
+    "AssetRelationship": [
+      "service"
+    ],
+    "AssetStatePeriod": [
+      "service"
+    ],
+    "AssetWarranty": [
+      "service"
+    ],
+    "AssignedResource": [
+      "field-service"
+    ],
+    "AssociatedLocation": [
+      "field-service"
+    ],
+    "AsyncOperationTracker": [
+      "platform-admin"
+    ],
+    "Attachment": [
+      "core"
+    ],
+    "AttributeDefinition": [
+      "industries-common"
+    ],
+    "AttributePicklist": [
+      "industries-common"
+    ],
+    "AttributePicklistValue": [
+      "industries-common"
+    ],
+    "AuditTrailFileExport": [
+      "platform-admin"
+    ],
+    "AuthorizationForm": [
+      "core"
+    ],
+    "AuthorizationFormConsent": [
+      "core"
+    ],
+    "AuthorizationFormDataUse": [
+      "core"
+    ],
+    "AuthorizationFormText": [
+      "core"
+    ],
+    "BatchJob": [
+      "platform-admin"
+    ],
+    "BatchJobDefinition": [
+      "misc"
+    ],
+    "BatchJobPart": [
+      "platform-admin"
+    ],
+    "BatchJobPartFailedRecord": [
+      "platform-admin"
+    ],
+    "BusinessBrand": [
+      "core"
+    ],
+    "BusinessHours": [
+      "misc"
+    ],
+    "BusinessProcess": [
+      "core"
+    ],
+    "BusinessProfile": [
+      "core",
+      "industries-common"
+    ],
+    "CalcMatrixColumnRange": [
+      "industries-common"
+    ],
+    "CalcProcStepRelationship": [
+      "industries-common"
+    ],
+    "CalculationMatrix": [
+      "industries-common"
+    ],
+    "CalculationMatrixActionLog": [
+      "industries-common"
+    ],
+    "CalculationMatrixColumn": [
+      "industries-common"
+    ],
+    "CalculationMatrixRow": [
+      "industries-common"
+    ],
+    "CalculationMatrixVersion": [
+      "industries-common"
+    ],
+    "CalculationProcedure": [
+      "industries-common"
+    ],
+    "CalculationProcedureStep": [
+      "industries-common"
+    ],
+    "CalculationProcedureVariable": [
+      "industries-common"
+    ],
+    "CalculationProcedureVersion": [
+      "industries-common"
+    ],
+    "Calendar": [
+      "misc"
+    ],
+    "CallCenter": [
+      "misc"
+    ],
+    "Campaign": [
+      "sales"
+    ],
+    "CampaignMember": [
+      "sales"
+    ],
+    "CardPaymentMethod": [
+      "revenue-billing"
+    ],
+    "Case": [
+      "service"
+    ],
+    "CaseComment": [
+      "misc"
+    ],
+    "CaseContactRole": [
+      "service"
+    ],
+    "CaseMilestone": [
+      "service"
+    ],
+    "CaseRelatedIssue": [
+      "service"
+    ],
+    "ChangeRequest": [
+      "core"
+    ],
+    "ChangeRequestRelatedIssue": [
+      "core"
+    ],
+    "ChangeRequestRelatedItem": [
+      "core"
+    ],
+    "ChatterActivity": [
+      "chatter-social"
+    ],
+    "CollaborationGroup": [
+      "chatter-social"
+    ],
+    "CollaborationGroupMember": [
+      "chatter-social"
+    ],
+    "CollaborationRoom": [
+      "misc"
+    ],
+    "CommSubscription": [
+      "core"
+    ],
+    "CommSubscriptionChannelType": [
+      "core"
+    ],
+    "CommSubscriptionConsent": [
+      "core"
+    ],
+    "CommSubscriptionTiming": [
+      "core"
+    ],
+    "Community": [
+      "misc"
+    ],
+    "ConnectedApplication": [
+      "misc"
+    ],
+    "ConsumptionRate": [
+      "sales"
+    ],
+    "ConsumptionSchedule": [
+      "sales"
+    ],
+    "Contact": [
+      "core"
+    ],
+    "ContactPointAddress": [
+      "core"
+    ],
+    "ContactPointConsent": [
+      "core"
+    ],
+    "ContactPointEmail": [
+      "core"
+    ],
+    "ContactPointPhone": [
+      "core"
+    ],
+    "ContactPointTypeConsent": [
+      "core"
+    ],
+    "ContactRequest": [
+      "sales",
+      "service"
+    ],
+    "ContentAsset": [
+      "misc"
+    ],
+    "ContentBody": [
+      "misc"
+    ],
+    "ContentDocument": [
+      "core"
+    ],
+    "ContentDocumentLink": [
+      "core"
+    ],
+    "ContentVersion": [
+      "core"
+    ],
+    "ContentWorkspace": [
+      "misc"
+    ],
+    "Contract": [
+      "contracts"
+    ],
+    "ContractContactRole": [
+      "contracts"
+    ],
+    "ContractLineItem": [
+      "contracts"
+    ],
+    "ContractLineOutcome": [
+      "revenue-billing"
+    ],
+    "ContractLineOutcomeData": [
+      "revenue-billing"
+    ],
+    "ConvEntryRelatedRecordCopy": [
+      "platform-admin"
+    ],
+    "Conversation": [
+      "misc"
+    ],
+    "ConversationApiLog": [
+      "platform-admin"
+    ],
+    "ConversationApiLogObjSum": [
+      "platform-admin"
+    ],
+    "ConversationEntry": [
+      "misc"
+    ],
+    "ConversationEntryCopy": [
+      "platform-admin"
+    ],
+    "ConversationParticipant": [
+      "misc"
+    ],
+    "CostBook": [
+      "revenue-billing"
+    ],
+    "CostBookEntry": [
+      "revenue-billing"
+    ],
+    "CredentialStuffingEventStore": [
+      "misc"
+    ],
+    "CreditMemo": [
+      "revenue-billing"
+    ],
+    "CreditMemoInvApplication": [
+      "revenue-billing"
+    ],
+    "CreditMemoLine": [
+      "revenue-billing"
+    ],
+    "Customer": [
+      "core"
+    ],
+    "DandBCompany": [
+      "data-storage"
+    ],
+    "Dashboard": [
+      "misc"
+    ],
+    "DashboardComponent": [
+      "misc"
+    ],
+    "DataMaskCustomValueLibrary": [
+      "platform-admin"
+    ],
+    "DataUseLegalBasis": [
+      "core"
+    ],
+    "DataUsePurpose": [
+      "core"
+    ],
+    "DecisionMatrixDefinition": [
+      "misc"
+    ],
+    "DecisionMatrixDefinitionVersion": [
+      "misc"
+    ],
+    "DecisionTable": [
+      "misc"
+    ],
+    "DecisionTblFileImportData": [
+      "industries-common"
+    ],
+    "DevopsActivityLog": [
+      "platform-admin"
+    ],
+    "DevopsEnvironment": [
+      "platform-admin"
+    ],
+    "DevopsRequestInfo": [
+      "platform-admin"
+    ],
+    "DigitalSignature": [
+      "core"
+    ],
+    "DigitalWallet": [
+      "revenue-billing"
+    ],
+    "DocumentChecklistItem": [
+      "core"
+    ],
+    "DuplicateJob": [
+      "misc"
+    ],
+    "DuplicateRecordItem": [
+      "core"
+    ],
+    "DuplicateRecordSet": [
+      "core"
+    ],
+    "DuplicateRule": [
+      "misc"
+    ],
+    "DynamicDataCapture": [
+      "industries-common",
+      "data-storage"
+    ],
+    "EmailMessage": [
+      "core"
+    ],
+    "EmailTemplate": [
+      "misc"
+    ],
+    "EmpUserProvisionProcessErr": [
+      "platform-admin"
+    ],
+    "EmpUserProvisioningProcess": [
+      "misc"
+    ],
+    "EngagementAttendee": [
+      "engagement-marketing"
+    ],
+    "EngagementChannelType": [
+      "field-service"
+    ],
+    "EngagementInteraction": [
+      "engagement-marketing"
+    ],
+    "EngagementInterface": [
+      "engagement-marketing"
+    ],
+    "EngagementTopic": [
+      "engagement-marketing"
+    ],
+    "EnhancedLetterhead": [
+      "misc"
+    ],
+    "Entitlement": [
+      "service"
+    ],
+    "EntitlementContact": [
+      "service"
+    ],
+    "EntityMilestone": [
+      "service"
+    ],
+    "Event": [
+      "core"
+    ],
+    "Expense": [
+      "field-service"
+    ],
+    "ExpenseReport": [
+      "field-service"
+    ],
+    "ExpenseReportEntry": [
+      "field-service"
+    ],
+    "ExpressionFilter": [
+      "industries-common"
+    ],
+    "ExpressionFilterCriteria": [
+      "industries-common"
+    ],
+    "ExpressionSet": [
+      "industries-common"
+    ],
+    "ExpressionSetDefinition": [
+      "misc"
+    ],
+    "ExpressionSetDefinitionVersion": [
+      "misc"
+    ],
+    "ExpressionSetVersion": [
+      "industries-common"
+    ],
+    "ExternalDataSource": [
+      "misc"
+    ],
+    "ExternalEventMapping": [
+      "engagement-marketing"
+    ],
+    "FSL__Scheduling_Policy__c": [
+      "misc"
+    ],
+    "FeedComment": [
+      "misc"
+    ],
+    "FeedItem": [
+      "chatter-social"
+    ],
+    "FieldPermissions": [
+      "core"
+    ],
+    "FinanceBalanceSnapshot": [
+      "revenue-billing"
+    ],
+    "FinanceTransaction": [
+      "revenue-billing"
+    ],
+    "FlowInterview": [
+      "misc"
+    ],
+    "FlowOrchestration": [
+      "flow-orchestration"
+    ],
+    "FlowOrchestrationInstance": [
+      "flow-orchestration"
+    ],
+    "FlowOrchestrationLog": [
+      "flow-orchestration"
+    ],
+    "FlowOrchestrationStageInstance": [
+      "flow-orchestration"
+    ],
+    "FlowOrchestrationStepInstance": [
+      "flow-orchestration"
+    ],
+    "FlowOrchestrationVersion": [
+      "flow-orchestration"
+    ],
+    "FlowOrchestrationWorkItem": [
+      "flow-orchestration"
+    ],
+    "Folder": [
+      "misc"
+    ],
+    "GeolocationBasedAction": [
+      "field-service"
+    ],
+    "Group": [
+      "core"
+    ],
+    "GroupMember": [
+      "core"
+    ],
+    "GuestUserAnomalyEventStore": [
+      "misc"
+    ],
+    "Holiday": [
+      "misc"
+    ],
+    "Idea": [
+      "core"
+    ],
+    "IdeaComment": [
+      "misc"
+    ],
+    "Image": [
+      "core"
+    ],
+    "Incident": [
+      "core"
+    ],
+    "IncidentRelatedItem": [
+      "core"
+    ],
+    "Individual": [
+      "core"
+    ],
+    "Invoice": [
+      "revenue-billing"
+    ],
+    "InvoiceLine": [
+      "revenue-billing"
+    ],
+    "JobProfile": [
+      "core"
+    ],
+    "JournalType": [
+      "industries-common"
+    ],
+    "Lead": [
+      "core"
+    ],
+    "LegalEntity": [
+      "core"
+    ],
+    "ListEmail": [
+      "misc"
+    ],
+    "Location": [
+      "field-service"
+    ],
+    "LocationGroup": [
+      "field-service"
+    ],
+    "LocationGroupAssignment": [
+      "field-service"
+    ],
+    "LoginAnomalyEventStore": [
+      "misc"
+    ],
+    "MLModel": [
+      "ai-einstein"
+    ],
+    "MLModelFactor": [
+      "ai-einstein"
+    ],
+    "MLModelFactorComponent": [
+      "ai-einstein"
+    ],
+    "MLPredictionDefinition": [
+      "misc"
+    ],
+    "MLRecommendationDefinition": [
+      "misc"
+    ],
+    "Macro": [
+      "core"
+    ],
+    "MacroInstruction": [
+      "core"
+    ],
+    "MacroUsage": [
+      "core"
+    ],
+    "MaintenanceAsset": [
+      "field-service"
+    ],
+    "MaintenancePlan": [
+      "field-service"
+    ],
+    "MaintenanceWorkRule": [
+      "field-service"
+    ],
+    "ManagedContentVariant": [
+      "misc"
+    ],
+    "MessagingChannel": [
+      "misc"
+    ],
+    "MessagingChannelUsage": [
+      "misc"
+    ],
+    "MessagingEndUser": [
+      "service"
+    ],
+    "MessagingSession": [
+      "service"
+    ],
+    "MilestoneType": [
+      "misc"
+    ],
+    "NamedCredential": [
+      "misc"
+    ],
+    "Note": [
+      "core"
+    ],
+    "ObjectPermissions": [
+      "core"
+    ],
+    "OmniComponentErrorLog": [
+      "omnistudio"
+    ],
+    "OmniDataPack": [
+      "omnistudio"
+    ],
+    "OmniDataTransform": [
+      "omnistudio"
+    ],
+    "OmniDataTransformItem": [
+      "omnistudio"
+    ],
+    "OmniESignatureTemplate": [
+      "omnistudio"
+    ],
+    "OmniGlobalAutoNumber": [
+      "omnistudio"
+    ],
+    "OmniProcess": [
+      "omnistudio"
+    ],
+    "OmniProcessCompilation": [
+      "omnistudio"
+    ],
+    "OmniProcessElement": [
+      "omnistudio"
+    ],
+    "OmniProcessTransientData": [
+      "omnistudio"
+    ],
+    "OmniScriptSavedSession": [
+      "omnistudio"
+    ],
+    "OmniUiCard": [
+      "omnistudio"
+    ],
+    "OperatingHours": [
+      "field-service"
+    ],
+    "OperatingHoursHoliday": [
+      "field-service"
+    ],
+    "Opportunity": [
+      "sales"
+    ],
+    "OpportunityCompetitor": [
+      "sales"
+    ],
+    "OpportunityContactRole": [
+      "sales"
+    ],
+    "OpportunityHistory": [
+      "misc"
+    ],
+    "OpportunityLineItem": [
+      "sales"
+    ],
+    "OpportunityRelatedDeleteLog": [
+      "sales"
+    ],
+    "Order": [
+      "commerce-order"
+    ],
+    "OrderItem": [
+      "commerce-order"
+    ],
+    "OrgDeleteRequest": [
+      "platform-admin"
+    ],
+    "OrgMetric": [
+      "misc"
+    ],
+    "OrgMetricScanSummary": [
+      "platform-admin"
+    ],
+    "Organization": [
+      "misc"
+    ],
+    "OtherComponentTask": [
+      "platform-admin"
+    ],
+    "OutgoingEmail": [
+      "misc"
+    ],
+    "PartnerRole": [
+      "core"
+    ],
+    "PartyConsent": [
+      "core"
+    ],
+    "Payment": [
+      "revenue-billing"
+    ],
+    "PaymentAuthAdjustment": [
+      "revenue-billing"
+    ],
+    "PaymentAuthorization": [
+      "revenue-billing"
+    ],
+    "PaymentGateway": [
+      "revenue-billing"
+    ],
+    "PaymentGatewayProvider": [
+      "misc"
+    ],
+    "PaymentGroup": [
+      "revenue-billing"
+    ],
+    "PaymentLineInvoice": [
+      "revenue-billing"
+    ],
+    "PaymentMethod": [
+      "revenue-billing"
+    ],
+    "Period": [
+      "misc"
+    ],
+    "PermissionSet": [
+      "core"
+    ],
+    "PermissionSetAssignment": [
+      "core"
+    ],
+    "PermissionSetGroup": [
+      "misc"
+    ],
+    "PermissionSetLicense": [
+      "misc"
+    ],
+    "Pricebook2": [
+      "sales"
+    ],
+    "PricebookEntry": [
+      "sales"
+    ],
+    "PrivacyJobSession": [
+      "core"
+    ],
+    "PrivacyPolicyDefinition": [
+      "misc"
+    ],
+    "PrivacyRTBFRequest": [
+      "core"
+    ],
+    "Problem": [
+      "core"
+    ],
+    "ProblemIncident": [
+      "core"
+    ],
+    "ProblemRelatedItem": [
+      "core"
+    ],
+    "ProcessException": [
+      "industries-common"
+    ],
+    "Product2": [
+      "sales"
+    ],
+    "ProductAvailabilityProjection": [
+      "field-service"
+    ],
+    "ProductConsumed": [
+      "field-service"
+    ],
+    "ProductConsumedState": [
+      "field-service"
+    ],
+    "ProductConsumptionSchedule": [
+      "sales"
+    ],
+    "ProductFulfillmentLocation": [
+      "service"
+    ],
+    "ProductItem": [
+      "field-service"
+    ],
+    "ProductItemTransaction": [
+      "field-service"
+    ],
+    "ProductRequest": [
+      "field-service"
+    ],
+    "ProductRequestLineItem": [
+      "field-service"
+    ],
+    "ProductRequired": [
+      "field-service"
+    ],
+    "ProductServiceCampaign": [
+      "service"
+    ],
+    "ProductServiceCampaignItem": [
+      "service"
+    ],
+    "ProductTransfer": [
+      "field-service"
+    ],
+    "ProductTransferState": [
+      "field-service"
+    ],
+    "ProductWarrantyTerm": [
+      "sales"
+    ],
+    "Profile": [
+      "core"
+    ],
+    "PromptAction": [
+      "ai-einstein"
+    ],
+    "PromptError": [
+      "ai-einstein"
+    ],
+    "PromptVersion": [
+      "misc"
+    ],
+    "QuickText": [
+      "core"
+    ],
+    "QuickTextUsage": [
+      "core"
+    ],
+    "Quote": [
+      "sales"
+    ],
+    "QuoteLineItem": [
+      "sales"
+    ],
+    "QuoteLineItemRelatedObject": [
+      "sales"
+    ],
+    "ReceivedDocument": [
+      "industries-common"
+    ],
+    "ReceivedDocumentType": [
+      "industries-common"
+    ],
+    "Recommendation": [
+      "core",
+      "ai-einstein"
+    ],
+    "RecordAction": [
+      "core"
+    ],
+    "RecordActnSelItemExtrc": [
+      "core"
+    ],
+    "RecordAlert": [
+      "core"
+    ],
+    "RecordAlertActionableTarget": [
+      "core"
+    ],
+    "RecordAlertCategory": [
+      "misc"
+    ],
+    "RecordType": [
+      "core"
+    ],
+    "RecordsetFilterCriteria": [
+      "platform-admin"
+    ],
+    "RecordsetFilterCriteriaRule": [
+      "platform-admin"
+    ],
+    "RecordsetFltrCritMonitor": [
+      "platform-admin"
+    ],
+    "RecurrenceSchedule": [
+      "platform-admin"
+    ],
+    "Refund": [
+      "revenue-billing"
+    ],
+    "RefundLinePayment": [
+      "revenue-billing"
+    ],
+    "Report": [
+      "misc"
+    ],
+    "ReportAnomalyEventStore": [
+      "ai-einstein"
+    ],
+    "ResourceAbsence": [
+      "field-service"
+    ],
+    "ResourcePreference": [
+      "field-service"
+    ],
+    "ReturnOrder": [
+      "service"
+    ],
+    "ReturnOrderLineItem": [
+      "service"
+    ],
+    "RevenueAsyncOperation": [
+      "revenue-billing"
+    ],
+    "RevenueTransactionErrorLog": [
+      "revenue-billing"
+    ],
+    "SOSDeployment": [
+      "misc"
+    ],
+    "SOSSession": [
+      "service"
+    ],
+    "SOSSessionActivity": [
+      "service"
+    ],
+    "SchedulingConstraint": [
+      "field-service"
+    ],
+    "SchedulingWorkspace": [
+      "field-service"
+    ],
+    "SchedulingWorkspaceTerritory": [
+      "field-service"
+    ],
+    "Scorecard": [
+      "industries-common"
+    ],
+    "ScorecardAssociation": [
+      "industries-common"
+    ],
+    "ScorecardMetric": [
+      "industries-common"
+    ],
+    "SecurityHealthCheckAlertRecipient": [
+      "platform-admin"
+    ],
+    "SecurityHealthCheckResult": [
+      "platform-admin"
+    ],
+    "Seller": [
+      "core"
+    ],
+    "SerializedProduct": [
+      "service"
+    ],
+    "SerializedProductTransaction": [
+      "service"
+    ],
+    "ServiceAppointment": [
+      "field-service"
+    ],
+    "ServiceAppointmentCapacityUsage": [
+      "field-service"
+    ],
+    "ServiceContract": [
+      "service"
+    ],
+    "ServiceCrew": [
+      "field-service"
+    ],
+    "ServiceCrewMember": [
+      "field-service"
+    ],
+    "ServiceReport": [
+      "field-service"
+    ],
+    "ServiceReportLayout": [
+      "misc"
+    ],
+    "ServiceResource": [
+      "field-service"
+    ],
+    "ServiceResourceCapacity": [
+      "field-service"
+    ],
+    "ServiceResourcePreference": [
+      "field-service"
+    ],
+    "ServiceResourceSkill": [
+      "field-service"
+    ],
+    "ServiceTerritory": [
+      "field-service"
+    ],
+    "ServiceTerritoryLocation": [
+      "field-service"
+    ],
+    "ServiceTerritoryMember": [
+      "field-service"
+    ],
+    "SessionHijackingEventStore": [
+      "misc"
+    ],
+    "SetupDataSynchronization": [
+      "platform-admin"
+    ],
+    "SfdcPartnerSbscrOffer": [
+      "platform-admin"
+    ],
+    "SfdcPartnerSbscrOfferItem": [
+      "platform-admin"
+    ],
+    "Shift": [
+      "field-service"
+    ],
+    "ShiftPattern": [
+      "field-service"
+    ],
+    "ShiftPatternEntry": [
+      "field-service"
+    ],
+    "ShiftTemplate": [
+      "field-service"
+    ],
+    "Shipment": [
+      "field-service"
+    ],
+    "ShipmentItem": [
+      "field-service"
+    ],
+    "SignatureTask": [
+      "field-service"
+    ],
+    "SignatureTaskLineItem": [
+      "field-service"
+    ],
+    "Site": [
+      "core"
+    ],
+    "Skill": [
+      "field-service"
+    ],
+    "SkillRequirement": [
+      "field-service"
+    ],
+    "SkillType": [
+      "misc"
+    ],
+    "SlaProcess": [
+      "misc"
+    ],
+    "Solution": [
+      "service"
+    ],
+    "StreamingChannel": [
+      "platform-admin"
+    ],
+    "Swarm": [
+      "service"
+    ],
+    "SwarmMember": [
+      "service"
+    ],
+    "TableauHostMapping": [
+      "ai-einstein"
+    ],
+    "Task": [
+      "core"
+    ],
+    "ThreatDetectionFeedback": [
+      "misc"
+    ],
+    "TimeSheet": [
+      "field-service"
+    ],
+    "TimeSheetEntry": [
+      "field-service"
+    ],
+    "TimeSlot": [
+      "field-service"
+    ],
+    "Topic": [
+      "core"
+    ],
+    "TopicAssignment": [
+      "core"
+    ],
+    "TransactionSecurityPolicy": [
+      "misc"
+    ],
+    "TravelMode": [
+      "field-service"
+    ],
+    "UnitOfMeasure": [
+      "industries-common"
+    ],
+    "UniversalAnomalyEventStore": [
+      "misc"
+    ],
+    "UnstructuredStorageSpace": [
+      "data-storage"
+    ],
+    "User": [
+      "core"
+    ],
+    "UserLicense": [
+      "misc"
+    ],
+    "UserLocalWebServerIdentity": [
+      "core"
+    ],
+    "UserPrioritizedRecord": [
+      "core"
+    ],
+    "UserProvAccount": [
+      "misc"
+    ],
+    "UserProvisioningConfig": [
+      "misc"
+    ],
+    "UserProvisioningRequest": [
+      "core"
+    ],
+    "UserRole": [
+      "core"
+    ],
+    "Visit": [
+      "field-service"
+    ],
+    "VisitedParty": [
+      "field-service"
+    ],
+    "Visitor": [
+      "field-service"
+    ],
+    "WarrantyTerm": [
+      "service"
+    ],
+    "WorkCapacityAvailability": [
+      "field-service"
+    ],
+    "WorkCapacityLimit": [
+      "field-service"
+    ],
+    "WorkCapacityUsage": [
+      "field-service"
+    ],
+    "WorkOrder": [
+      "field-service"
+    ],
+    "WorkOrderLineItem": [
+      "field-service"
+    ],
+    "WorkPlan": [
+      "field-service"
+    ],
+    "WorkPlanSelectionRule": [
+      "field-service"
+    ],
+    "WorkPlanTemplate": [
+      "field-service"
+    ],
+    "WorkPlanTemplateEntry": [
+      "field-service"
+    ],
+    "WorkStep": [
+      "field-service"
+    ],
+    "WorkStepTemplate": [
+      "field-service"
+    ],
+    "WorkType": [
+      "field-service"
+    ],
+    "WorkTypeGroup": [
+      "field-service"
+    ],
+    "WorkTypeGroupMember": [
+      "field-service"
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "sharinpix__Form_Response__c"
+    },
+    {
+      "apiName": "sharinpix__Question_Type__c"
+    },
+    {
+      "apiName": "sharinpix__Order__c"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Answer",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "sharinpix__Form_Response__c"
+            },
+            {
+              "apiName": "sharinpix__Element_Api_Name__c"
+            },
+            {
+              "apiName": "sharinpix__Question_Type__c"
+            },
+            {
+              "apiName": "sharinpix__Order__c"
+            },
+            {
+              "apiName": "sharinpix__Media_Url__c"
+            }
+          ]
+        },
+        {
+          "heading": "Question & Value",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "sharinpix__Question__c"
+            },
+            {
+              "apiName": "sharinpix__Value__c"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

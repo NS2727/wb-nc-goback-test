@@ -1,0 +1,119 @@
+{
+  "_comment": "Pass 3 — Product Transfer record page mirroring the prod standard layout (screenshots): Related + Details tabs; Details = Information (2-col) / Description / System Information; Related = Product Item Transactions (the paired +/- ledger rows for this transfer). Product Request / Shipment / Return Order fields intentionally omitted (those objects are not modeled).",
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Product2Id"
+    },
+    {
+      "apiName": "QuantitySent"
+    },
+    {
+      "apiName": "IsReceived"
+    },
+    {
+      "apiName": "QuantityReceived"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "related",
+      "label": "Related",
+      "relatedLists": [
+        {
+          "_comment": "Both ledger rows for this transfer (PIT.RelatedRecordId = this Product Transfer's Id): the -qty source row and the +qty destination row.",
+          "object": "ProductItemTransaction",
+          "relationship": "RelatedRecordId",
+          "label": "Product Item Transactions",
+          "fields": [
+            "Name",
+            "RelatedRecordId",
+            "TransactionType",
+            "QuantityChange"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "emptyMessage": "No transactions for this transfer."
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "_comment": "2-col, ordered so the row-major grid mirrors prod: left = Product Name / Quantity Sent / Source Product Item / Received / Quantity Received; right = Quantity Unit Of Measure / Destination Location / Received by / Source Location.",
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Product2Id"
+            },
+            {
+              "apiName": "QuantityUnitOfMeasure"
+            },
+            {
+              "apiName": "QuantitySent"
+            },
+            {
+              "apiName": "DestinationLocationId"
+            },
+            {
+              "apiName": "SourceProductItemId"
+            },
+            {
+              "apiName": "ReceivedById"
+            },
+            {
+              "apiName": "IsReceived"
+            },
+            {
+              "apiName": "SourceLocationId"
+            },
+            {
+              "apiName": "QuantityReceived"
+            }
+          ]
+        },
+        {
+          "heading": "Description",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

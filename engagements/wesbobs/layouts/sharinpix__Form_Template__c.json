@@ -1,0 +1,140 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "sharinpix__Scoped_Object__c"
+    },
+    {
+      "apiName": "sharinpix__Element_Count__c"
+    },
+    {
+      "apiName": "sharinpix__Active__c"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Form Template",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "sharinpix__Scoped_Object__c"
+            },
+            {
+              "apiName": "sharinpix__Active__c"
+            },
+            {
+              "apiName": "sharinpix__Element_Count__c",
+              "readOnly": true
+            },
+            {
+              "apiName": "sharinpix__Pdf_Template_Url__c"
+            },
+            {
+              "apiName": "OwnerId"
+            }
+          ]
+        },
+        {
+          "heading": "Description",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "sharinpix__Description__c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "relatedLists": [
+        {
+          "object": "sharinpix__Form_Element__c",
+          "relationship": "sharinpix__Form_Template__c",
+          "label": "Form Elements",
+          "fields": [
+            "sharinpix__Order__c",
+            "Name",
+            "sharinpix__Element_Type__c",
+            "sharinpix__Question_Type__c",
+            "sharinpix__Action_Type__c",
+            "sharinpix__Required__c"
+          ],
+          "orderBy": [
+            {
+              "field": "sharinpix__Order__c",
+              "direction": "asc"
+            }
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "emptyMessage": "No elements on this template yet."
+        },
+        {
+          "object": "sharinpix__Form_Response__c",
+          "relationship": "sharinpix__Form_Template__c",
+          "label": "Form Responses",
+          "fields": [
+            "Name",
+            "sharinpix__Parent_Type__c",
+            "sharinpix__Submitted_Date__c",
+            "sharinpix__Answer_Count__c"
+          ],
+          "orderBy": [
+            {
+              "field": "sharinpix__Submitted_Date__c",
+              "direction": "desc"
+            }
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "emptyMessage": "No responses yet."
+        },
+        {
+          "object": "sharinpix__Form_In_Progress__c",
+          "relationship": "sharinpix__Form_Template__c",
+          "label": "Forms In Progress",
+          "fields": [
+            "Name",
+            "sharinpix__Parent_Type__c",
+            "sharinpix__Status__c"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "emptyMessage": "No drafts."
+        }
+      ]
+    }
+  ]
+}

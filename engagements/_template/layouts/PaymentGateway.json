@@ -1,0 +1,53 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `PaymentGateway-Payment Gateway Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Payment Gateway",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "PaymentGatewayName"
+            },
+            {
+              "apiName": "PaymentGatewayProviderId"
+            },
+            {
+              "apiName": "MerchantCredentialId"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "ExternalReference"
+            },
+            {
+              "apiName": "Comments"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

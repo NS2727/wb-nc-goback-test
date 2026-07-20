@@ -1,0 +1,995 @@
+{
+  "_comment": "Single layout, branch by RecordType via section.recordTypes (T8.E). NC sections (Plan & Site Details, Permits, Job Packet) and the Cover Sheet tab gate to NC_Production / NC_Custom. Non-NC RTs (Service / Retail / Commercial / Solar / Solutions) see only the universal sections + Asset visibility per Bobby.",
+  "recordType": "Default",
+  "path": {
+    "field": "Status",
+    "excludeValues": [
+      "Canceled",
+      "Cannot Complete",
+      "On Hold"
+    ]
+  },
+  "highlights": [
+    {
+      "apiName": "AccountId"
+    },
+    {
+      "apiName": "Status"
+    },
+    {
+      "apiName": "StartDate"
+    },
+    {
+      "apiName": "Priority"
+    },
+    {
+      "apiName": "GrandTotal"
+    },
+    {
+      "apiName": "Project__c"
+    },
+    {
+      "apiName": "Brand__c"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "New Appointment",
+      "variant": "primary",
+      "handler": "customAction",
+      "name": "scheduleAppointmentFromWO"
+    },
+    {
+      "_comment": "T2-3: New Permit moved to a header action (Matt/Bobby 2026-06-23, ported from Retail). The Permit related list's own New button is removed (showNew:false); this header flow is the WO-context create path. [Jun-29] Surfaced as a primary header action next to New Appointment (no longer buried in the overflow) per Matt's QA.",
+      "label": "New Permit",
+      "handler": "customAction",
+      "name": "newPermit",
+      "overflow": false,
+      "_goback_comment": "RETAINED on the go-back per the 2026-07-17 process meeting (Bobby): reinspection / permit documentation may be required when equipment is replaced, so permits stay available on chargeable go-backs."
+    },
+    {
+      "_comment": "C17/SQ-7: Form Titan Document Generation. NOT gated behind billing checkboxes. Hidden on NC record types (RecordTypeId in NC_Production 012000000000015 / NC_Custom 012000000000016) per Hannah (Pass 3) — same conditional idiom as the Opportunity headerActions. Templates = config, not schema (DEF-12). Generates invoice stubs pushed to Generated Surfaces (C13). [C17/Q29]",
+      "label": "Form Titan",
+      "handler": "customAction",
+      "name": "formTitan",
+      "showIfNot": "Department__c == 'New Construction'"
+    },
+    {
+      "_comment": "T8.L Item G — Change Order desktop flow. Hidden on NC record types (Pass 3) — Change Orders don't apply to New Construction; mirrors the Opportunity-side NC exclusion.",
+      "label": "Change Order",
+      "handler": "customAction",
+      "name": "changeOrder",
+      "showIfNot": "Department__c == 'New Construction'"
+    },
+    {
+      "_comment": "Printable View — Cover Sheet only. Overflow (▾ More) action; opens a print-only document in a new tab via the printableCoverSheet custom action (app.jsx). Renders the coverSheet tab's sections + related lists in Salesforce printable-view styling.",
+      "_goback_comment": "Hidden on the NC_Chargeable_GoBack record type (012000000000017). The Cover Sheet tab is dropped on go-backs, so the printable cover sheet (which would otherwise emit the NC install Phases / completion machinery) has nothing appropriate to render on a go-back. Same RT gate idiom as the coverSheet tab showIf and the Create Go-Back action.",
+      "label": "Printable View",
+      "handler": "customAction",
+      "name": "printableCoverSheet",
+      "overflow": true,
+      "showIfNot": "RecordTypeId == '012000000000017'"
+    },
+    {
+      "_comment": "WI4 — spawn a chargeable go-back WO (+ linked SA) from an install WO. Shown on New Construction install WOs; hidden on the go-back RT itself so you cannot create a go-back-of-a-go-back. Opens CreateGoBackWorkOrder via app.jsx customActions.createGoBackWorkOrder.",
+      "label": "Create Go-Back Work Order",
+      "handler": "customAction",
+      "name": "createGoBackWorkOrder",
+      "showIf": "Department__c == 'New Construction'",
+      "showIfNot": "RecordTypeId == '012000000000017'"
+    },
+    {
+      "_comment": "WI6 — go-back preliminary invoice (Bob's letterhead, builder = Account, jobsite address as invoice number). Gated to the NC_Chargeable_GoBack record type via raw RecordTypeId — header actions do not honor recordTypes arrays. Separate from the retail formTitan action (intentionally hidden on New Construction). Opens FormTitanModal in mode goBackInvoice.",
+      "label": "Generate Invoice",
+      "handler": "customAction",
+      "name": "goBackInvoice",
+      "showIf": "RecordTypeId == '012000000000017'"
+    },
+    {
+      "_comment": "WI7 — compose + log an EmailMessage (builder approval request / PO follow-up) from the go-back WO. Gated to the go-back record type. Opens EmailComposer via app.jsx customActions.sendEmail -> window.__POC__.openEmailComposer.",
+      "label": "Send Email",
+      "handler": "customAction",
+      "name": "sendEmail",
+      "showIf": "RecordTypeId == '012000000000017'"
+    },
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "customComponents": [
+    {
+      "slot": "aboveTabs",
+      "name": "WorkOrderAddressBanner",
+      "salesforceEquivalent": "LWC"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "blocks": [
+        {
+          "type": "section",
+          "_comment": "T8.I.K — renamed Work Order Information → Information. Removed MilestoneStatus per Bobby (no entitlements/milestones in scope).",
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "WorkOrderNumber"
+            },
+            {
+              "apiName": "ServiceTerritoryId"
+            },
+            {
+              "apiName": "Job_Number__c"
+            },
+            {
+              "apiName": "Priority"
+            },
+            {
+              "apiName": "AccountId"
+            },
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "Opportunity_Id__c"
+            },
+            {
+              "apiName": "Department__c"
+            },
+            {
+              "apiName": "Opportunity_Floor_Plan__c"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "Work_Order_Floor_Plan__c"
+            },
+            {
+              "apiName": "SharePoint_URL__c"
+            },
+            {
+              "_comment": "T-retail Item 2 — design-team confirmation that the latest job-specific plan is in the SharePoint folder. NC-only (field-level gate matches the other NC fields' idiom on this layout; the engine's 'in (RT ids)' form is unsupported — see Pass-3 note). Informational; never blocks scheduling. Drives the rough_in_plans_pending list view.",
+              "apiName": "Plans_Updated__c",
+              "showIf": "Department__c == 'New Construction'"
+            },
+            {
+              "apiName": "Project__c"
+            },
+            {
+              "apiName": "Rough_In_Requested_Date__c"
+            },
+            {
+              "apiName": "ContactId"
+            },
+            {
+              "apiName": "Trim_Requested_Date__c"
+            },
+            {
+              "apiName": "Brand__c"
+            },
+            {
+              "apiName": "Job_Packet_Complete__c"
+            },
+            {
+              "apiName": "Jurisdiction__c"
+            },
+            {
+              "apiName": "Materials_Staged__c"
+            },
+            {
+              "apiName": "Job_Type__c"
+            },
+            {
+              "apiName": "Site_Ready__c"
+            },
+            {
+              "apiName": "Job_Subtype__c"
+            },
+            {
+              "blank": true
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "C8/Q15: Asset hidden for NC WOs (created automatically on WO close via C18 automation). Shown for non-NC RTs where the tech is servicing an existing installed Asset. Pass 3: switched the unsupported 'not in' showIf (which hid the section everywhere) to the engine-supported excludeRecordTypes key.",
+          "heading": "Asset",
+          "columns": 2,
+          "showIf": "Department__c != 'New Construction'",
+          "fields": [
+            {
+              "apiName": "AssetId"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "T8.I.K — Schedule renamed Start and End Date. Duration hidden per Bobby (it's auto-derived from SAs).",
+          "heading": "Start and End Date",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "StartDate"
+            },
+            {
+              "apiName": "EndDate"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "C8/Q16: Working and Travel time rollups populated by fra-stamp-durations automation. Total Working = sum of all Work rows; Total Travel = average of Travel rows (de-duplicated crew travel per Q16).",
+          "heading": "Working / Travel Time",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Total_Working_Time__c"
+            },
+            {
+              "apiName": "Total_Travel_Time__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "T8.I.K — renamed Subject & Description → Description.",
+          "heading": "Description",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Subject"
+            },
+            {
+              "apiName": "Description"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "T8.I.K — renamed Service Address → Address. Moved up to be directly under Description. PC-8: WO is the controlling record for address + geolocation; editing Latitude/Longitude here propagates one-way to the SA(s) + lot Account via address-cascade.jsx.",
+          "heading": "Address",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Address"
+            },
+            {
+              "blank": true
+            },
+            {
+              "apiName": "Latitude"
+            },
+            {
+              "apiName": "Longitude"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "Financial counters trimmed per Bobby (T8.E) — LineItemCount and ServiceAppointmentCount were noisy rollups duplicating the Related tab. Keep GrandTotal + Discount visible because pricing is what the user is here to see.",
+          "_goback_comment": "WI5 — hidden on the go-back RT. A go-back's pricing lives in the dedicated Chargeable Go-Back section (Subtotal / Tax / Grand Total); the retail Deposit/Paid/Tax-Rate counters here are blank and redundant on a go-back.",
+          "excludeRecordTypes": ["NC_Chargeable_GoBack"],
+          "heading": "Financials",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Deposit_Amount__c"
+            },
+            {
+              "apiName": "Payment_Status__c"
+            },
+            {
+              "apiName": "Discount"
+            },
+            {
+              "apiName": "Paid_Amount__c"
+            },
+            {
+              "apiName": "Tax_Rate__c"
+            },
+            {
+              "apiName": "GrandTotal"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "C8/Q15: NC-only billing fields. % + formula-amount fields hidden when Department__c != 'New Construction' (approximated by NC RecordType gate). No Tax field (deferred Q14/DEF-3).",
+          "heading": "NC Billing",
+          "columns": 2,
+          "showIf": "Department__c == 'New Construction'",
+          "excludeRecordTypes": ["NC_Chargeable_GoBack"],
+          "fields": [
+            {
+              "apiName": "Total_Project_Amount__c"
+            },
+            {
+              "blank": true
+            },
+            {
+              "apiName": "Rough_In_Billing_Pct__c"
+            },
+            {
+              "apiName": "Rough_In_Billing_Amount__c",
+              "readOnly": true
+            },
+            {
+              "apiName": "Trim_Billing_Pct__c"
+            },
+            {
+              "apiName": "Trim_Billing_Amount__c",
+              "readOnly": true
+            },
+            {
+              "apiName": "Retention_Billing_Pct__c"
+            },
+            {
+              "apiName": "Retention_Billing_Amount__c",
+              "readOnly": true
+            },
+            {
+              "apiName": "Rough_In_Billing__c"
+            },
+            {
+              "apiName": "Final_Inspection_Passed__c"
+            },
+            {
+              "apiName": "Trim_Billing__c"
+            },
+            {
+              "blank": true
+            },
+            {
+              "apiName": "Retention_Billing__c"
+            },
+            {
+              "blank": true
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "Pass 3 — Appointments Needed flags stamped by Create Work Orders (C7 SpawnWorkOrdersModal run-wide checkboxes). NC-only; dispatcher reference for which phase appointments still need scheduling.",
+          "heading": "Appointments Needed",
+          "columns": 2,
+          "showIf": "Department__c == 'New Construction'",
+          "excludeRecordTypes": ["NC_Chargeable_GoBack"],
+          "fields": [
+            {
+              "apiName": "Appt_Layout_Needed__c"
+            },
+            {
+              "apiName": "Appt_RoughIn_Needed__c"
+            },
+            {
+              "apiName": "Appt_PVC_Lineset_Needed__c"
+            },
+            {
+              "apiName": "Appt_Gas_Pipe_Needed__c"
+            },
+            {
+              "apiName": "Appt_Low_Volt_Needed__c"
+            },
+            {
+              "apiName": "Appt_Trim_Needed__c"
+            },
+            {
+              "apiName": "Appt_Calibration_Needed__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "NC-only — gates to NC_Production / NC_Custom (T8.E). Production WOs link a Floor Plan + Opportunity Floor Plan; Custom WOs roll up under a Project.",
+          "heading": "QC",
+          "columns": 2,
+          "showIf": "Department__c == 'New Construction'",
+          "excludeRecordTypes": ["NC_Chargeable_GoBack"],
+          "fields": [
+            {
+              "apiName": "Rough_In_QC__c"
+            },
+            {
+              "apiName": "Line_Set_PVC_QC__c"
+            },
+            {
+              "apiName": "Gas_Pipe_QC__c"
+            },
+            {
+              "apiName": "Low_Volt_QC__c"
+            },
+            {
+              "apiName": "Trim_QC__c"
+            },
+            {
+              "apiName": "Calibration_QC__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "Notes",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Notes__c"
+            },
+            {
+              "apiName": "Crew_Notes__c"
+            },
+            {
+              "_goback_comment": "Hidden on the go-back record type only (RecordTypeId 012000000000017): the Chargeable Go-Back section already surfaces Technician Notes on go-backs, so this universal-Notes copy would render it twice on the same Details tab. Every other WO type keeps it here.",
+              "apiName": "Technician_Notes__c",
+              "showIf": "RecordTypeId != '012000000000017'"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "T8.L Item L + F — Change Order. Change_Order_Needed__c is set by the mobile request flow (Item F). Change_Order_Info__c holds the tech's free-text description. Both read-only on layout — driven by automation. T8.M Item G dropped Change_Order_Justification__c (back-office reporting field per Hannah; still in schema, can re-surface if W/B asks). Pass 3: hidden on NC record types — Change Orders don't apply to New Construction.",
+          "heading": "Change Order",
+          "columns": 2,
+          "showIf": "Department__c != 'New Construction'",
+          "fields": [
+            {
+              "apiName": "Change_Order_Needed__c",
+              "readOnly": true
+            },
+            {
+              "apiName": "Change_Order_Info__c",
+              "readOnly": true
+            },
+            {
+              "apiName": "Change_Order_Justification__c"
+            },
+            {
+              "blank": true
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "WI5 — lean go-back section. Shown ONLY on the NC_Chargeable_GoBack record type (sections honor the recordTypes allowlist). Builder approval + PO metadata, the pricing rollup (read-only, stamped by GoBack_Pricing_Rollup), consumable materials, and technician notes.",
+          "_mobileHide_comment": "The three money fields drop on the Field Service Mobile shell (all users) so the field tech never sees pricing, mirroring the Line Items related-list mobileHideFields. The office keeps full pricing on desktop; the price still rolls into the totals behind the scenes.",
+          "heading": "Chargeable Go-Back",
+          "columns": 2,
+          "recordTypes": ["NC_Chargeable_GoBack"],
+          "mobileHideFields": ["Subtotal", "GoBack_Tax__c", "GrandTotal"],
+          "fields": [
+            { "apiName": "Parent_Work_Order__c", "readOnly": true },
+            { "apiName": "PO_Number__c" },
+            { "apiName": "Approved__c" },
+            { "apiName": "Approved_By__c" },
+            { "apiName": "Builder_Approver__c" },
+            { "apiName": "Approval_Date__c", "readOnly": true },
+            { "apiName": "Additional_Billing__c" },
+            { "apiName": "No_Charge__c" },
+            { "apiName": "Subtotal", "readOnly": true },
+            { "apiName": "GoBack_Tax__c", "readOnly": true },
+            { "apiName": "GrandTotal", "readOnly": true },
+            { "apiName": "Consumable_Materials__c" },
+            { "apiName": "Technician_Notes__c" },
+            { "apiName": "CreatedById", "readOnly": true },
+            { "apiName": "CreatedDate", "readOnly": true }
+          ]
+        }
+      ]
+    },
+    {
+      "_comment": "SharinPix Form Launcher restored to the desktop Forms tab. Which templates appear is driven per object by sharinpix__Form_Template__c.sharinpix__Scoped_Object__c (blank = all objects).",
+      "id": "forms",
+      "label": "Forms",
+      "blocks": [
+        {
+          "type": "component",
+          "component": "SharinPixFormLauncher",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "blocks": [
+        {
+          "type": "relatedList",
+          "_comment": "T8.I.M — dropped the related-list New Appointment button per Bobby. Single entry point is the header action.",
+          "object": "ServiceAppointment",
+          "relationship": "WorkOrderId",
+          "label": "Service Appointments",
+          "fields": [
+            "AppointmentNumber",
+            "Subject",
+            "Status",
+            "SchedStartTime",
+            "Duration",
+            "OwnerId",
+            "WorkTypeId"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "orderBy": [
+            {
+              "field": "SchedStartTime",
+              "direction": "asc"
+            }
+          ],
+          "emptyMessage": "No service appointments scheduled yet."
+        },
+        {
+          "type": "relatedList",
+          "_comment": "Pass 3 (Hannah): Assets created from installed WOLIs on WO close (WO_Assets_On_Close automation) surface here via the hidden WorkOrder_Id__c lookup.",
+          "object": "Asset",
+          "relationship": "WorkOrder_Id__c",
+          "label": "Assets (Installed Equipment)",
+          "fields": [
+            "Name",
+            "Product2Id",
+            "Status",
+            "InstallDate",
+            "SerialNumber"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "emptyMessage": "No assets yet — created when the Work Order is completed."
+        },
+        {
+          "type": "relatedList",
+          "_comment": "§2.4 — Permit__c records for this Work Order. One WO can carry many permits (Mechanical, Gas, Low Volt, Electrical, Plumbing). Inspection result captured on each Permit (OQ-22).",
+          "_goback_comment": "RETAINED on the go-back per the 2026-07-17 process meeting (Bobby): reinspection may be required when equipment is replaced.",
+          "object": "Permit__c",
+          "relationship": "Work_Order__c",
+          "label": "Permits",
+          "fields": [
+            "Name",
+            "Account__c",
+            "Permit_Type__c",
+            "Jurisdiction__c",
+            "Status__c",
+            "Permit_Number__c",
+            "Wait_Time_Days__c"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "orderBy": [
+            {
+              "field": "Permit_Type__c",
+              "direction": "asc"
+            }
+          ],
+          "emptyMessage": "No permits on this work order yet.",
+          "showNew": false,
+          "_newComment": "T2-3: New button removed from the related list (ported from Retail) — use the WO header 'New Permit' flow action instead.",
+          "newActionLabel": "New Permit",
+          "newHandler": "customAction",
+          "newActionName": "newPermit",
+          "_newRoute_comment": "Pass 3 — also pre-fills Permit__c.Account__c from the WO's lot account ({AccountId} substitutes any field on the parent record via resolveRoute). The Permit_Passed_Tasks automation backfills Account__c afterInsert as a safety net for permits created through other paths.",
+          "newRoute": "#/n/Permit__c?Work_Order__c={Id}&Account__c={AccountId}&Jurisdiction__c={Jurisdiction__c}",
+          "columns": [
+            "Name",
+            "Permit_Type__c"
+          ]
+        },
+        {
+          "type": "relatedList",
+          "object": "WorkOrderLineItem",
+          "relationship": "WorkOrderId",
+          "label": "Line Items",
+          "_mobileHideFields_comment": "Hide $ columns on the Field Service Mobile shell (all users) — the footer Subtotal (sum of TotalPrice) drops automatically. Desktop still shows pricing.",
+          "mobileHideFields": ["UnitPrice", "TotalPrice"],
+          "fields": [
+            "LineItemNumber",
+            "Subject",
+            "Status",
+            "Quantity",
+            "UnitPrice",
+            "TotalPrice",
+            "Is_Asset__c",
+            "Asset__c"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            },
+            {
+              "label": "Edit",
+              "handler": "edit"
+            }
+          ],
+          "footer": [
+            {
+              "kind": "sum",
+              "field": "TotalPrice",
+              "label": "Subtotal"
+            }
+          ],
+          "emptyMessage": "No line items on this work order.",
+          "showNew": true,
+          "newActionLabel": "New",
+          "newHandler": "customAction",
+          "newActionName": "newWorkOrderLineItem"
+        },
+        {
+          "type": "relatedList",
+          "_comment": "Pass 3 (Hannah): completed SharinPix forms surface on the Work Order, not just the appointment. Form Responses carry sharinpix__Work_Order__c (set on submit even when launched from an SA).",
+          "object": "sharinpix__Form_Response__c",
+          "relationship": "sharinpix__Work_Order__c",
+          "label": "Form Responses",
+          "fields": [
+            "Name",
+            "sharinpix__Form_Template__c",
+            "sharinpix__Submitted_Date__c",
+            "sharinpix__Submitted_By__c"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "emptyMessage": "No completed SharinPix forms yet."
+        },
+        {
+          "type": "relatedList",
+          "_comment": "T8.L Item G + T8.N Item G — Opportunities spawned FROM this WO via either the desktop Change Order flow OR the FS Mobile App Create Quote action. Lookup is Opportunity.Work_Order__c. Surfaces both lineages: Change Order Opps (revisions to the original sale) and Field-Service Mobile Quote Opps (on-site upsells captured by the tech). Distinct from WorkOrder.Opportunity__c, which holds the ORIGINAL selling Opportunity that spawned this WO and is shown in the WO highlights / details section instead.",
+          "object": "Opportunity",
+          "relationship": "Work_Order__c",
+          "label": "Related Opportunities",
+          "fields": [
+            "Name",
+            "Type",
+            "RecordTypeId",
+            "StageName",
+            "Amount",
+            "CloseDate",
+            "OwnerId"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "orderBy": [
+            {
+              "field": "CloseDate",
+              "direction": "desc"
+            }
+          ],
+          "emptyMessage": "No related Opportunities yet. Change Orders and field-tech upsells will appear here.",
+          "showIf": "Department__c != 'New Construction'"
+        },
+        {
+          "type": "relatedList",
+          "_comment": "T8.L Item H + J — Products Consumed. System-generated when WOLIs flip to Completed via the inventory consumption automation.",
+          "object": "ProductConsumed",
+          "relationship": "WorkOrderId",
+          "label": "Products Consumed",
+          "fields": [
+            "Name",
+            "WorkOrderLineItemId",
+            "Product2Id",
+            "ProductItemId",
+            "QuantityConsumed",
+            "CreatedDate"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "orderBy": [
+            {
+              "field": "CreatedDate",
+              "direction": "desc"
+            }
+          ],
+          "emptyMessage": "No products consumed on this work order yet."
+        },
+        {
+          "type": "relatedList",
+          "object": "Task",
+          "relationship": "WhatId",
+          "label": "Open Activities",
+          "fields": [
+            "Subject",
+            "Status",
+            "Priority",
+            "ActivityDate"
+          ],
+          "where": "Status != 'Completed'"
+        },
+        {
+          "type": "relatedList",
+          "_comment": "Files via ContentDocumentLink — added per Bobby (T8.E). Mirrors the Case Files pattern: child rows are CDLs whose LinkedEntityId points at this WO. Surfaces job photos, signed packets, and inspection PDFs.",
+          "object": "ContentDocumentLink",
+          "relationship": "LinkedEntityId",
+          "label": "Files",
+          "fields": [
+            "ContentDocumentId",
+            "ShareType",
+            "Visibility"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "emptyMessage": "No files attached to this work order."
+        }
+      ]
+    },
+    {
+      "_comment": "Cover Sheet — visible on every WO regardless of RT. Sections inside gate per-RT: Lot/Floor Plan/Plan Specs/Phases hide on non-NC types per Bobby (T8.I.L). Address split out into its own section on every layout.",
+      "_goback_comment": "Hidden ONLY on the NC_Chargeable_GoBack record type per the 2026-07-17 process meeting (Bobby: hide cover sheets on go-backs). Every other WO type keeps the Cover Sheet unchanged — NC install WOs depend on it.",
+      "id": "coverSheet",
+      "label": "Cover Sheet",
+      "showIf": "RecordTypeId != '012000000000017'",
+      "blocks": [
+        {
+          "type": "section",
+          "_comment": "T8.I.L — universal Job Identity. Lot Number + Floor Plan + Plan Specs moved to NC-only sections below.",
+          "heading": "Job Identity",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "AccountId"
+            },
+            {
+              "apiName": "Jurisdiction__c"
+            },
+            {
+              "apiName": "WorkOrderNumber"
+            },
+            {
+              "apiName": "Subject"
+            },
+            {
+              "apiName": "Project__c"
+            },
+            {
+              "apiName": "County__c"
+            },
+            {
+              "apiName": "Job_Number__c"
+            },
+            {
+              "apiName": "Opportunity_Floor_Plan__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "T8.I.L — Address split out into its own dedicated section on the Cover Sheet.",
+          "heading": "Address",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Lot_Number__c"
+            },
+            {
+              "apiName": "Square_Footage__c"
+            },
+            {
+              "apiName": "Address"
+            },
+            {
+              "_comment": "[Jun-29] geolocation shown in the cover-sheet Address block for geo-located lots (copied from the lot Account onto the WO at Create-Work-Orders).",
+              "apiName": "Geolocation__c"
+            },
+            {
+              "apiName": "Subdivision__c"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "T8.I.L — Phases hidden on non-NC RTs. Phase tracking is a builder-side construct.",
+          "heading": "Phases",
+          "columns": 2,
+          "showIf": "Department__c == 'New Construction'",
+          "excludeRecordTypes": ["NC_Chargeable_GoBack"],
+          "fields": [
+            {
+              "apiName": "Layout_Completed_On__c"
+            },
+            {
+              "apiName": "Layout_Completed_By__c"
+            },
+            {
+              "apiName": "Installation_Completed_On__c"
+            },
+            {
+              "apiName": "Installation_Completed_By__c"
+            },
+            {
+              "apiName": "Gas_Piping_Completed_On__c"
+            },
+            {
+              "apiName": "Gas_Piping_Completed_By__c"
+            },
+            {
+              "apiName": "PVC_Completed_On__c"
+            },
+            {
+              "apiName": "PVC_Completed_By__c"
+            },
+            {
+              "apiName": "Low_Volt_Completed_On__c"
+            },
+            {
+              "apiName": "Low_Volt_Completed_By__c"
+            },
+            {
+              "apiName": "Trim_Completed_On__c"
+            },
+            {
+              "apiName": "Trim_Completed_By__c"
+            },
+            {
+              "apiName": "HWT_Completed_On__c"
+            },
+            {
+              "apiName": "HWT_Completed_By__c"
+            },
+            {
+              "apiName": "Fire_Off_Completed_On__c"
+            },
+            {
+              "apiName": "Fire_Off_Completed_By__c"
+            },
+            {
+              "apiName": "Start_Up_Completed_On__c"
+            },
+            {
+              "apiName": "Start_Up_Completed_By__c"
+            }
+          ]
+        },
+        {
+          "type": "relatedList",
+          "object": "WorkOrderLineItem",
+          "relationship": "WorkOrderId",
+          "label": "Work Order Line Items",
+          "_mobileHideFields_comment": "Hide $ columns on the Field Service Mobile shell (all users) — the footer Subtotal (sum of TotalPrice) drops automatically. Desktop still shows pricing.",
+          "mobileHideFields": ["UnitPrice", "TotalPrice"],
+          "fields": [
+            "LineItemNumber",
+            "Subject",
+            "Status",
+            "In_Stock__c",
+            "Quantity",
+            "UnitPrice",
+            "TotalPrice",
+            "Is_Asset__c"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            },
+            {
+              "label": "Edit",
+              "handler": "edit"
+            }
+          ],
+          "footer": [
+            {
+              "kind": "sum",
+              "field": "TotalPrice",
+              "label": "Subtotal"
+            }
+          ],
+          "emptyMessage": "No line items on this work order."
+        },
+        {
+          "type": "section",
+          "heading": "System & Project Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Project_Options_Text__c"
+            },
+            {
+              "apiName": "System_Options_Text__c"
+            }
+          ]
+        },
+        {
+          "type": "relatedList",
+          "_goback_comment": "WI5 — hidden on the go-back record type (coverSheet Permit summary). Related lists honor showIf/where only.",
+          "showIf": "RecordTypeId != '012000000000017'",
+          "object": "Permit__c",
+          "fields": [
+            "Permit_Number__c",
+            "Permit_Type__c",
+            "Status__c"
+          ],
+          "relationship": "Work_Order__c"
+        },
+        {
+          "type": "section",
+          "heading": "Notes",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Notes__c"
+            },
+            {
+              "apiName": "Crew_Notes__c"
+            },
+            {
+              "apiName": "Technician_Notes__c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_comment": "Jun-12 review (Bobby): dedicated Permits tab — the Permit related list surfaced as its own tab for quick access (same list as the Related tab).",
+      "id": "permits",
+      "label": "Permits",
+      "_goback_comment": "RETAINED on the go-back per the 2026-07-17 process meeting (Bobby): reinspection / permit documentation may be required when equipment is replaced, so the Permits tab stays on chargeable go-backs.",
+      "blocks": [
+        {
+          "type": "relatedList",
+          "object": "Permit__c",
+          "relationship": "Work_Order__c",
+          "label": "Permits",
+          "fields": [
+            "Name",
+            "Account__c",
+            "Permit_Type__c",
+            "Jurisdiction__c",
+            "Status__c",
+            "Permit_Number__c",
+            "Wait_Time_Days__c"
+          ],
+          "rowActions": [
+            {
+              "label": "View",
+              "handler": "view"
+            }
+          ],
+          "orderBy": [
+            {
+              "field": "Permit_Type__c",
+              "direction": "asc"
+            }
+          ],
+          "emptyMessage": "No permits on this work order yet.",
+          "showNew": false,
+          "_newComment": "T2-3: New button removed from the related list (ported from Retail) — use the WO header 'New Permit' flow action instead.",
+          "newActionLabel": "New Permit",
+          "newHandler": "customAction",
+          "newActionName": "newPermit",
+          "newRoute": "#/n/Permit__c?Work_Order__c={Id}&Account__c={AccountId}&Jurisdiction__c={Jurisdiction__c}"
+        }
+      ]
+    }
+  ]
+}

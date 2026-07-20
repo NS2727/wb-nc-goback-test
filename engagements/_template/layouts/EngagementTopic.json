@@ -1,0 +1,69 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `EngagementTopic-Engagement Topic Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "RelatedPersonId"
+            },
+            {
+              "apiName": "TopicId"
+            },
+            {
+              "apiName": "EngagementId"
+            },
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "ParentTopicId"
+            },
+            {
+              "apiName": "ProcessName"
+            },
+            {
+              "apiName": "ProcessType"
+            },
+            {
+              "apiName": "ProcessStatus"
+            },
+            {
+              "apiName": "ProcessFailureReason"
+            },
+            {
+              "apiName": "OwnerId",
+              "readOnly": true
+            },
+            {
+              "apiName": "InteractionSummary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

@@ -1,0 +1,5625 @@
+{
+  "objects": {
+    "Profile": {
+      "apiName": "Profile",
+      "standard": true,
+      "label": "Profile",
+      "pluralLabel": "Profiles",
+      "description": "Salesforce Profile controlling base permissions and org defaults for a User.",
+      "keyPrefix": "00e",
+      "sharingModel": "ReadWrite",
+      "nameField": {
+        "type": "Text",
+        "label": "Name"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "Name",
+          "type": "Text",
+          "length": 80,
+          "required": true,
+          "unique": true,
+          "description": "Profile name."
+        },
+        "UserLicense": {
+          "apiName": "UserLicense",
+          "standard": true,
+          "label": "User License",
+          "type": "Text",
+          "length": 40,
+          "description": "License the profile is tied to (e.g. 'Salesforce')."
+        },
+        "Description": {
+          "apiName": "Description",
+          "standard": true,
+          "label": "Description",
+          "type": "TextArea",
+          "length": 255,
+          "visibleLines": 3,
+          "description": "Free-form description of the profile's purpose."
+        }
+      },
+      "compactLayout": {
+        "apiName": "Profile_Compact",
+        "label": "Profile Compact",
+        "fields": [
+          "Name",
+          "UserLicense"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "all_profiles",
+          "label": "All Profiles",
+          "columns": [
+            "Name",
+            "UserLicense",
+            "Description"
+          ],
+          "filterScope": "Everything",
+          "filters": []
+        }
+      ]
+    },
+    "User": {
+      "apiName": "User",
+      "standard": true,
+      "label": "User",
+      "pluralLabel": "Users",
+      "description": "A person authenticated into the org. Owns records via OwnerId lookups across objects.",
+      "keyPrefix": "005",
+      "sharingModel": "ReadWrite",
+      "nameField": {
+        "type": "Text",
+        "label": "Full Name"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "Full Name",
+          "type": "Text",
+          "length": 121,
+          "description": "Concatenation of FirstName + LastName. Populated automatically by the platform."
+        },
+        "FirstName": {
+          "apiName": "FirstName",
+          "standard": true,
+          "label": "First Name",
+          "type": "Text",
+          "length": 40,
+          "description": "Given name."
+        },
+        "LastName": {
+          "apiName": "LastName",
+          "standard": true,
+          "label": "Last Name",
+          "type": "Text",
+          "length": 80,
+          "required": true,
+          "description": "Family name."
+        },
+        "Username": {
+          "apiName": "Username",
+          "standard": true,
+          "label": "Username",
+          "type": "Email",
+          "required": true,
+          "unique": true,
+          "description": "Login username. Must be unique across all Salesforce orgs."
+        },
+        "Email": {
+          "apiName": "Email",
+          "standard": true,
+          "label": "Email",
+          "type": "Email",
+          "required": true,
+          "description": "Primary email address."
+        },
+        "Alias": {
+          "apiName": "Alias",
+          "standard": true,
+          "label": "Alias",
+          "type": "Text",
+          "length": 8,
+          "description": "Short display alias (max 8 chars)."
+        },
+        "IsActive": {
+          "apiName": "IsActive",
+          "standard": true,
+          "label": "Active",
+          "type": "Checkbox",
+          "defaultValue": true,
+          "description": "Whether the user can log in."
+        },
+        "Title": {
+          "apiName": "Title",
+          "standard": true,
+          "label": "Title",
+          "type": "Text",
+          "length": 80,
+          "description": "Job title."
+        },
+        "Department": {
+          "apiName": "Department",
+          "standard": true,
+          "label": "Department",
+          "type": "Text",
+          "length": 80,
+          "description": "Department name."
+        },
+        "Phone": {
+          "apiName": "Phone",
+          "standard": true,
+          "label": "Phone",
+          "type": "Phone",
+          "description": "Work phone number."
+        },
+        "ProfileId": {
+          "apiName": "ProfileId",
+          "standard": true,
+          "label": "Profile",
+          "type": "Lookup",
+          "referenceTo": "Profile",
+          "relationshipName": "Users",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "Profile controlling the user's permissions."
+        },
+        "CompanyName": {
+          "apiName": "CompanyName",
+          "standard": true,
+          "label": "Company Name",
+          "type": "Text",
+          "length": 80,
+          "description": "Display company the user belongs to (WES vs Bob's, for our demo)."
+        }
+      },
+      "compactLayout": {
+        "apiName": "User_Compact",
+        "label": "User Compact",
+        "fields": [
+          "Name",
+          "Title",
+          "Department",
+          "Email",
+          "Phone"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "all_active_users",
+          "label": "All Active Users",
+          "columns": [
+            "Name",
+            "Title",
+            "Department",
+            "Email",
+            "ProfileId"
+          ],
+          "filterScope": "Everything",
+          "filters": [
+            {
+              "field": "IsActive",
+              "operation": "equals",
+              "value": true
+            }
+          ]
+        },
+        {
+          "apiName": "all_users",
+          "label": "All Users",
+          "columns": [
+            "Name",
+            "Title",
+            "Department",
+            "Email",
+            "IsActive"
+          ],
+          "filterScope": "Everything",
+          "filters": []
+        }
+      ]
+    },
+    "PermissionSet": {
+      "apiName": "PermissionSet",
+      "standard": true,
+      "label": "Permission Set",
+      "pluralLabel": "Permission Sets",
+      "description": "A named bundle of object and field permissions. Profile-owned permsets back a Profile; standalone permsets can be assigned on top of a user's profile to grant incremental access.",
+      "keyPrefix": "0PS",
+      "sharingModel": "ReadWrite",
+      "nameField": {
+        "type": "Text",
+        "label": "API Name"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "API Name",
+          "type": "Text",
+          "length": 80,
+          "required": true,
+          "unique": true,
+          "description": "Developer name (no spaces)."
+        },
+        "Label": {
+          "apiName": "Label",
+          "standard": true,
+          "label": "Label",
+          "type": "Text",
+          "length": 80,
+          "required": true,
+          "description": "Human-readable label."
+        },
+        "Description": {
+          "apiName": "Description",
+          "standard": true,
+          "label": "Description",
+          "type": "TextArea",
+          "length": 255,
+          "visibleLines": 3,
+          "description": "Free-form description of the permset's purpose."
+        },
+        "IsOwnedByProfile": {
+          "apiName": "IsOwnedByProfile",
+          "standard": true,
+          "label": "Owned By Profile",
+          "type": "Checkbox",
+          "defaultValue": false,
+          "description": "True when this permset is the internal backing permset for a Profile. Mirrors Salesforce's real model."
+        },
+        "ProfileId": {
+          "apiName": "ProfileId",
+          "standard": true,
+          "label": "Profile",
+          "type": "Lookup",
+          "referenceTo": "Profile",
+          "relationshipName": "OwnedPermissionSets",
+          "deleteConstraint": "SetNull",
+          "description": "When IsOwnedByProfile = true, the Profile this permset backs."
+        }
+      },
+      "compactLayout": {
+        "apiName": "PermissionSet_Compact",
+        "label": "Permission Set Compact",
+        "fields": [
+          "Label",
+          "Name",
+          "IsOwnedByProfile"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "all_permission_sets",
+          "label": "All Permission Sets",
+          "columns": [
+            "Label",
+            "Name",
+            "IsOwnedByProfile",
+            "ProfileId"
+          ],
+          "filterScope": "Everything",
+          "filters": []
+        }
+      ]
+    },
+    "PermissionSetAssignment": {
+      "apiName": "PermissionSetAssignment",
+      "standard": true,
+      "label": "Permission Set Assignment",
+      "pluralLabel": "Permission Set Assignments",
+      "description": "Join record linking a User to a PermissionSet they are granted. A User's effective permissions are the union of all their assigned permsets (including their profile-owned permset).",
+      "keyPrefix": "0Pa",
+      "sharingModel": "ReadWrite",
+      "nameField": {
+        "type": "AutoNumber",
+        "label": "Assignment #",
+        "displayFormat": "PSA-{0000}"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "Assignment #",
+          "type": "AutoNumber",
+          "autoNumber": true,
+          "displayFormat": "PSA-{0000}",
+          "description": "System-assigned identifier."
+        },
+        "AssigneeId": {
+          "apiName": "AssigneeId",
+          "standard": true,
+          "label": "Assignee",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "PermissionSetAssignments",
+          "deleteConstraint": "Cascade",
+          "required": true,
+          "description": "User being granted the permset."
+        },
+        "PermissionSetId": {
+          "apiName": "PermissionSetId",
+          "standard": true,
+          "label": "Permission Set",
+          "type": "Lookup",
+          "referenceTo": "PermissionSet",
+          "relationshipName": "Assignments",
+          "deleteConstraint": "Cascade",
+          "required": true,
+          "description": "Permission Set being granted."
+        }
+      },
+      "compactLayout": {
+        "apiName": "PermissionSetAssignment_Compact",
+        "label": "PSA Compact",
+        "fields": [
+          "AssigneeId",
+          "PermissionSetId"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "all_psa",
+          "label": "All Assignments",
+          "columns": [
+            "AssigneeId",
+            "PermissionSetId"
+          ],
+          "filterScope": "Everything",
+          "filters": []
+        }
+      ]
+    },
+    "ObjectPermissions": {
+      "apiName": "ObjectPermissions",
+      "standard": true,
+      "label": "Object Permission",
+      "pluralLabel": "Object Permissions",
+      "description": "Per-sobject CRUD grant for a PermissionSet. Presence of a row with a given flag true means that permission is granted by this permset.",
+      "keyPrefix": "6v0",
+      "sharingModel": "ReadWrite",
+      "nameField": {
+        "type": "Text",
+        "label": "Name"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "Name",
+          "type": "Text",
+          "length": 120,
+          "description": "Derived display name (permset + sobject)."
+        },
+        "ParentId": {
+          "apiName": "ParentId",
+          "standard": true,
+          "label": "Permission Set",
+          "type": "MasterDetail",
+          "referenceTo": "PermissionSet",
+          "relationshipName": "ObjectPermissions",
+          "required": true,
+          "description": "Permission Set this row belongs to."
+        },
+        "SobjectType": {
+          "apiName": "SobjectType",
+          "standard": true,
+          "label": "Sobject Type",
+          "type": "Text",
+          "length": 80,
+          "required": true,
+          "description": "API name of the sobject these permissions apply to (e.g. 'Account', 'Quote')."
+        },
+        "PermissionsRead": {
+          "apiName": "PermissionsRead",
+          "standard": true,
+          "label": "Read",
+          "type": "Checkbox",
+          "defaultValue": false,
+          "description": "Grants read on any record the user can see via sharing."
+        },
+        "PermissionsCreate": {
+          "apiName": "PermissionsCreate",
+          "standard": true,
+          "label": "Create",
+          "type": "Checkbox",
+          "defaultValue": false,
+          "description": "Grants create."
+        },
+        "PermissionsEdit": {
+          "apiName": "PermissionsEdit",
+          "standard": true,
+          "label": "Edit",
+          "type": "Checkbox",
+          "defaultValue": false,
+          "description": "Grants edit on any record the user can see."
+        },
+        "PermissionsDelete": {
+          "apiName": "PermissionsDelete",
+          "standard": true,
+          "label": "Delete",
+          "type": "Checkbox",
+          "defaultValue": false,
+          "description": "Grants delete on any record the user can see."
+        },
+        "PermissionsViewAllRecords": {
+          "apiName": "PermissionsViewAllRecords",
+          "standard": true,
+          "label": "View All",
+          "type": "Checkbox",
+          "defaultValue": false,
+          "description": "Grants read across every record of this sobject regardless of sharing."
+        },
+        "PermissionsModifyAllRecords": {
+          "apiName": "PermissionsModifyAllRecords",
+          "standard": true,
+          "label": "Modify All",
+          "type": "Checkbox",
+          "defaultValue": false,
+          "description": "Grants full CRUD across every record of this sobject regardless of sharing."
+        }
+      },
+      "compactLayout": {
+        "apiName": "ObjectPermissions_Compact",
+        "label": "ObjectPerm Compact",
+        "fields": [
+          "SobjectType",
+          "PermissionsRead",
+          "PermissionsEdit",
+          "PermissionsCreate",
+          "PermissionsDelete"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "all_object_perms",
+          "label": "All Object Permissions",
+          "columns": [
+            "ParentId",
+            "SobjectType",
+            "PermissionsRead",
+            "PermissionsCreate",
+            "PermissionsEdit",
+            "PermissionsDelete",
+            "PermissionsViewAllRecords",
+            "PermissionsModifyAllRecords"
+          ],
+          "filterScope": "Everything",
+          "filters": []
+        }
+      ]
+    },
+    "FieldPermissions": {
+      "apiName": "FieldPermissions",
+      "standard": true,
+      "label": "Field Permission",
+      "pluralLabel": "Field Permissions",
+      "description": "Per-field read/edit override for a PermissionSet. When no row exists for a given SobjectType.Field under any of the user's effective permsets, the field inherits whatever the object-level permission grants. Phase 2 seed intentionally leaves this empty — client will choose field-level hides later.",
+      "keyPrefix": "00z",
+      "sharingModel": "ReadWrite",
+      "nameField": {
+        "type": "Text",
+        "label": "Name"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "Name",
+          "type": "Text",
+          "length": 120,
+          "description": "Derived display name (permset + field)."
+        },
+        "ParentId": {
+          "apiName": "ParentId",
+          "standard": true,
+          "label": "Permission Set",
+          "type": "MasterDetail",
+          "referenceTo": "PermissionSet",
+          "relationshipName": "FieldPermissions",
+          "required": true,
+          "description": "Permission Set this row belongs to."
+        },
+        "SobjectType": {
+          "apiName": "SobjectType",
+          "standard": true,
+          "label": "Sobject Type",
+          "type": "Text",
+          "length": 80,
+          "required": true,
+          "description": "API name of the sobject."
+        },
+        "Field": {
+          "apiName": "Field",
+          "standard": true,
+          "label": "Field",
+          "type": "Text",
+          "length": 160,
+          "required": true,
+          "description": "Fully-qualified field name, e.g. 'Quote.Markup_Percent__c'."
+        },
+        "PermissionsRead": {
+          "apiName": "PermissionsRead",
+          "standard": true,
+          "label": "Read",
+          "type": "Checkbox",
+          "defaultValue": false,
+          "description": "Grants read on the field."
+        },
+        "PermissionsEdit": {
+          "apiName": "PermissionsEdit",
+          "standard": true,
+          "label": "Edit",
+          "type": "Checkbox",
+          "defaultValue": false,
+          "description": "Grants edit on the field. Requires Read."
+        }
+      },
+      "compactLayout": {
+        "apiName": "FieldPermissions_Compact",
+        "label": "FieldPerm Compact",
+        "fields": [
+          "SobjectType",
+          "Field",
+          "PermissionsRead",
+          "PermissionsEdit"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "all_field_perms",
+          "label": "All Field Permissions",
+          "columns": [
+            "ParentId",
+            "SobjectType",
+            "Field",
+            "PermissionsRead",
+            "PermissionsEdit"
+          ],
+          "filterScope": "Everything",
+          "filters": []
+        }
+      ]
+    },
+    "Account": {
+      "apiName": "Account",
+      "standard": true,
+      "label": "Account",
+      "pluralLabel": "Accounts",
+      "description": "Customer, prospect, or partner organization. Builder accounts own Floor_Plan__c catalogs; homeowner accounts own retrofit Opportunities.",
+      "keyPrefix": "001",
+      "sharingModel": "ReadWrite",
+      "nameField": {
+        "type": "Text",
+        "label": "Account Name"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "Account Name",
+          "type": "Text",
+          "length": 255,
+          "required": true,
+          "description": "Primary name for the account."
+        },
+        "Type": {
+          "apiName": "Type",
+          "standard": true,
+          "label": "Type",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Builder",
+              "label": "Builder",
+              "default": false
+            },
+            {
+              "fullName": "Lot",
+              "label": "Lot",
+              "default": false
+            },
+            {
+              "fullName": "Homeowner",
+              "label": "Homeowner",
+              "default": true
+            },
+            {
+              "fullName": "Vendor",
+              "label": "Vendor",
+              "default": false
+            }
+          ],
+          "description": "Account classification. Drives downstream behavior (Builder accounts get Floor_Plan__c child records; Homeowner accounts get retrofit flows)."
+        },
+        "Phone": {
+          "apiName": "Phone",
+          "standard": true,
+          "label": "Phone",
+          "type": "Phone",
+          "description": "Main phone number."
+        },
+        "BillingStreet": {
+          "apiName": "BillingStreet",
+          "standard": true,
+          "label": "Billing Street",
+          "type": "TextArea",
+          "length": 255,
+          "visibleLines": 3,
+          "description": "Billing address street line(s)."
+        },
+        "BillingCity": {
+          "apiName": "BillingCity",
+          "standard": true,
+          "label": "Billing City",
+          "type": "Text",
+          "length": 40,
+          "description": "Billing address city."
+        },
+        "BillingState": {
+          "apiName": "BillingState",
+          "standard": true,
+          "label": "Billing State",
+          "type": "Text",
+          "length": 80,
+          "description": "Billing address state or province."
+        },
+        "BillingPostalCode": {
+          "apiName": "BillingPostalCode",
+          "standard": true,
+          "label": "Billing Zip/Postal Code",
+          "type": "Text",
+          "length": 20,
+          "description": "Billing address postal code."
+        },
+        "Industry": {
+          "apiName": "Industry",
+          "standard": true,
+          "label": "Industry",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Construction",
+              "label": "Construction",
+              "default": true
+            },
+            {
+              "fullName": "Real Estate",
+              "label": "Real Estate",
+              "default": false
+            },
+            {
+              "fullName": "Retail",
+              "label": "Retail",
+              "default": false
+            },
+            {
+              "fullName": "Residential",
+              "label": "Residential",
+              "default": false
+            },
+            {
+              "fullName": "Other",
+              "label": "Other",
+              "default": false
+            }
+          ],
+          "description": "Industry classification."
+        },
+        "Website": {
+          "apiName": "Website",
+          "standard": true,
+          "label": "Website",
+          "type": "Url",
+          "description": "Account website."
+        },
+        "OwnerId": {
+          "apiName": "OwnerId",
+          "standard": true,
+          "label": "Account Owner",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "OwnedAccounts",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "User who owns the account record."
+        },
+        "Primary_Service_Type__c": {
+          "apiName": "Primary_Service_Type__c",
+          "label": "Primary Service Type",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "HVAC",
+              "label": "HVAC",
+              "default": true
+            },
+            {
+              "fullName": "Electrical",
+              "label": "Electrical",
+              "default": false
+            },
+            {
+              "fullName": "Both",
+              "label": "Both",
+              "default": false
+            }
+          ],
+          "description": "Primary line of business this account consumes (HVAC via Bob's, Electrical via WES, or both)."
+        },
+        "Service_Zone__c": {
+          "apiName": "Service_Zone__c",
+          "label": "Service Zone",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "North-Bothell",
+              "label": "North - Bothell",
+              "default": false
+            },
+            {
+              "fullName": "South-Fife",
+              "label": "South - Fife",
+              "default": false
+            },
+            {
+              "fullName": "Central-Seattle",
+              "label": "Central - Seattle",
+              "default": true
+            },
+            {
+              "fullName": "East-Redmond",
+              "label": "East - Redmond",
+              "default": false
+            },
+            {
+              "fullName": "West-Kitsap",
+              "label": "West - Kitsap",
+              "default": false
+            }
+          ],
+          "description": "Dispatch service zone. Phase 3 FSL work uses this for territory assignment."
+        },
+        "Assigned_Warehouse__c": {
+          "apiName": "Assigned_Warehouse__c",
+          "label": "Assigned Warehouse",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Bothell",
+              "label": "Bothell",
+              "default": false
+            },
+            {
+              "fullName": "Fife",
+              "label": "Fife",
+              "default": false
+            },
+            {
+              "fullName": "Seattle",
+              "label": "Seattle",
+              "default": true
+            },
+            {
+              "fullName": "Redmond",
+              "label": "Redmond",
+              "default": false
+            }
+          ],
+          "description": "Warehouse stocking the account's equipment."
+        },
+        "Annual_Lot_Target__c": {
+          "apiName": "Annual_Lot_Target__c",
+          "label": "Annual Lot Target",
+          "type": "Number",
+          "precision": 5,
+          "scale": 0,
+          "description": "For Builder accounts: expected lot volume per year. Used for forecasting."
+        },
+        "Account_Manager__c": {
+          "apiName": "Account_Manager__c",
+          "label": "Account Manager",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "ManagedAccounts",
+          "deleteConstraint": "SetNull",
+          "description": "Primary WES/Bob's contact for this account. May differ from OwnerId (the data-owner)."
+        },
+        "Customer_Status__c": {
+          "apiName": "Customer_Status__c",
+          "label": "Customer Status",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Active",
+              "label": "Active",
+              "default": false
+            },
+            {
+              "fullName": "Prospect",
+              "label": "Prospect",
+              "default": true
+            },
+            {
+              "fullName": "Inactive",
+              "label": "Inactive",
+              "default": false
+            },
+            {
+              "fullName": "Churned",
+              "label": "Churned",
+              "default": false
+            }
+          ],
+          "description": "Lifecycle stage of the customer relationship."
+        },
+        "BNC_Warranty__c": {
+          "apiName": "BNC_Warranty__c",
+          "label": "BNC Warranty",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "1-Year",
+              "label": "1 Year",
+              "default": false
+            },
+            {
+              "fullName": "2-Year",
+              "label": "2 Year",
+              "default": false
+            },
+            {
+              "fullName": "Lifetime",
+              "label": "Lifetime",
+              "default": false
+            },
+            {
+              "fullName": "None",
+              "label": "None",
+              "default": true
+            }
+          ],
+          "description": "Bob's New Construction warranty tier applied to this account by default."
+        },
+        "Program__c": {
+          "apiName": "Program__c",
+          "standard": false,
+          "label": "Program",
+          "type": "Lookup",
+          "referenceTo": "PMT_Program__c",
+          "relationshipName": "Accounts",
+          "deleteConstraint": "SetNull",
+          "description": "Link to the PMT Program that governs this account's lifecycle (e.g. the active new-construction program at a Builder account)."
+        }
+      },
+      "compactLayout": {
+        "apiName": "Account_Compact",
+        "label": "Account Compact",
+        "fields": [
+          "Name",
+          "Type",
+          "Phone",
+          "BillingCity",
+          "Primary_Service_Type__c"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "recent",
+          "label": "Recently Viewed",
+          "columns": [
+            "Name",
+            "Type",
+            "Phone",
+            "BillingCity",
+            "Service_Zone__c"
+          ],
+          "filterScope": "Mine",
+          "filters": []
+        },
+        {
+          "apiName": "builders",
+          "label": "Builders",
+          "columns": [
+            "Name",
+            "Phone",
+            "BillingCity",
+            "Primary_Service_Type__c",
+            "Annual_Lot_Target__c",
+            "Account_Manager__c"
+          ],
+          "filterScope": "Everything",
+          "filters": [
+            {
+              "field": "Type",
+              "operation": "equals",
+              "value": "Builder"
+            }
+          ]
+        },
+        {
+          "apiName": "homeowners",
+          "label": "Homeowners",
+          "columns": [
+            "Name",
+            "Phone",
+            "BillingCity"
+          ],
+          "filterScope": "Everything",
+          "filters": [
+            {
+              "field": "Type",
+              "operation": "equals",
+              "value": "Homeowner"
+            }
+          ]
+        }
+      ]
+    },
+    "Contact": {
+      "apiName": "Contact",
+      "standard": true,
+      "label": "Contact",
+      "pluralLabel": "Contacts",
+      "description": "Individual person associated with an Account. May be a superintendent, purchasing rep, salesperson, or homeowner.",
+      "keyPrefix": "003",
+      "sharingModel": "ControlledByParent",
+      "nameField": {
+        "type": "Text",
+        "label": "Full Name"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "Full Name",
+          "type": "Text",
+          "length": 121,
+          "description": "Compound of FirstName + LastName."
+        },
+        "FirstName": {
+          "apiName": "FirstName",
+          "standard": true,
+          "label": "First Name",
+          "type": "Text",
+          "length": 40,
+          "description": "Given name."
+        },
+        "LastName": {
+          "apiName": "LastName",
+          "standard": true,
+          "label": "Last Name",
+          "type": "Text",
+          "length": 80,
+          "required": true,
+          "description": "Family name."
+        },
+        "Title": {
+          "apiName": "Title",
+          "standard": true,
+          "label": "Title",
+          "type": "Text",
+          "length": 128,
+          "description": "Job title."
+        },
+        "AccountId": {
+          "apiName": "AccountId",
+          "standard": true,
+          "label": "Account",
+          "type": "Lookup",
+          "referenceTo": "Account",
+          "relationshipName": "Contacts",
+          "deleteConstraint": "SetNull",
+          "description": "Parent account."
+        },
+        "Email": {
+          "apiName": "Email",
+          "standard": true,
+          "label": "Email",
+          "type": "Email",
+          "description": "Primary email."
+        },
+        "Phone": {
+          "apiName": "Phone",
+          "standard": true,
+          "label": "Work Phone",
+          "type": "Phone",
+          "description": "Work phone."
+        },
+        "MobilePhone": {
+          "apiName": "MobilePhone",
+          "standard": true,
+          "label": "Mobile",
+          "type": "Phone",
+          "description": "Mobile phone."
+        },
+        "OwnerId": {
+          "apiName": "OwnerId",
+          "standard": true,
+          "label": "Contact Owner",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "OwnedContacts",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "User who owns this contact."
+        },
+        "Role__c": {
+          "apiName": "Role__c",
+          "label": "Role",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Salesperson",
+              "label": "Salesperson",
+              "default": true
+            },
+            {
+              "fullName": "Purchasing",
+              "label": "Purchasing",
+              "default": false
+            },
+            {
+              "fullName": "Superintendent",
+              "label": "Superintendent",
+              "default": false
+            },
+            {
+              "fullName": "Project Manager",
+              "label": "Project Manager",
+              "default": false
+            },
+            {
+              "fullName": "Homeowner",
+              "label": "Homeowner",
+              "default": false
+            },
+            {
+              "fullName": "Office",
+              "label": "Office",
+              "default": false
+            },
+            {
+              "fullName": "Estimator",
+              "label": "Estimator",
+              "default": false
+            }
+          ],
+          "description": "Functional role of the contact within their organization."
+        }
+      },
+      "compactLayout": {
+        "apiName": "Contact_Compact",
+        "label": "Contact Compact",
+        "fields": [
+          "Name",
+          "Title",
+          "AccountId",
+          "Email",
+          "Phone"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "recent",
+          "label": "Recently Viewed",
+          "columns": [
+            "Name",
+            "Title",
+            "AccountId",
+            "Email",
+            "Phone"
+          ],
+          "filterScope": "Mine",
+          "filters": []
+        }
+      ]
+    },
+    "Opportunity": {
+      "apiName": "Opportunity",
+      "standard": true,
+      "label": "Opportunity",
+      "pluralLabel": "Opportunities",
+      "description": "Sales deal representing new construction or retrofit work. Drives the Quote path via either Production Bid Matrix or 6-screen Custom Bid flow.",
+      "keyPrefix": "006",
+      "sharingModel": "ReadWrite",
+      "nameField": {
+        "type": "Text",
+        "label": "Opportunity Name"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "Opportunity Name",
+          "type": "Text",
+          "length": 120,
+          "required": true,
+          "description": "Human-readable deal name."
+        },
+        "AccountId": {
+          "apiName": "AccountId",
+          "standard": true,
+          "label": "Account",
+          "type": "Lookup",
+          "referenceTo": "Account",
+          "relationshipName": "Opportunities",
+          "deleteConstraint": "SetNull",
+          "required": true,
+          "description": "Parent account for the deal."
+        },
+        "StageName": {
+          "apiName": "StageName",
+          "standard": true,
+          "label": "Stage",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Prospecting",
+              "label": "Prospecting",
+              "default": true
+            },
+            {
+              "fullName": "Qualification",
+              "label": "Qualification",
+              "default": false
+            },
+            {
+              "fullName": "Needs Analysis",
+              "label": "Needs Analysis",
+              "default": false
+            },
+            {
+              "fullName": "Proposal/Price Quote",
+              "label": "Proposal/Price Quote",
+              "default": false
+            },
+            {
+              "fullName": "Negotiation/Review",
+              "label": "Negotiation/Review",
+              "default": false
+            },
+            {
+              "fullName": "Closed Won",
+              "label": "Closed Won",
+              "default": false
+            },
+            {
+              "fullName": "Closed Lost",
+              "label": "Closed Lost",
+              "default": false
+            }
+          ],
+          "description": "Current sales stage. Closed Won triggers downstream work-order automation (Phase 3)."
+        },
+        "Amount": {
+          "apiName": "Amount",
+          "standard": true,
+          "label": "Amount",
+          "type": "Currency",
+          "precision": 16,
+          "scale": 2,
+          "description": "Estimated value of the deal."
+        },
+        "CloseDate": {
+          "apiName": "CloseDate",
+          "standard": true,
+          "label": "Close Date",
+          "type": "Date",
+          "required": true,
+          "description": "Expected close date."
+        },
+        "Type": {
+          "apiName": "Type",
+          "standard": true,
+          "label": "Type",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Builder - Production",
+              "label": "Builder - Production",
+              "default": true
+            },
+            {
+              "fullName": "Builder - Custom",
+              "label": "Builder - Custom",
+              "default": false
+            },
+            {
+              "fullName": "Retrofit",
+              "label": "Retrofit",
+              "default": false
+            }
+          ],
+          "description": "Branching driver for quote creation. Production Builder uses the Bid Matrix flow; Custom and Retrofit use the 6-screen Custom Bid flow."
+        },
+        "Description": {
+          "apiName": "Description",
+          "standard": true,
+          "label": "Description",
+          "type": "LongTextArea",
+          "length": 32000,
+          "visibleLines": 4,
+          "description": "Free-form description of the deal."
+        },
+        "Probability": {
+          "apiName": "Probability",
+          "standard": true,
+          "label": "Probability (%)",
+          "type": "Percent",
+          "precision": 3,
+          "scale": 0,
+          "description": "Forecast probability."
+        },
+        "LeadSource": {
+          "apiName": "LeadSource",
+          "standard": true,
+          "label": "Lead Source",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Referral",
+              "label": "Referral",
+              "default": true
+            },
+            {
+              "fullName": "Website",
+              "label": "Website",
+              "default": false
+            },
+            {
+              "fullName": "Phone Inquiry",
+              "label": "Phone Inquiry",
+              "default": false
+            },
+            {
+              "fullName": "Existing Customer",
+              "label": "Existing Customer",
+              "default": false
+            },
+            {
+              "fullName": "Partner",
+              "label": "Partner",
+              "default": false
+            }
+          ],
+          "description": "How the lead originated."
+        },
+        "OwnerId": {
+          "apiName": "OwnerId",
+          "standard": true,
+          "label": "Opportunity Owner",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "OwnedOpportunities",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "User who owns the opportunity."
+        },
+        "SyncedQuoteId": {
+          "apiName": "SyncedQuoteId",
+          "standard": true,
+          "label": "Synced Quote",
+          "type": "Lookup",
+          "referenceTo": "Quote",
+          "relationshipName": "OpportunitiesWithSyncedQuote",
+          "deleteConstraint": "SetNull",
+          "description": "The Quote currently synced to this Opportunity. Standard Salesforce quote-sync pattern."
+        },
+        "Project__c": {
+          "apiName": "Project__c",
+          "label": "Project",
+          "type": "Lookup",
+          "referenceTo": "PMT_Project__c",
+          "relationshipName": "OpportunitiesWithProject",
+          "deleteConstraint": "SetNull",
+          "description": "Forward pointer to the PMT_Project__c spawned for this Opportunity on Closed Won (M.3 automation). Pairs with PMT_Project__c.Opportunity__c on the Project side — that detail-side FK remains the source of truth for reverse queries (Opportunity.Projects__r); this forward lookup exists so the Project shows up in Opportunity highlights/details without a related-list lookup. Null for Custom/Retrofit opps (no Project spawned), pre-M.3 demo seeds, and any Opportunity that hasn't reached Closed Won yet."
+        },
+        "Code_Year__c": {
+          "apiName": "Code_Year__c",
+          "label": "Code Year",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "2015",
+              "label": "2015",
+              "default": false
+            },
+            {
+              "fullName": "2018",
+              "label": "2018",
+              "default": false
+            },
+            {
+              "fullName": "2021",
+              "label": "2021",
+              "default": true
+            }
+          ],
+          "description": "Washington building code year applicable to the project."
+        },
+        "Plat__c": {
+          "apiName": "Plat__c",
+          "label": "Plat / Subdivision",
+          "type": "Text",
+          "length": 120,
+          "description": "Plat or subdivision name for Production Builder deals."
+        },
+        "Estimated_Lot_Count__c": {
+          "apiName": "Estimated_Lot_Count__c",
+          "label": "Estimated Lot Count",
+          "type": "Number",
+          "precision": 5,
+          "scale": 0,
+          "description": "Expected number of lots for a Production Builder project."
+        }
+      },
+      "compactLayout": {
+        "apiName": "Opportunity_Compact",
+        "label": "Opportunity Compact",
+        "fields": [
+          "Name",
+          "AccountId",
+          "StageName",
+          "Amount",
+          "CloseDate",
+          "Type"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "recent",
+          "label": "Recently Viewed",
+          "columns": [
+            "Name",
+            "AccountId",
+            "StageName",
+            "Amount",
+            "CloseDate",
+            "Type"
+          ],
+          "filterScope": "Mine",
+          "filters": []
+        },
+        {
+          "apiName": "pipeline",
+          "label": "New Con Pipeline",
+          "columns": [
+            "Name",
+            "AccountId",
+            "StageName",
+            "Amount",
+            "CloseDate",
+            "Type",
+            "OwnerId"
+          ],
+          "filterScope": "Everything",
+          "filters": [
+            {
+              "field": "StageName",
+              "operation": "notEqual",
+              "value": "Closed Lost"
+            }
+          ]
+        },
+        {
+          "apiName": "won_this_fy",
+          "label": "Closed Won This FY",
+          "columns": [
+            "Name",
+            "AccountId",
+            "Amount",
+            "CloseDate",
+            "Type",
+            "OwnerId"
+          ],
+          "filterScope": "Everything",
+          "filters": [
+            {
+              "field": "StageName",
+              "operation": "equals",
+              "value": "Closed Won"
+            }
+          ]
+        }
+      ]
+    },
+    "Product2": {
+      "apiName": "Product2",
+      "standard": true,
+      "label": "Product",
+      "pluralLabel": "Products",
+      "description": "Sellable product or service. Includes HVAC equipment, supplies, labor, permits, and inline notes.",
+      "keyPrefix": "01t",
+      "sharingModel": "ReadWrite",
+      "nameField": {
+        "type": "Text",
+        "label": "Product Name"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "Product Name",
+          "type": "Text",
+          "length": 255,
+          "required": true,
+          "description": "Product display name."
+        },
+        "ProductCode": {
+          "apiName": "ProductCode",
+          "standard": true,
+          "label": "Product Code",
+          "type": "Text",
+          "length": 255,
+          "description": "SKU or part number."
+        },
+        "Description": {
+          "apiName": "Description",
+          "standard": true,
+          "label": "Description",
+          "type": "LongTextArea",
+          "length": 4000,
+          "visibleLines": 4,
+          "description": "Product description."
+        },
+        "Family": {
+          "apiName": "Family",
+          "standard": true,
+          "label": "Product Family",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Heat Pump",
+              "label": "Heat Pump",
+              "default": true
+            },
+            {
+              "fullName": "Air Handler",
+              "label": "Air Handler",
+              "default": false
+            },
+            {
+              "fullName": "Furnace",
+              "label": "Furnace",
+              "default": false
+            },
+            {
+              "fullName": "Coil",
+              "label": "Coil",
+              "default": false
+            },
+            {
+              "fullName": "Strip Heat",
+              "label": "Strip Heat",
+              "default": false
+            },
+            {
+              "fullName": "Thermostat",
+              "label": "Thermostat",
+              "default": false
+            },
+            {
+              "fullName": "Water Heater",
+              "label": "Water Heater",
+              "default": false
+            },
+            {
+              "fullName": "Fan",
+              "label": "Fan",
+              "default": false
+            },
+            {
+              "fullName": "Accessory",
+              "label": "Accessory",
+              "default": false
+            },
+            {
+              "fullName": "Supplies",
+              "label": "Supplies",
+              "default": false
+            },
+            {
+              "fullName": "Labor",
+              "label": "Labor",
+              "default": false
+            },
+            {
+              "fullName": "Permit",
+              "label": "Permit",
+              "default": false
+            },
+            {
+              "fullName": "Note",
+              "label": "Note",
+              "default": false
+            }
+          ],
+          "description": "Product family classification."
+        },
+        "IsActive": {
+          "apiName": "IsActive",
+          "standard": true,
+          "label": "Active",
+          "type": "Checkbox",
+          "defaultValue": true,
+          "description": "Whether the product is sellable."
+        },
+        "Manufacturer__c": {
+          "apiName": "Manufacturer__c",
+          "label": "Manufacturer",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Bryant",
+              "label": "Bryant",
+              "default": true
+            },
+            {
+              "fullName": "Daikin",
+              "label": "Daikin",
+              "default": false
+            },
+            {
+              "fullName": "Mitsubishi",
+              "label": "Mitsubishi",
+              "default": false
+            },
+            {
+              "fullName": "Rinnai",
+              "label": "Rinnai",
+              "default": false
+            },
+            {
+              "fullName": "Ruud",
+              "label": "Ruud",
+              "default": false
+            },
+            {
+              "fullName": "Honeywell",
+              "label": "Honeywell",
+              "default": false
+            },
+            {
+              "fullName": "Ecobee",
+              "label": "Ecobee",
+              "default": false
+            },
+            {
+              "fullName": "Nutone",
+              "label": "Nutone",
+              "default": false
+            },
+            {
+              "fullName": "Panasonic",
+              "label": "Panasonic",
+              "default": false
+            },
+            {
+              "fullName": "ReVent",
+              "label": "ReVent",
+              "default": false
+            },
+            {
+              "fullName": "Broan",
+              "label": "Broan",
+              "default": false
+            },
+            {
+              "fullName": "Shoemaker",
+              "label": "Shoemaker",
+              "default": false
+            },
+            {
+              "fullName": "Bob's",
+              "label": "Bob's",
+              "default": false
+            },
+            {
+              "fullName": "Other",
+              "label": "Other",
+              "default": false
+            }
+          ],
+          "description": "Equipment manufacturer. Bob's = in-house labor, permits, or install services. Other for generic supplies without a named manufacturer."
+        },
+        "Unit_Price__c": {
+          "apiName": "Unit_Price__c",
+          "label": "List Price",
+          "type": "Currency",
+          "precision": 16,
+          "scale": 2,
+          "description": "Default list price. NOTE: In a full Salesforce build, price belongs on PricebookEntry (Pricebook2 + PricebookEntry triangle). POC Cloud carries price directly on Product2 for Phase 1 simplicity. Phase 2+ may re-home this to PricebookEntry."
+        }
+      },
+      "compactLayout": {
+        "apiName": "Product2_Compact",
+        "label": "Product Compact",
+        "fields": [
+          "Name",
+          "ProductCode",
+          "Family",
+          "Manufacturer__c",
+          "Unit_Price__c"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "recent",
+          "label": "Recently Viewed",
+          "columns": [
+            "Name",
+            "ProductCode",
+            "Family",
+            "Manufacturer__c",
+            "Unit_Price__c"
+          ],
+          "filterScope": "Mine",
+          "filters": []
+        },
+        {
+          "apiName": "active",
+          "label": "Active Products",
+          "columns": [
+            "Name",
+            "ProductCode",
+            "Family",
+            "Manufacturer__c",
+            "Unit_Price__c"
+          ],
+          "filterScope": "Everything",
+          "filters": [
+            {
+              "field": "IsActive",
+              "operation": "equals",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "Quote": {
+      "apiName": "Quote",
+      "standard": true,
+      "label": "Quote",
+      "pluralLabel": "Quotes",
+      "description": "Priced proposal tied to an Opportunity. Generated by either the Production Bid Matrix or the Custom Bid flow, delivered to the client as the priced deliverable.",
+      "keyPrefix": "0Q0",
+      "sharingModel": "ControlledByParent",
+      "nameField": {
+        "type": "Text",
+        "label": "Quote Name"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "Quote Name",
+          "type": "Text",
+          "length": 255,
+          "required": true,
+          "description": "Quote display name."
+        },
+        "QuoteNumber": {
+          "apiName": "QuoteNumber",
+          "standard": true,
+          "label": "Quote Number",
+          "type": "AutoNumber",
+          "displayFormat": "Q-{0000}",
+          "startingNumber": 1000,
+          "description": "Auto-generated quote number."
+        },
+        "OpportunityId": {
+          "apiName": "OpportunityId",
+          "standard": true,
+          "label": "Opportunity",
+          "type": "Lookup",
+          "referenceTo": "Opportunity",
+          "relationshipName": "Quotes",
+          "deleteConstraint": "SetNull",
+          "required": true,
+          "description": "Parent opportunity."
+        },
+        "Status": {
+          "apiName": "Status",
+          "standard": true,
+          "label": "Status",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Draft",
+              "label": "Draft",
+              "default": true
+            },
+            {
+              "fullName": "In Review",
+              "label": "In Review",
+              "default": false
+            },
+            {
+              "fullName": "Presented",
+              "label": "Presented",
+              "default": false
+            },
+            {
+              "fullName": "Accepted",
+              "label": "Accepted",
+              "default": false
+            },
+            {
+              "fullName": "Rejected",
+              "label": "Rejected",
+              "default": false
+            },
+            {
+              "fullName": "Superseded",
+              "label": "Superseded",
+              "default": false
+            }
+          ],
+          "description": "Lifecycle state of the quote. Accepted/Rejected/Superseded are terminal (qty locked)."
+        },
+        "ExpirationDate": {
+          "apiName": "ExpirationDate",
+          "standard": true,
+          "label": "Expiration Date",
+          "type": "Date",
+          "description": "When the quote expires."
+        },
+        "Subtotal": {
+          "apiName": "Subtotal",
+          "standard": true,
+          "label": "Subtotal",
+          "type": "Rollup",
+          "returnType": "Currency",
+          "precision": 16,
+          "scale": 2,
+          "summaryForeignKey": "QuoteId",
+          "summarizedField": "TotalPrice",
+          "summaryOperation": "SUM",
+          "description": "Sum of child QuoteLineItem.TotalPrice. Driven by the runtime rollup engine."
+        },
+        "Tax": {
+          "apiName": "Tax",
+          "standard": true,
+          "label": "Tax",
+          "type": "Currency",
+          "precision": 16,
+          "scale": 2,
+          "description": "Tax amount applied to the quote."
+        },
+        "GrandTotal": {
+          "apiName": "GrandTotal",
+          "standard": true,
+          "label": "Grand Total",
+          "type": "Formula",
+          "returnType": "Currency",
+          "precision": 16,
+          "scale": 2,
+          "formula": "Subtotal + Tax",
+          "description": "Subtotal + Tax. Computed by the runtime formula engine."
+        },
+        "Description": {
+          "apiName": "Description",
+          "standard": true,
+          "label": "Description",
+          "type": "LongTextArea",
+          "length": 32000,
+          "visibleLines": 4,
+          "description": "Free-form quote description or notes."
+        },
+        "OwnerId": {
+          "apiName": "OwnerId",
+          "standard": true,
+          "label": "Quote Owner",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "OwnedQuotes",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "User who owns the quote."
+        },
+        "Version__c": {
+          "apiName": "Version__c",
+          "label": "Version",
+          "type": "Number",
+          "precision": 3,
+          "scale": 0,
+          "description": "Version number within an Opportunity. Superseded quotes retain their version as history."
+        },
+        "Quote_Type__c": {
+          "apiName": "Quote_Type__c",
+          "label": "Quote Type",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Production - Bid Matrix",
+              "label": "Production - Bid Matrix",
+              "default": true
+            },
+            {
+              "fullName": "Custom - Itemized",
+              "label": "Custom - Itemized",
+              "default": false
+            },
+            {
+              "fullName": "Client-Facing",
+              "label": "Client-Facing",
+              "default": false
+            }
+          ],
+          "description": "How the quote was authored. Determines view rendering (matrix vs itemized) and export behavior."
+        },
+        "Markup_Percent__c": {
+          "apiName": "Markup_Percent__c",
+          "label": "Markup %",
+          "type": "Percent",
+          "precision": 5,
+          "scale": 2,
+          "description": "Markup applied to costed lines to reach list price."
+        }
+      },
+      "compactLayout": {
+        "apiName": "Quote_Compact",
+        "label": "Quote Compact",
+        "fields": [
+          "Name",
+          "QuoteNumber",
+          "OpportunityId",
+          "Status",
+          "GrandTotal",
+          "ExpirationDate"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "recent",
+          "label": "Recently Viewed",
+          "columns": [
+            "Name",
+            "QuoteNumber",
+            "OpportunityId",
+            "Status",
+            "GrandTotal",
+            "ExpirationDate"
+          ],
+          "filterScope": "Mine",
+          "filters": []
+        },
+        {
+          "apiName": "open",
+          "label": "Open Quotes",
+          "columns": [
+            "Name",
+            "QuoteNumber",
+            "OpportunityId",
+            "Status",
+            "GrandTotal"
+          ],
+          "filterScope": "Everything",
+          "filters": [
+            {
+              "field": "Status",
+              "operation": "notEqual",
+              "value": "Superseded"
+            },
+            {
+              "field": "Status",
+              "operation": "notEqual",
+              "value": "Rejected"
+            }
+          ]
+        }
+      ]
+    },
+    "QuoteLineItem": {
+      "apiName": "QuoteLineItem",
+      "standard": true,
+      "label": "Quote Line Item",
+      "pluralLabel": "Quote Line Items",
+      "description": "Priced line on a Quote. May be traceable back to a source OFP (for Production Builder quotes) or standalone (for Custom Bid quotes).",
+      "keyPrefix": "0QL",
+      "sharingModel": "ControlledByParent",
+      "nameField": {
+        "type": "Text",
+        "label": "Line Item"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "Line Item",
+          "type": "Text",
+          "length": 255,
+          "description": "Display name for the line (typically the product name)."
+        },
+        "QuoteId": {
+          "apiName": "QuoteId",
+          "standard": true,
+          "label": "Quote",
+          "type": "MasterDetail",
+          "referenceTo": "Quote",
+          "relationshipName": "QuoteLineItems",
+          "deleteConstraint": "Cascade",
+          "required": true,
+          "description": "Parent Quote. Master-detail — QLI deletes with the Quote."
+        },
+        "Product2Id": {
+          "apiName": "Product2Id",
+          "standard": true,
+          "label": "Product",
+          "type": "Lookup",
+          "referenceTo": "Product2",
+          "relationshipName": "QuoteLineItems",
+          "deleteConstraint": "SetNull",
+          "description": "Source product."
+        },
+        "Description": {
+          "apiName": "Description",
+          "standard": true,
+          "label": "Description",
+          "type": "Text",
+          "length": 255,
+          "description": "Line-level description override."
+        },
+        "Quantity": {
+          "apiName": "Quantity",
+          "standard": true,
+          "label": "Quantity",
+          "type": "Number",
+          "precision": 12,
+          "scale": 2,
+          "description": "Quantity sold."
+        },
+        "UnitPrice": {
+          "apiName": "UnitPrice",
+          "standard": true,
+          "label": "Unit Price",
+          "type": "Currency",
+          "precision": 16,
+          "scale": 2,
+          "description": "Unit price at time of quote."
+        },
+        "TotalPrice": {
+          "apiName": "TotalPrice",
+          "standard": true,
+          "label": "Total Price",
+          "type": "Formula",
+          "returnType": "Currency",
+          "precision": 16,
+          "scale": 2,
+          "formula": "Quantity * UnitPrice",
+          "description": "Quantity * UnitPrice. Computed by the runtime formula engine."
+        },
+        "Source_OFP__c": {
+          "apiName": "Source_OFP__c",
+          "label": "Source Floor Plan",
+          "type": "Lookup",
+          "referenceTo": "Opportunity_Floor_Plan__c",
+          "relationshipName": "QuoteLineItems",
+          "deleteConstraint": "SetNull",
+          "description": "The Opportunity Floor Plan this line was generated from, for Production Builder quotes. Null for standalone lines. Per D3 decision: OFP deletion sets this to null (orphans line); Phase 3 may add a declarative cleanup."
+        },
+        "Category__c": {
+          "apiName": "Category__c",
+          "label": "Category",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Equipment",
+              "label": "Equipment",
+              "default": true
+            },
+            {
+              "fullName": "Strip Heat",
+              "label": "Strip Heat",
+              "default": false
+            },
+            {
+              "fullName": "Thermostat",
+              "label": "Thermostat",
+              "default": false
+            },
+            {
+              "fullName": "Supplies",
+              "label": "Supplies",
+              "default": false
+            },
+            {
+              "fullName": "Accessory",
+              "label": "Accessory",
+              "default": false
+            },
+            {
+              "fullName": "Fan",
+              "label": "Fan",
+              "default": false
+            },
+            {
+              "fullName": "Labor",
+              "label": "Labor",
+              "default": false
+            },
+            {
+              "fullName": "Permit",
+              "label": "Permit",
+              "default": false
+            },
+            {
+              "fullName": "Note",
+              "label": "Note",
+              "default": false
+            }
+          ],
+          "description": "Rollup category for subtotaling."
+        },
+        "Event_Number__c": {
+          "apiName": "Event_Number__c",
+          "label": "Event Number",
+          "type": "Number",
+          "precision": 3,
+          "scale": 0,
+          "description": "Dispatch event grouping (Event 1 = rough-in, Event 2 = top-out, Event 3 = trim/finish)."
+        }
+      },
+      "compactLayout": {
+        "apiName": "QuoteLineItem_Compact",
+        "label": "Quote Line Compact",
+        "fields": [
+          "Name",
+          "QuoteId",
+          "Product2Id",
+          "Quantity",
+          "UnitPrice",
+          "TotalPrice"
+        ]
+      },
+      "listViews": []
+    },
+    "Task": {
+      "apiName": "Task",
+      "standard": true,
+      "label": "Task",
+      "pluralLabel": "Tasks",
+      "description": "To-do item. Typically attached to an Opportunity, Account, Contact, or Quote via the polymorphic WhatId/WhoId.",
+      "keyPrefix": "00T",
+      "sharingModel": "ControlledByParent",
+      "nameField": {
+        "type": "Text",
+        "label": "Subject"
+      },
+      "fields": {
+        "Subject": {
+          "apiName": "Subject",
+          "standard": true,
+          "label": "Subject",
+          "type": "Text",
+          "length": 255,
+          "required": true,
+          "description": "Task subject / title."
+        },
+        "WhatId": {
+          "apiName": "WhatId",
+          "standard": true,
+          "label": "Related To",
+          "type": "Text",
+          "length": 18,
+          "description": "Polymorphic reference. In SFDC this is a true polymorphic lookup to any sobject; POC Cloud stores the target Id as text with a companion WhatType__c field. Phase 2 upgrades to proper polymorphic handling."
+        },
+        "WhatType__c": {
+          "apiName": "WhatType__c",
+          "standard": false,
+          "label": "Related To Type",
+          "type": "Text",
+          "length": 40,
+          "description": "Companion to WhatId — the sobject API name of the target (Opportunity, Account, Quote, etc.). POC-only convenience field until Phase 2 polymorphic support lands."
+        },
+        "Status": {
+          "apiName": "Status",
+          "standard": true,
+          "label": "Status",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Not Started",
+              "label": "Not Started",
+              "default": true
+            },
+            {
+              "fullName": "In Progress",
+              "label": "In Progress",
+              "default": false
+            },
+            {
+              "fullName": "Completed",
+              "label": "Completed",
+              "default": false
+            },
+            {
+              "fullName": "Waiting",
+              "label": "Waiting on someone else",
+              "default": false
+            },
+            {
+              "fullName": "Deferred",
+              "label": "Deferred",
+              "default": false
+            }
+          ],
+          "description": "Task progress state."
+        },
+        "ActivityDate": {
+          "apiName": "ActivityDate",
+          "standard": true,
+          "label": "Due Date",
+          "type": "Date",
+          "description": "When the task is due."
+        },
+        "Priority": {
+          "apiName": "Priority",
+          "standard": true,
+          "label": "Priority",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Low",
+              "label": "Low",
+              "default": false
+            },
+            {
+              "fullName": "Normal",
+              "label": "Normal",
+              "default": true
+            },
+            {
+              "fullName": "High",
+              "label": "High",
+              "default": false
+            }
+          ],
+          "description": "Task urgency."
+        },
+        "OwnerId": {
+          "apiName": "OwnerId",
+          "standard": true,
+          "label": "Assigned To",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "OwnedTasks",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "User responsible for completing the task."
+        },
+        "Description": {
+          "apiName": "Description",
+          "standard": true,
+          "label": "Comments",
+          "type": "LongTextArea",
+          "length": 32000,
+          "visibleLines": 4,
+          "description": "Free-form task notes."
+        }
+      },
+      "compactLayout": {
+        "apiName": "Task_Compact",
+        "label": "Task Compact",
+        "fields": [
+          "Subject",
+          "WhatId",
+          "Status",
+          "ActivityDate",
+          "Priority"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "recent",
+          "label": "Recently Viewed",
+          "columns": [
+            "Subject",
+            "WhatId",
+            "Status",
+            "ActivityDate",
+            "Priority"
+          ],
+          "filterScope": "Mine",
+          "filters": []
+        },
+        {
+          "apiName": "my_open",
+          "label": "My Open Tasks",
+          "columns": [
+            "Subject",
+            "WhatId",
+            "Status",
+            "ActivityDate",
+            "Priority"
+          ],
+          "filterScope": "Mine",
+          "filters": [
+            {
+              "field": "Status",
+              "operation": "notEqual",
+              "value": "Completed"
+            }
+          ]
+        }
+      ]
+    },
+    "Event": {
+      "apiName": "Event",
+      "standard": true,
+      "label": "Event",
+      "pluralLabel": "Events",
+      "description": "Scheduled calendar event. Used for site visits, consults, and dispatch milestones.",
+      "keyPrefix": "00U",
+      "sharingModel": "ControlledByParent",
+      "nameField": {
+        "type": "Text",
+        "label": "Subject"
+      },
+      "fields": {
+        "Subject": {
+          "apiName": "Subject",
+          "standard": true,
+          "label": "Subject",
+          "type": "Text",
+          "length": 255,
+          "required": true,
+          "description": "Event title."
+        },
+        "StartDateTime": {
+          "apiName": "StartDateTime",
+          "standard": true,
+          "label": "Start",
+          "type": "DateTime",
+          "description": "Start datetime (with timezone)."
+        },
+        "EndDateTime": {
+          "apiName": "EndDateTime",
+          "standard": true,
+          "label": "End",
+          "type": "DateTime",
+          "description": "End datetime."
+        },
+        "Location": {
+          "apiName": "Location",
+          "standard": true,
+          "label": "Location",
+          "type": "Text",
+          "length": 255,
+          "description": "Physical or virtual location."
+        },
+        "Description": {
+          "apiName": "Description",
+          "standard": true,
+          "label": "Description",
+          "type": "LongTextArea",
+          "length": 32000,
+          "visibleLines": 4,
+          "description": "Event notes."
+        },
+        "WhatId": {
+          "apiName": "WhatId",
+          "standard": true,
+          "label": "Related To",
+          "type": "Text",
+          "length": 18,
+          "description": "Polymorphic reference (see Task.WhatId note)."
+        },
+        "WhatType__c": {
+          "apiName": "WhatType__c",
+          "standard": false,
+          "label": "Related To Type",
+          "type": "Text",
+          "length": 40,
+          "description": "Companion to WhatId — target sobject API name. POC-only convenience field."
+        },
+        "OwnerId": {
+          "apiName": "OwnerId",
+          "standard": true,
+          "label": "Assigned To",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "OwnedEvents",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "User who owns the event."
+        }
+      },
+      "compactLayout": {
+        "apiName": "Event_Compact",
+        "label": "Event Compact",
+        "fields": [
+          "Subject",
+          "StartDateTime",
+          "Location",
+          "OwnerId"
+        ]
+      },
+      "listViews": []
+    },
+    "FeedItem": {
+      "apiName": "FeedItem",
+      "standard": true,
+      "label": "Chatter Post",
+      "pluralLabel": "Chatter Posts",
+      "description": "Chatter feed item. Stored against a parent record via ParentId; rendered in the Chatter tab on record pages.",
+      "keyPrefix": "0D5",
+      "sharingModel": "ControlledByParent",
+      "nameField": {
+        "type": "Text",
+        "label": "Body"
+      },
+      "fields": {
+        "Body": {
+          "apiName": "Body",
+          "standard": true,
+          "label": "Post",
+          "type": "LongTextArea",
+          "length": 10000,
+          "visibleLines": 4,
+          "required": true,
+          "description": "Body of the post."
+        },
+        "CreatedById": {
+          "apiName": "CreatedById",
+          "standard": true,
+          "label": "Posted By",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "CreatedFeedItems",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "User who posted."
+        },
+        "ParentId": {
+          "apiName": "ParentId",
+          "standard": true,
+          "label": "Parent Record Id",
+          "type": "Text",
+          "length": 18,
+          "description": "Polymorphic parent reference. Real SFDC handles this natively; POC stores as text."
+        },
+        "ParentType__c": {
+          "apiName": "ParentType__c",
+          "standard": false,
+          "label": "Parent Type",
+          "type": "Text",
+          "length": 40,
+          "description": "Companion to ParentId — API name of the parent sobject. POC-only convenience field."
+        },
+        "CreatedDate": {
+          "apiName": "CreatedDate",
+          "standard": true,
+          "label": "Posted Date",
+          "type": "DateTime",
+          "description": "When the post was created."
+        },
+        "Type": {
+          "apiName": "Type",
+          "standard": true,
+          "label": "Type",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "TextPost",
+              "label": "Text",
+              "default": true
+            },
+            {
+              "fullName": "LinkPost",
+              "label": "Link",
+              "default": false
+            },
+            {
+              "fullName": "FileAttached",
+              "label": "File Attached",
+              "default": false
+            }
+          ],
+          "description": "Post type."
+        }
+      },
+      "compactLayout": {
+        "apiName": "FeedItem_Compact",
+        "label": "FeedItem Compact",
+        "fields": [
+          "Body",
+          "CreatedById",
+          "CreatedDate"
+        ]
+      },
+      "listViews": []
+    },
+    "Floor_Plan__c": {
+      "apiName": "Floor_Plan__c",
+      "label": "Floor Plan",
+      "pluralLabel": "Floor Plans",
+      "description": "A Production Builder's home model template. Owned by a Builder Account; referenced by Opportunity_Floor_Plan__c junctions when a builder selects plans for a specific opportunity. Plan-level design properties twin onto the OFP at snapshot time.",
+      "keyPrefix": "a01",
+      "sharingModel": "ReadWrite",
+      "nameField": {
+        "type": "Text",
+        "label": "Plan Name"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "Plan Name",
+          "type": "Text",
+          "length": 80,
+          "required": true,
+          "description": "Display name of the floor plan."
+        },
+        "OwnerId": {
+          "apiName": "OwnerId",
+          "standard": true,
+          "label": "Plan Owner",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "OwnedFloorPlans",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "User who owns the floor plan record."
+        },
+        "Builder_Account__c": {
+          "apiName": "Builder_Account__c",
+          "label": "Builder Account",
+          "type": "Lookup",
+          "referenceTo": "Account",
+          "relationshipName": "Floor_Plans__r",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "The Builder Account that owns this plan. Restrict prevents deleting a Builder account that still has plans."
+        },
+        "Plan_Number__c": {
+          "apiName": "Plan_Number__c",
+          "label": "Plan Number",
+          "type": "Text",
+          "length": 40,
+          "description": "Builder's internal plan number (e.g. 'P-2301')."
+        },
+        "Square_Footage__c": {
+          "apiName": "Square_Footage__c",
+          "label": "Square Footage",
+          "type": "Number",
+          "precision": 6,
+          "scale": 0,
+          "description": "Conditioned square footage."
+        },
+        "Stories__c": {
+          "apiName": "Stories__c",
+          "label": "Stories",
+          "type": "Number",
+          "precision": 2,
+          "scale": 0,
+          "description": "Number of above-grade stories."
+        },
+        "Bedrooms__c": {
+          "apiName": "Bedrooms__c",
+          "label": "Bedrooms",
+          "type": "Number",
+          "precision": 2,
+          "scale": 0,
+          "description": "Bedroom count."
+        },
+        "Bathrooms__c": {
+          "apiName": "Bathrooms__c",
+          "label": "Bathrooms",
+          "type": "Number",
+          "precision": 3,
+          "scale": 1,
+          "description": "Bathroom count (half-baths allowed)."
+        },
+        "Primary_System_Type__c": {
+          "apiName": "Primary_System_Type__c",
+          "label": "Primary System Type",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Heat Pump + Air Handler",
+              "label": "Heat Pump + Air Handler",
+              "default": true
+            },
+            {
+              "fullName": "Gas Furnace + AC",
+              "label": "Gas Furnace + AC",
+              "default": false
+            },
+            {
+              "fullName": "Ductless Multi-Split",
+              "label": "Ductless Multi-Split",
+              "default": false
+            },
+            {
+              "fullName": "Ductless 1:1",
+              "label": "Ductless 1:1",
+              "default": false
+            },
+            {
+              "fullName": "VRF",
+              "label": "VRF",
+              "default": false
+            }
+          ],
+          "description": "Default HVAC system type for this plan."
+        },
+        "Code_Year__c": {
+          "apiName": "Code_Year__c",
+          "label": "Code Year",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "2015",
+              "label": "2015",
+              "default": false
+            },
+            {
+              "fullName": "2018",
+              "label": "2018",
+              "default": false
+            },
+            {
+              "fullName": "2021",
+              "label": "2021",
+              "default": true
+            }
+          ],
+          "description": "Washington energy code this plan was last designed to."
+        },
+        "Status__c": {
+          "apiName": "Status__c",
+          "label": "Status",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Active",
+              "label": "Active",
+              "default": true
+            },
+            {
+              "fullName": "Retired",
+              "label": "Retired",
+              "default": false
+            },
+            {
+              "fullName": "Draft",
+              "label": "Draft",
+              "default": false
+            }
+          ],
+          "description": "Lifecycle state. Only Active plans appear in the Add OFP picker."
+        },
+        "Revision__c": {
+          "apiName": "Revision__c",
+          "label": "Revision",
+          "type": "Text",
+          "length": 20,
+          "description": "Revision tag (e.g. 'v3', 'rev-2024a')."
+        },
+        "Supply_Return_Ratio__c": {
+          "apiName": "Supply_Return_Ratio__c",
+          "label": "Supply / Return Ratio",
+          "type": "Text",
+          "length": 40,
+          "description": "Duct supply-to-return ratio (e.g. '2.2:1'). Design-inherent; twins onto the OFP."
+        },
+        "RVSX50_Count__c": {
+          "apiName": "RVSX50_Count__c",
+          "label": "RVSX50 Count",
+          "type": "Number",
+          "precision": 3,
+          "scale": 0,
+          "description": "Count of RVSX-50 ventilation grilles. Design-inherent; twins onto the OFP."
+        },
+        "Jumper_Duct_Count__c": {
+          "apiName": "Jumper_Duct_Count__c",
+          "label": "Jumper Duct Count",
+          "type": "Number",
+          "precision": 3,
+          "scale": 0,
+          "description": "Count of jumper ducts. Design-inherent; twins onto the OFP."
+        }
+      },
+      "compactLayout": {
+        "apiName": "Floor_Plan_Compact",
+        "label": "Floor Plan Compact",
+        "fields": [
+          "Name",
+          "Builder_Account__c",
+          "Plan_Number__c",
+          "Square_Footage__c",
+          "Status__c"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "recent",
+          "label": "Recently Viewed",
+          "columns": [
+            "Name",
+            "Builder_Account__c",
+            "Plan_Number__c",
+            "Square_Footage__c",
+            "Primary_System_Type__c",
+            "Status__c"
+          ],
+          "filterScope": "Mine",
+          "filters": []
+        },
+        {
+          "apiName": "active",
+          "label": "Active Plans",
+          "columns": [
+            "Name",
+            "Builder_Account__c",
+            "Plan_Number__c",
+            "Square_Footage__c",
+            "Primary_System_Type__c",
+            "Code_Year__c"
+          ],
+          "filterScope": "Everything",
+          "filters": [
+            {
+              "field": "Status__c",
+              "operation": "equals",
+              "value": "Active"
+            }
+          ]
+        }
+      ]
+    },
+    "Floor_Plan_Product__c": {
+      "apiName": "Floor_Plan_Product__c",
+      "label": "Floor Plan Product",
+      "pluralLabel": "Floor Plan Products",
+      "description": "Bill-of-materials line on a Floor Plan. One row per product (equipment, supplies, labor, permit, note). Sums into the plan's per-lot cost.",
+      "keyPrefix": "a02",
+      "sharingModel": "ControlledByParent",
+      "nameField": {
+        "type": "Text",
+        "label": "Line Name"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "Line Name",
+          "type": "Text",
+          "length": 80,
+          "description": "Display name (typically the product name)."
+        },
+        "OwnerId": {
+          "apiName": "OwnerId",
+          "standard": true,
+          "label": "Line Owner",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "OwnedFloorPlanProducts",
+          "deleteConstraint": "Restrict",
+          "description": "Owner. In master-detail, this is inherited from parent in SFDC; declared here for completeness."
+        },
+        "Floor_Plan__c": {
+          "apiName": "Floor_Plan__c",
+          "label": "Floor Plan",
+          "type": "MasterDetail",
+          "referenceTo": "Floor_Plan__c",
+          "relationshipName": "Floor_Plan_Products__r",
+          "deleteConstraint": "Cascade",
+          "required": true,
+          "description": "Parent plan. Master-detail — BOM dies with the plan."
+        },
+        "Product__c": {
+          "apiName": "Product__c",
+          "label": "Product",
+          "type": "Lookup",
+          "referenceTo": "Product2",
+          "relationshipName": "Floor_Plan_Products__r",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "Referenced product. Restrict prevents deleting a product still referenced on a plan."
+        },
+        "Quantity__c": {
+          "apiName": "Quantity__c",
+          "label": "Quantity",
+          "type": "Number",
+          "precision": 10,
+          "scale": 2,
+          "description": "Quantity on the BOM line."
+        },
+        "Unit_Price__c": {
+          "apiName": "Unit_Price__c",
+          "label": "Unit Price",
+          "type": "Currency",
+          "precision": 16,
+          "scale": 2,
+          "description": "Per-unit price snapshot at the time the line was added. Decouples the plan cost from later Product2.Unit_Price__c changes."
+        },
+        "Line_Total__c": {
+          "apiName": "Line_Total__c",
+          "label": "Line Total",
+          "type": "Formula",
+          "returnType": "Currency",
+          "precision": 16,
+          "scale": 2,
+          "formula": "Quantity__c * Unit_Price__c",
+          "description": "Quantity__c * Unit_Price__c. Computed by the runtime formula engine. Used as the sum field by Floor_Plan__c rollups (added in follow-up slice)."
+        },
+        "Rollup_Bucket__c": {
+          "apiName": "Rollup_Bucket__c",
+          "label": "Rollup Bucket",
+          "type": "Formula",
+          "returnType": "Text",
+          "length": 16,
+          "formula": "IF(Category__c = \"Equipment\", \"equipment\", IF(Category__c = \"Strip Heat\", \"equipment\", IF(Category__c = \"Thermostat\", \"equipment\", IF(Category__c = \"Labor\", \"labor\", IF(Category__c = \"Permit\", \"labor\", IF(Category__c = \"Supplies\", \"labor\", IF(Category__c = \"Accessory\", \"accessory\", IF(Category__c = \"Fan\", \"accessory\", IF(Category__c = \"Note\", \"accessory\", \"other\"))))))))) ",
+          "description": "Collapses Category__c to the Bob's-paper-bid-sheet bucket (equipment / labor / accessory). Consumed by Floor_Plan__c rollups with a summaryFilterItems equals filter."
+        },
+        "Category__c": {
+          "apiName": "Category__c",
+          "label": "Category",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Equipment",
+              "label": "Equipment",
+              "default": true
+            },
+            {
+              "fullName": "Strip Heat",
+              "label": "Strip Heat",
+              "default": false
+            },
+            {
+              "fullName": "Thermostat",
+              "label": "Thermostat",
+              "default": false
+            },
+            {
+              "fullName": "Supplies",
+              "label": "Supplies",
+              "default": false
+            },
+            {
+              "fullName": "Accessory",
+              "label": "Accessory",
+              "default": false
+            },
+            {
+              "fullName": "Fan",
+              "label": "Fan",
+              "default": false
+            },
+            {
+              "fullName": "Labor",
+              "label": "Labor",
+              "default": false
+            },
+            {
+              "fullName": "Permit",
+              "label": "Permit",
+              "default": false
+            },
+            {
+              "fullName": "Note",
+              "label": "Note",
+              "default": false
+            }
+          ],
+          "description": "Subtotaling category."
+        },
+        "Event_Number__c": {
+          "apiName": "Event_Number__c",
+          "label": "Event Number",
+          "type": "Number",
+          "precision": 3,
+          "scale": 0,
+          "description": "Rough-in / top-out / trim event grouping."
+        },
+        "Optional__c": {
+          "apiName": "Optional__c",
+          "label": "Optional",
+          "type": "Checkbox",
+          "defaultValue": false,
+          "description": "Marks upgrade lines that aren't part of the base plan cost."
+        },
+        "Note__c": {
+          "apiName": "Note__c",
+          "label": "Note",
+          "type": "LongTextArea",
+          "length": 4000,
+          "visibleLines": 3,
+          "description": "Free-form line note."
+        }
+      },
+      "compactLayout": {
+        "apiName": "Floor_Plan_Product_Compact",
+        "label": "BOM Line Compact",
+        "fields": [
+          "Name",
+          "Floor_Plan__c",
+          "Product__c",
+          "Quantity__c",
+          "Category__c"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "recent",
+          "label": "Recently Viewed",
+          "columns": [
+            "Name",
+            "Floor_Plan__c",
+            "Product__c",
+            "Quantity__c",
+            "Category__c",
+            "Event_Number__c"
+          ],
+          "filterScope": "Mine",
+          "filters": []
+        }
+      ]
+    },
+    "Opportunity_Floor_Plan__c": {
+      "apiName": "Opportunity_Floor_Plan__c",
+      "label": "Opportunity Floor Plan",
+      "pluralLabel": "Opportunity Floor Plans",
+      "description": "Junction between Opportunity and Floor_Plan__c representing a specific plan being bid on this opportunity. Stamped at snapshot time with plan-inherent properties, then editable per-lot. Drives QuoteLineItem generation via the Bid Matrix.",
+      "keyPrefix": "a03",
+      "sharingModel": "ControlledByParent",
+      "nameField": {
+        "type": "Text",
+        "label": "OFP Number"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "OFP Number",
+          "type": "Text",
+          "length": 80,
+          "description": "Display identifier."
+        },
+        "OwnerId": {
+          "apiName": "OwnerId",
+          "standard": true,
+          "label": "OFP Owner",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "OwnedOfps",
+          "deleteConstraint": "Restrict",
+          "description": "Owner, inherited from Opportunity via master-detail in SFDC."
+        },
+        "Opportunity__c": {
+          "apiName": "Opportunity__c",
+          "label": "Opportunity",
+          "type": "MasterDetail",
+          "referenceTo": "Opportunity",
+          "relationshipName": "Opportunity_Floor_Plans__r",
+          "deleteConstraint": "Cascade",
+          "required": true,
+          "description": "Parent opportunity. Master-detail."
+        },
+        "Floor_Plan__c": {
+          "apiName": "Floor_Plan__c",
+          "label": "Source Floor Plan",
+          "type": "Lookup",
+          "referenceTo": "Floor_Plan__c",
+          "relationshipName": "Opportunity_Floor_Plans__r",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "Source plan. Restrict preserves reference integrity."
+        },
+        "Plan_Number__c": {
+          "apiName": "Plan_Number__c",
+          "label": "Plan Number",
+          "type": "Text",
+          "length": 40,
+          "description": "Snapshot of Floor_Plan__c.Plan_Number__c at stamp time."
+        },
+        "System_Size__c": {
+          "apiName": "System_Size__c",
+          "label": "System Size (tons)",
+          "type": "Number",
+          "precision": 4,
+          "scale": 1,
+          "description": "Selected equipment tonnage."
+        },
+        "Primary_Heat_Pump__c": {
+          "apiName": "Primary_Heat_Pump__c",
+          "label": "Heat Pump / Outdoor Unit",
+          "type": "Text",
+          "length": 80,
+          "description": "Selected heat pump model."
+        },
+        "Primary_Furnace__c": {
+          "apiName": "Primary_Furnace__c",
+          "label": "Furnace",
+          "type": "Text",
+          "length": 80,
+          "description": "Selected furnace model."
+        },
+        "Primary_Coil__c": {
+          "apiName": "Primary_Coil__c",
+          "label": "Coil",
+          "type": "Text",
+          "length": 80,
+          "description": "Selected coil model."
+        },
+        "Primary_Air_Handler__c": {
+          "apiName": "Primary_Air_Handler__c",
+          "label": "Air Handler",
+          "type": "Text",
+          "length": 80,
+          "description": "Selected air handler model."
+        },
+        "Water_Heater__c": {
+          "apiName": "Water_Heater__c",
+          "label": "Water Heater",
+          "type": "Text",
+          "length": 80,
+          "description": "Selected water heater model."
+        },
+        "Gas_Piping__c": {
+          "apiName": "Gas_Piping__c",
+          "label": "Gas Piping",
+          "type": "Text",
+          "length": 80,
+          "description": "Gas piping scope."
+        },
+        "Jumper_Duct__c": {
+          "apiName": "Jumper_Duct__c",
+          "label": "Jumper Duct",
+          "type": "Text",
+          "length": 80,
+          "description": "Jumper duct selection."
+        },
+        "Thermostat__c": {
+          "apiName": "Thermostat__c",
+          "label": "Thermostat",
+          "type": "Text",
+          "length": 80,
+          "description": "Selected thermostat model."
+        },
+        "Supply_Return_Ratio__c": {
+          "apiName": "Supply_Return_Ratio__c",
+          "label": "Supply / Return",
+          "type": "Text",
+          "length": 40,
+          "description": "Supply-to-return ratio — snapshot from plan, editable per opportunity."
+        },
+        "RVSX50_Count__c": {
+          "apiName": "RVSX50_Count__c",
+          "label": "RVSX50 Count",
+          "type": "Number",
+          "precision": 3,
+          "scale": 0,
+          "description": "Vent grille count — snapshot from plan."
+        },
+        "Jumper_Duct_Count__c": {
+          "apiName": "Jumper_Duct_Count__c",
+          "label": "Jumper Duct Count",
+          "type": "Number",
+          "precision": 3,
+          "scale": 0,
+          "description": "Jumper duct count — snapshot from plan."
+        },
+        "Equipment_Subtotal__c": {
+          "apiName": "Equipment_Subtotal__c",
+          "label": "Equipment Subtotal",
+          "type": "Currency",
+          "precision": 16,
+          "scale": 2,
+          "description": "Rollup of equipment BOM lines (Phase 2 declarative rollup)."
+        },
+        "Labor_Subtotal__c": {
+          "apiName": "Labor_Subtotal__c",
+          "label": "Labor + Supplies Subtotal",
+          "type": "Currency",
+          "precision": 16,
+          "scale": 2,
+          "description": "Rollup of labor + supplies lines."
+        },
+        "Accessory_Subtotal__c": {
+          "apiName": "Accessory_Subtotal__c",
+          "label": "Accessory Subtotal",
+          "type": "Currency",
+          "precision": 16,
+          "scale": 2,
+          "description": "Rollup of accessory lines."
+        },
+        "Total_Per_Lot__c": {
+          "apiName": "Total_Per_Lot__c",
+          "label": "Total Per Lot",
+          "type": "Currency",
+          "precision": 16,
+          "scale": 2,
+          "description": "Sum of subtotals. Multiplied by lot count at quote generation."
+        },
+        "Status__c": {
+          "apiName": "Status__c",
+          "label": "Status",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Planned",
+              "label": "Planned",
+              "default": true
+            },
+            {
+              "fullName": "Approved",
+              "label": "Approved",
+              "default": false
+            },
+            {
+              "fullName": "In Progress",
+              "label": "In Progress",
+              "default": false
+            },
+            {
+              "fullName": "Complete",
+              "label": "Complete",
+              "default": false
+            }
+          ],
+          "description": "Per-plan progress state within the opportunity."
+        },
+        "Copy_Notes__c": {
+          "apiName": "Copy_Notes__c",
+          "label": "Notes",
+          "type": "LongTextArea",
+          "length": 4000,
+          "visibleLines": 3,
+          "description": "Free-form notes on this OFP."
+        }
+      },
+      "compactLayout": {
+        "apiName": "Opportunity_Floor_Plan_Compact",
+        "label": "OFP Compact",
+        "fields": [
+          "Name",
+          "Opportunity__c",
+          "Floor_Plan__c",
+          "System_Size__c",
+          "Total_Per_Lot__c",
+          "Status__c"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "recent",
+          "label": "Recently Viewed",
+          "columns": [
+            "Name",
+            "Opportunity__c",
+            "Floor_Plan__c",
+            "Plan_Number__c",
+            "System_Size__c",
+            "Supply_Return_Ratio__c",
+            "Total_Per_Lot__c",
+            "Status__c"
+          ],
+          "filterScope": "Mine",
+          "filters": []
+        }
+      ]
+    },
+    "Quote_Process__c": {
+      "apiName": "Quote_Process__c",
+      "label": "Quote Process",
+      "pluralLabel": "Quote Processes",
+      "description": "Reusable template that defines how a Custom Bid flow constructs line items for a given system type. Seeds the 6-screen Custom Bid flow's initial QLI set.",
+      "keyPrefix": "a04",
+      "sharingModel": "ReadWrite",
+      "nameField": {
+        "type": "Text",
+        "label": "Quote Process Name"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "Quote Process Name",
+          "type": "Text",
+          "length": 80,
+          "required": true,
+          "description": "Display name of the process template."
+        },
+        "OwnerId": {
+          "apiName": "OwnerId",
+          "standard": true,
+          "label": "Owner",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "OwnedQuoteProcesses",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "Process template owner."
+        },
+        "Primary_Label__c": {
+          "apiName": "Primary_Label__c",
+          "label": "Primary Equipment Label",
+          "type": "Text",
+          "length": 80,
+          "description": "Human label for the primary line slot (e.g. 'Outdoor Unit')."
+        },
+        "System_Type__c": {
+          "apiName": "System_Type__c",
+          "label": "System Type",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Heat Pump + Air Handler",
+              "label": "Heat Pump + Air Handler",
+              "default": true
+            },
+            {
+              "fullName": "Gas Furnace + AC",
+              "label": "Gas Furnace + AC",
+              "default": false
+            },
+            {
+              "fullName": "Ductless Multi-Split",
+              "label": "Ductless Multi-Split",
+              "default": false
+            },
+            {
+              "fullName": "Ductless 1:1",
+              "label": "Ductless 1:1",
+              "default": false
+            },
+            {
+              "fullName": "Retrofit Replacement",
+              "label": "Retrofit Replacement",
+              "default": false
+            }
+          ],
+          "description": "Which system this process scaffolds a quote for."
+        },
+        "Description__c": {
+          "apiName": "Description__c",
+          "label": "Description",
+          "type": "LongTextArea",
+          "length": 4000,
+          "visibleLines": 3,
+          "description": "Notes on when to use this process."
+        },
+        "Active__c": {
+          "apiName": "Active__c",
+          "label": "Active",
+          "type": "Checkbox",
+          "defaultValue": true,
+          "description": "Whether the process is selectable in the Custom Bid flow picker."
+        }
+      },
+      "compactLayout": {
+        "apiName": "Quote_Process_Compact",
+        "label": "Quote Process Compact",
+        "fields": [
+          "Name",
+          "Primary_Label__c",
+          "System_Type__c",
+          "Active__c"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "recent",
+          "label": "Recently Viewed",
+          "columns": [
+            "Name",
+            "Primary_Label__c",
+            "System_Type__c",
+            "Active__c"
+          ],
+          "filterScope": "Mine",
+          "filters": []
+        },
+        {
+          "apiName": "active",
+          "label": "Active Processes",
+          "columns": [
+            "Name",
+            "Primary_Label__c",
+            "System_Type__c"
+          ],
+          "filterScope": "Everything",
+          "filters": [
+            {
+              "field": "Active__c",
+              "operation": "equals",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "Quote_Process_Line__c": {
+      "apiName": "Quote_Process_Line__c",
+      "label": "Quote Process Line",
+      "pluralLabel": "Quote Process Lines",
+      "description": "A line definition on a Quote Process. Declares a product, role, default quantity, and optional formula for a line the Custom Bid flow should inject.",
+      "keyPrefix": "a05",
+      "sharingModel": "ControlledByParent",
+      "nameField": {
+        "type": "Text",
+        "label": "Line Name"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "Line Name",
+          "type": "Text",
+          "length": 80,
+          "description": "Display name."
+        },
+        "OwnerId": {
+          "apiName": "OwnerId",
+          "standard": true,
+          "label": "Owner",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "OwnedQuoteProcessLines",
+          "deleteConstraint": "Restrict",
+          "description": "Owner, inherited from parent via master-detail."
+        },
+        "Quote_Process__c": {
+          "apiName": "Quote_Process__c",
+          "label": "Quote Process",
+          "type": "MasterDetail",
+          "referenceTo": "Quote_Process__c",
+          "relationshipName": "Quote_Process_Lines__r",
+          "deleteConstraint": "Cascade",
+          "required": true,
+          "description": "Parent process template."
+        },
+        "Product__c": {
+          "apiName": "Product__c",
+          "label": "Product",
+          "type": "Lookup",
+          "referenceTo": "Product2",
+          "relationshipName": "Quote_Process_Lines__r",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "Referenced product."
+        },
+        "Role__c": {
+          "apiName": "Role__c",
+          "label": "Role",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Primary",
+              "label": "Primary",
+              "default": false
+            },
+            {
+              "fullName": "Secondary",
+              "label": "Secondary",
+              "default": false
+            },
+            {
+              "fullName": "Standard",
+              "label": "Standard",
+              "default": true
+            },
+            {
+              "fullName": "Option",
+              "label": "Option",
+              "default": false
+            }
+          ],
+          "description": "Slot type. Primary = headline equipment; Secondary = sized-off-primary (e.g. strip heat); Standard = always-included; Option = optional upgrade."
+        },
+        "Default_Quantity__c": {
+          "apiName": "Default_Quantity__c",
+          "label": "Default Quantity",
+          "type": "Number",
+          "precision": 10,
+          "scale": 2,
+          "description": "Starting quantity when the line is injected."
+        },
+        "Secondary_Formula__c": {
+          "apiName": "Secondary_Formula__c",
+          "label": "Secondary Qty Formula",
+          "type": "Text",
+          "length": 255,
+          "description": "Optional formula to derive quantity from the primary line (e.g. 'primary.kW * 0.25'). Interpreted by the flow engine in Phase 3."
+        },
+        "Optional__c": {
+          "apiName": "Optional__c",
+          "label": "Optional",
+          "type": "Checkbox",
+          "defaultValue": false,
+          "description": "Whether the flow should render this line as an opt-in upgrade."
+        },
+        "Note__c": {
+          "apiName": "Note__c",
+          "label": "Note",
+          "type": "LongTextArea",
+          "length": 4000,
+          "visibleLines": 3,
+          "description": "Free-form notes shown to the user in the Custom Bid flow."
+        }
+      },
+      "compactLayout": {
+        "apiName": "Quote_Process_Line_Compact",
+        "label": "Process Line Compact",
+        "fields": [
+          "Name",
+          "Quote_Process__c",
+          "Product__c",
+          "Role__c",
+          "Default_Quantity__c"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "recent",
+          "label": "Recently Viewed",
+          "columns": [
+            "Name",
+            "Quote_Process__c",
+            "Product__c",
+            "Role__c",
+            "Default_Quantity__c"
+          ],
+          "filterScope": "Mine",
+          "filters": []
+        }
+      ]
+    },
+    "WorkOrder": {
+      "apiName": "WorkOrder",
+      "standard": true,
+      "label": "Work Order",
+      "pluralLabel": "Work Orders",
+      "description": "Service work order. Tracks the scope of field service work (diagnose, maintenance, install, repair). Issued after sale, parent to ServiceAppointment (the scheduled visit) and WorkOrderLineItem (the billable items).",
+      "keyPrefix": "0WO",
+      "sharingModel": "ReadWrite",
+      "nameField": {
+        "type": "AutoNumber",
+        "label": "Work Order Number"
+      },
+      "fields": {
+        "WorkOrderNumber": {
+          "apiName": "WorkOrderNumber",
+          "standard": true,
+          "label": "Work Order Number",
+          "type": "AutoNumber",
+          "displayFormat": "WO-{00000}",
+          "startingNumber": 1000,
+          "description": "Auto-generated work order number."
+        },
+        "Subject": {
+          "apiName": "Subject",
+          "standard": true,
+          "label": "Subject",
+          "type": "Text",
+          "length": 255,
+          "required": true,
+          "description": "Short description of the work."
+        },
+        "AccountId": {
+          "apiName": "AccountId",
+          "standard": true,
+          "label": "Account",
+          "type": "Lookup",
+          "referenceTo": "Account",
+          "relationshipName": "WorkOrders",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "Customer for this work."
+        },
+        "Status": {
+          "apiName": "Status",
+          "standard": true,
+          "label": "Status",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "None",
+              "label": "--None--",
+              "default": false
+            },
+            {
+              "fullName": "Scheduled",
+              "label": "Scheduled",
+              "default": true
+            },
+            {
+              "fullName": "Dispatched",
+              "label": "Dispatched",
+              "default": false
+            },
+            {
+              "fullName": "In Progress",
+              "label": "In Progress",
+              "default": false
+            },
+            {
+              "fullName": "Cannot Complete",
+              "label": "Cannot Complete",
+              "default": false
+            },
+            {
+              "fullName": "Completed",
+              "label": "Completed",
+              "default": false
+            },
+            {
+              "fullName": "Cancelled",
+              "label": "Cancelled",
+              "default": false
+            }
+          ],
+          "required": true,
+          "description": "Overall lifecycle state of the WO."
+        },
+        "Priority": {
+          "apiName": "Priority",
+          "standard": true,
+          "label": "Priority",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Low",
+              "label": "Low",
+              "default": true
+            },
+            {
+              "fullName": "Medium",
+              "label": "Medium",
+              "default": false
+            },
+            {
+              "fullName": "High",
+              "label": "High",
+              "default": false
+            },
+            {
+              "fullName": "Critical",
+              "label": "Critical",
+              "default": false
+            }
+          ],
+          "description": "Urgency tier. Drives dispatch SLA."
+        },
+        "StartDate": {
+          "apiName": "StartDate",
+          "standard": true,
+          "label": "Start Date",
+          "type": "DateTime",
+          "description": "When the work is scheduled to start."
+        },
+        "EndDate": {
+          "apiName": "EndDate",
+          "standard": true,
+          "label": "End Date",
+          "type": "DateTime",
+          "description": "When the work is scheduled to finish."
+        },
+        "Duration": {
+          "apiName": "Duration",
+          "standard": true,
+          "label": "Duration",
+          "type": "Number",
+          "precision": 16,
+          "scale": 2,
+          "description": "Estimated duration in hours."
+        },
+        "Discount": {
+          "apiName": "Discount",
+          "standard": true,
+          "label": "Discount",
+          "type": "Percent",
+          "precision": 5,
+          "scale": 2,
+          "description": "Line-level discount applied at the WO level."
+        },
+        "GrandTotal": {
+          "apiName": "GrandTotal",
+          "standard": true,
+          "label": "Grand Total",
+          "type": "Currency",
+          "precision": 16,
+          "scale": 2,
+          "description": "Total billable amount. Computed downstream from line items."
+        },
+        "MilestoneStatus": {
+          "apiName": "MilestoneStatus",
+          "standard": true,
+          "label": "Milestone Status",
+          "type": "Text",
+          "length": 30,
+          "description": "Current milestone (e.g., 'In Progress', 'Awaiting Parts')."
+        },
+        "Description": {
+          "apiName": "Description",
+          "standard": true,
+          "label": "Description",
+          "type": "LongTextArea",
+          "length": 32000,
+          "visibleLines": 5,
+          "description": "Detailed work scope. Shown to tech and customer on service report."
+        },
+        "Street": {
+          "apiName": "Street",
+          "standard": true,
+          "label": "Street",
+          "type": "Text",
+          "length": 255,
+          "description": "Service address — street line."
+        },
+        "City": {
+          "apiName": "City",
+          "standard": true,
+          "label": "City",
+          "type": "Text",
+          "length": 40,
+          "description": "Service address — city."
+        },
+        "State": {
+          "apiName": "State",
+          "standard": true,
+          "label": "State/Province",
+          "type": "Text",
+          "length": 20,
+          "description": "Service address — state/province."
+        },
+        "PostalCode": {
+          "apiName": "PostalCode",
+          "standard": true,
+          "label": "Postal Code",
+          "type": "Text",
+          "length": 20,
+          "description": "Service address — postal code."
+        },
+        "LineItemCount": {
+          "apiName": "LineItemCount",
+          "standard": false,
+          "label": "Line Items",
+          "type": "Rollup",
+          "summaryForeignKey": "WorkOrderId",
+          "summaryObject": "WorkOrderLineItem",
+          "summaryOperation": "COUNT",
+          "returnType": "Number",
+          "description": "Count of related Work Order Line Items.",
+          "precision": 18,
+          "scale": 0
+        },
+        "ServiceAppointmentCount": {
+          "apiName": "ServiceAppointmentCount",
+          "standard": false,
+          "label": "Service Appointments",
+          "type": "Rollup",
+          "summaryForeignKey": "WorkOrderId",
+          "summaryObject": "ServiceAppointment",
+          "summaryOperation": "COUNT",
+          "returnType": "Number",
+          "description": "Count of related Service Appointments.",
+          "precision": 18,
+          "scale": 0
+        },
+        "Notes__c": {
+          "apiName": "Notes__c",
+          "standard": false,
+          "label": "Internal Notes",
+          "type": "Text",
+          "length": 1000,
+          "description": "Internal notes for the dispatcher and tech."
+        },
+        "Permits_Needed__c": {
+          "apiName": "Permits_Needed__c",
+          "standard": false,
+          "label": "Permits Needed",
+          "type": "Checkbox",
+          "defaultValue": false,
+          "description": "Whether a permit is required for this work."
+        },
+        "Permit_Status__c": {
+          "apiName": "Permit_Status__c",
+          "standard": false,
+          "label": "Permit Status",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Not Required",
+              "label": "Not Required",
+              "default": true
+            },
+            {
+              "fullName": "Pending",
+              "label": "Pending",
+              "default": false
+            },
+            {
+              "fullName": "Submitted",
+              "label": "Submitted",
+              "default": false
+            },
+            {
+              "fullName": "Approved",
+              "label": "Approved",
+              "default": false
+            },
+            {
+              "fullName": "Rejected",
+              "label": "Rejected",
+              "default": false
+            }
+          ],
+          "description": "Current status of the required permit."
+        },
+        "Opportunity_Floor_Plan__c": {
+          "apiName": "Opportunity_Floor_Plan__c",
+          "standard": false,
+          "label": "Opportunity Floor Plan",
+          "type": "Lookup",
+          "referenceTo": "Opportunity_Floor_Plan__c",
+          "relationshipName": "WorkOrders",
+          "deleteConstraint": "SetNull",
+          "description": "Source NC OFP this WO traces back to (for punch-list / warranty work)."
+        },
+        "Floor_Plan__c": {
+          "apiName": "Floor_Plan__c",
+          "standard": false,
+          "label": "Floor Plan",
+          "type": "Lookup",
+          "referenceTo": "Floor_Plan__c",
+          "relationshipName": "WorkOrders",
+          "deleteConstraint": "SetNull",
+          "description": "Model/plan reference for filtering WOs by floor-plan."
+        },
+        "Project__c": {
+          "apiName": "Project__c",
+          "standard": false,
+          "label": "Project",
+          "type": "Lookup",
+          "referenceTo": "PMT_Project__c",
+          "relationshipName": "WorkOrders",
+          "deleteConstraint": "SetNull",
+          "description": "The PMT Project container this WO rolls up to. Each home under a Production builder's program gets its own Project; rough-in/trim/inspection WOs all tie back to it."
+        },
+        "WorkTypeId": {
+          "apiName": "WorkTypeId",
+          "standard": true,
+          "label": "Work Type",
+          "type": "Lookup",
+          "referenceTo": "WorkType",
+          "relationshipName": "WorkTypeWorkOrders",
+          "deleteConstraint": "SetNull",
+          "description": "FSL standard Work Type template for this work order. Sets default estimated duration and skill requirements; inherited by child Service Appointments."
+        },
+        "ServiceTerritoryId": {
+          "apiName": "ServiceTerritoryId",
+          "standard": true,
+          "label": "Service Territory",
+          "type": "Lookup",
+          "referenceTo": "ServiceTerritory",
+          "relationshipName": "WorkOrders",
+          "deleteConstraint": "SetNull",
+          "description": "FSL territory the WO is assigned to. Dispatch uses the territory to filter eligible candidates and inherit operating hours."
+        },
+        "OwnerId": {
+          "apiName": "OwnerId",
+          "standard": true,
+          "label": "Owner",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "OwnedRecords",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "Record owner."
+        },
+        "CreatedById": {
+          "apiName": "CreatedById",
+          "standard": true,
+          "label": "Created By",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "CreatedRecords",
+          "deleteConstraint": "Restrict",
+          "description": "System audit."
+        },
+        "CreatedDate": {
+          "apiName": "CreatedDate",
+          "standard": true,
+          "label": "Created Date",
+          "type": "DateTime",
+          "description": "System audit."
+        },
+        "LastModifiedById": {
+          "apiName": "LastModifiedById",
+          "standard": true,
+          "label": "Last Modified By",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "ModifiedRecords",
+          "deleteConstraint": "Restrict",
+          "description": "System audit."
+        },
+        "LastModifiedDate": {
+          "apiName": "LastModifiedDate",
+          "standard": true,
+          "label": "Last Modified Date",
+          "type": "DateTime",
+          "description": "System audit."
+        }
+      }
+    },
+    "WorkOrderLineItem": {
+      "apiName": "WorkOrderLineItem",
+      "standard": true,
+      "label": "Work Order Line Item",
+      "pluralLabel": "Work Order Line Items",
+      "description": "Billable line item under a Work Order. Stub included for structural completeness; fields deferred per the Object Index workbook (all standard fields marked Not-In-Use).",
+      "keyPrefix": "0WL",
+      "sharingModel": "ControlledByParent",
+      "nameField": {
+        "type": "AutoNumber",
+        "label": "Line Item Number"
+      },
+      "fields": {
+        "LineItemNumber": {
+          "apiName": "LineItemNumber",
+          "standard": true,
+          "label": "Line Item Number",
+          "type": "AutoNumber",
+          "displayFormat": "WOLI-{00000}",
+          "startingNumber": 1000,
+          "description": "Auto-generated WOLI number."
+        },
+        "Subject": {
+          "apiName": "Subject",
+          "standard": true,
+          "label": "Subject",
+          "type": "Text",
+          "length": 255,
+          "description": "Short description of the line."
+        },
+        "WorkOrderId": {
+          "apiName": "WorkOrderId",
+          "standard": true,
+          "label": "Work Order",
+          "type": "MasterDetail",
+          "referenceTo": "WorkOrder",
+          "relationshipName": "WorkOrderLineItems",
+          "deleteConstraint": "Cascade",
+          "required": true,
+          "description": "Parent Work Order."
+        },
+        "Product2Id": {
+          "apiName": "Product2Id",
+          "standard": false,
+          "label": "Product",
+          "type": "Lookup",
+          "referenceTo": "Product2",
+          "relationshipName": "WorkOrderLineItems",
+          "deleteConstraint": "SetNull",
+          "description": "Product record this line item traces to. Populated automatically when spawning Work Order Line Items from an Opportunity Floor Plan's BOM; editable after creation."
+        },
+        "Description": {
+          "apiName": "Description",
+          "standard": true,
+          "label": "Description",
+          "type": "LongTextArea",
+          "length": 32000,
+          "visibleLines": 5,
+          "description": "Detailed description."
+        },
+        "Status": {
+          "apiName": "Status",
+          "standard": true,
+          "label": "Status",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "New",
+              "label": "New",
+              "default": true
+            },
+            {
+              "fullName": "In Progress",
+              "label": "In Progress",
+              "default": false
+            },
+            {
+              "fullName": "On Hold",
+              "label": "On Hold",
+              "default": false
+            },
+            {
+              "fullName": "Completed",
+              "label": "Completed",
+              "default": false
+            },
+            {
+              "fullName": "Closed",
+              "label": "Closed",
+              "default": false
+            },
+            {
+              "fullName": "Cannot Complete",
+              "label": "Cannot Complete",
+              "default": false
+            },
+            {
+              "fullName": "Canceled",
+              "label": "Canceled",
+              "default": false
+            }
+          ],
+          "description": "Lifecycle state of the line."
+        },
+        "Quantity": {
+          "apiName": "Quantity",
+          "standard": true,
+          "label": "Quantity",
+          "type": "Number",
+          "precision": 16,
+          "scale": 2,
+          "description": "Billable quantity."
+        },
+        "UnitPrice": {
+          "apiName": "UnitPrice",
+          "standard": true,
+          "label": "Unit Price",
+          "type": "Currency",
+          "precision": 16,
+          "scale": 2,
+          "description": "Price per unit."
+        },
+        "Discount": {
+          "apiName": "Discount",
+          "standard": true,
+          "label": "Discount",
+          "type": "Percent",
+          "precision": 5,
+          "scale": 2,
+          "description": "Line-level discount %."
+        },
+        "Duration": {
+          "apiName": "Duration",
+          "standard": true,
+          "label": "Duration (Hours)",
+          "type": "Number",
+          "precision": 16,
+          "scale": 2,
+          "description": "Labor duration."
+        },
+        "TotalPrice": {
+          "apiName": "TotalPrice",
+          "standard": false,
+          "label": "Total Price",
+          "type": "Formula",
+          "returnType": "Currency",
+          "formula": "UnitPrice * Quantity * (1 - Discount / 100)",
+          "description": "UnitPrice × Quantity with line discount applied.",
+          "precision": 16,
+          "scale": 2
+        },
+        "OwnerId": {
+          "apiName": "OwnerId",
+          "standard": true,
+          "label": "Owner",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "OwnedRecords",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "Record owner."
+        },
+        "CreatedById": {
+          "apiName": "CreatedById",
+          "standard": true,
+          "label": "Created By",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "CreatedRecords",
+          "deleteConstraint": "Restrict",
+          "description": "System audit."
+        },
+        "CreatedDate": {
+          "apiName": "CreatedDate",
+          "standard": true,
+          "label": "Created Date",
+          "type": "DateTime",
+          "description": "System audit."
+        },
+        "LastModifiedById": {
+          "apiName": "LastModifiedById",
+          "standard": true,
+          "label": "Last Modified By",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "ModifiedRecords",
+          "deleteConstraint": "Restrict",
+          "description": "System audit."
+        },
+        "LastModifiedDate": {
+          "apiName": "LastModifiedDate",
+          "standard": true,
+          "label": "Last Modified Date",
+          "type": "DateTime",
+          "description": "System audit."
+        }
+      },
+      "compactLayout": {
+        "apiName": "WorkOrderLineItem_Compact",
+        "label": "WOLI Compact",
+        "fields": [
+          "Subject",
+          "WorkOrderId",
+          "Product2Id",
+          "Status",
+          "Quantity",
+          "UnitPrice",
+          "TotalPrice"
+        ]
+      }
+    },
+    "ServiceAppointment": {
+      "apiName": "ServiceAppointment",
+      "standard": true,
+      "label": "Service Appointment",
+      "pluralLabel": "Service Appointments",
+      "description": "Scheduled on-site visit associated with a Work Order. Tech checks in (ActualStartTime) and out (ActualEndTime); dispatch controls the arrival window.",
+      "keyPrefix": "08p",
+      "sharingModel": "ReadWrite",
+      "nameField": {
+        "type": "AutoNumber",
+        "label": "Appointment Number"
+      },
+      "fields": {
+        "AppointmentNumber": {
+          "apiName": "AppointmentNumber",
+          "standard": true,
+          "label": "Appointment Number",
+          "type": "AutoNumber",
+          "displayFormat": "SA-{00000}",
+          "startingNumber": 1000,
+          "description": "Auto-generated SA number."
+        },
+        "Subject": {
+          "apiName": "Subject",
+          "standard": true,
+          "label": "Subject",
+          "type": "Text",
+          "length": 255,
+          "description": "Short appointment summary."
+        },
+        "WorkOrderId": {
+          "apiName": "WorkOrderId",
+          "standard": true,
+          "label": "Work Order",
+          "type": "Lookup",
+          "referenceTo": "WorkOrder",
+          "relationshipName": "ServiceAppointments",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "Parent Work Order. Simplification of SFDC ParentRecordId (no polymorphism in POC)."
+        },
+        "AccountId": {
+          "apiName": "AccountId",
+          "standard": true,
+          "label": "Account",
+          "type": "Lookup",
+          "referenceTo": "Account",
+          "relationshipName": "ServiceAppointments",
+          "deleteConstraint": "SetNull",
+          "description": "Denormalized from WorkOrder for faster list views."
+        },
+        "Status": {
+          "apiName": "Status",
+          "standard": true,
+          "label": "Status",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "None",
+              "label": "--None--",
+              "default": true
+            },
+            {
+              "fullName": "Scheduled",
+              "label": "Scheduled",
+              "default": false
+            },
+            {
+              "fullName": "Confirmed",
+              "label": "Confirmed",
+              "default": false
+            },
+            {
+              "fullName": "Dispatched",
+              "label": "Dispatched",
+              "default": false
+            },
+            {
+              "fullName": "In Route",
+              "label": "In Route",
+              "default": false
+            },
+            {
+              "fullName": "On Site",
+              "label": "On Site",
+              "default": false
+            },
+            {
+              "fullName": "In Progress",
+              "label": "In Progress",
+              "default": false
+            },
+            {
+              "fullName": "Waiting on Parts",
+              "label": "Waiting on Parts",
+              "default": false
+            },
+            {
+              "fullName": "Return Trip Required",
+              "label": "Return Trip Required",
+              "default": false
+            },
+            {
+              "fullName": "Completed",
+              "label": "Completed",
+              "default": false
+            },
+            {
+              "fullName": "Cancelled",
+              "label": "Cancelled",
+              "default": false
+            },
+            {
+              "fullName": "Cannot Complete",
+              "label": "Cannot Complete",
+              "default": false
+            },
+            {
+              "fullName": "No Show",
+              "label": "No Show",
+              "default": false
+            }
+          ],
+          "required": true,
+          "description": "Current SA lifecycle state."
+        },
+        "SchedStartTime": {
+          "apiName": "SchedStartTime",
+          "standard": true,
+          "label": "Scheduled Start",
+          "type": "DateTime",
+          "description": "Dispatch-assigned start time."
+        },
+        "SchedEndTime": {
+          "apiName": "SchedEndTime",
+          "standard": true,
+          "label": "Scheduled End",
+          "type": "DateTime",
+          "description": "Dispatch-assigned end time."
+        },
+        "ArrivalWindowStartTime": {
+          "apiName": "ArrivalWindowStartTime",
+          "standard": true,
+          "label": "Arrival Window Start",
+          "type": "DateTime",
+          "description": "Customer-promised earliest arrival."
+        },
+        "ArrivalWindowEndTime": {
+          "apiName": "ArrivalWindowEndTime",
+          "standard": true,
+          "label": "Arrival Window End",
+          "type": "DateTime",
+          "description": "Customer-promised latest arrival."
+        },
+        "ActualStartTime": {
+          "apiName": "ActualStartTime",
+          "standard": true,
+          "label": "Actual Start",
+          "type": "DateTime",
+          "description": "Tech mobile check-in timestamp."
+        },
+        "ActualEndTime": {
+          "apiName": "ActualEndTime",
+          "standard": true,
+          "label": "Actual End",
+          "type": "DateTime",
+          "description": "Tech mobile check-out timestamp."
+        },
+        "Duration": {
+          "apiName": "Duration",
+          "standard": true,
+          "label": "Duration (Hours)",
+          "type": "Number",
+          "precision": 16,
+          "scale": 2,
+          "description": "Planned duration in hours."
+        },
+        "ActualDuration": {
+          "apiName": "ActualDuration",
+          "standard": true,
+          "label": "Actual Duration (Minutes)",
+          "type": "Number",
+          "precision": 16,
+          "scale": 2,
+          "description": "Computed from check-in/out — kept as field for demo simplicity."
+        },
+        "Street": {
+          "apiName": "Street",
+          "standard": true,
+          "label": "Street",
+          "type": "Text",
+          "length": 255,
+          "description": "Service address — street line."
+        },
+        "City": {
+          "apiName": "City",
+          "standard": true,
+          "label": "City",
+          "type": "Text",
+          "length": 40,
+          "description": "Service address — city."
+        },
+        "State": {
+          "apiName": "State",
+          "standard": true,
+          "label": "State/Province",
+          "type": "Text",
+          "length": 20,
+          "description": "Service address — state."
+        },
+        "PostalCode": {
+          "apiName": "PostalCode",
+          "standard": true,
+          "label": "Postal Code",
+          "type": "Text",
+          "length": 20,
+          "description": "Service address — postal code."
+        },
+        "Company__c": {
+          "apiName": "Company__c",
+          "standard": false,
+          "label": "Company",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Bob's",
+              "label": "Bob's",
+              "default": true
+            },
+            {
+              "fullName": "WES",
+              "label": "WES",
+              "default": false
+            }
+          ],
+          "description": "Operating company (Bob's Heating & Cooling vs. Washington Electric Services). Phase-2 concept — currently informational; expected to be flow-driven from the parent Project once two-company modeling is in scope."
+        },
+        "Department__c": {
+          "apiName": "Department__c",
+          "standard": false,
+          "label": "Department",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Service",
+              "label": "Service",
+              "default": true
+            },
+            {
+              "fullName": "Retail",
+              "label": "Retail",
+              "default": false
+            },
+            {
+              "fullName": "New Construction",
+              "label": "New Construction",
+              "default": false
+            },
+            {
+              "fullName": "Solar",
+              "label": "Solar",
+              "default": false
+            },
+            {
+              "fullName": "Commercial",
+              "label": "Commercial",
+              "default": false
+            },
+            {
+              "fullName": "OSR",
+              "label": "OSR",
+              "default": false
+            },
+            {
+              "fullName": "Plumbing",
+              "label": "Plumbing",
+              "default": false
+            },
+            {
+              "fullName": "Electrical",
+              "label": "Electrical",
+              "default": false
+            },
+            {
+              "fullName": "Solutions",
+              "label": "Solutions",
+              "default": false
+            }
+          ],
+          "description": "Operational department. Full picklist shown while two-company modeling is deferred; Company-based filtering will be reintroduced when Department is driven from the parent Project."
+        },
+        "WorkTypeId": {
+          "apiName": "WorkTypeId",
+          "standard": true,
+          "label": "Work Type",
+          "type": "Lookup",
+          "referenceTo": "WorkType",
+          "relationshipName": "WorkTypeAppointments",
+          "deleteConstraint": "SetNull",
+          "description": "FSL standard Work Type for this appointment. Drives estimated duration and default skill requirements."
+        },
+        "RevenueType__c": {
+          "apiName": "RevenueType__c",
+          "standard": false,
+          "label": "Revenue Type",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Revenue",
+              "label": "Revenue",
+              "default": true
+            },
+            {
+              "fullName": "Non-Revenue",
+              "label": "Non-Revenue",
+              "default": false
+            },
+            {
+              "fullName": "Warranty",
+              "label": "Warranty",
+              "default": false
+            },
+            {
+              "fullName": "Internal",
+              "label": "Internal",
+              "default": false
+            }
+          ],
+          "description": "How this appointment's work bills."
+        },
+        "Equipment__c": {
+          "apiName": "Equipment__c",
+          "standard": false,
+          "label": "Equipment Serviced",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "FU",
+              "label": "FU",
+              "default": true
+            },
+            {
+              "fullName": "AH",
+              "label": "AH",
+              "default": false
+            },
+            {
+              "fullName": "AC",
+              "label": "AC",
+              "default": false
+            },
+            {
+              "fullName": "MS",
+              "label": "MS",
+              "default": false
+            },
+            {
+              "fullName": "WH",
+              "label": "WH",
+              "default": false
+            }
+          ],
+          "description": "Equipment type serviced: Furnace, Air Handler, AC, Mini Split, Water Heater."
+        },
+        "Notes__c": {
+          "apiName": "Notes__c",
+          "standard": false,
+          "label": "Completion Notes",
+          "type": "Text",
+          "length": 1000,
+          "description": "Tech-written notes on what was done."
+        },
+        "AssignedResource__c": {
+          "apiName": "AssignedResource__c",
+          "standard": false,
+          "label": "Assigned Resource",
+          "type": "Lookup",
+          "referenceTo": "ServiceResource",
+          "relationshipName": "AssignedServiceAppointments__r",
+          "deleteConstraint": "SetNull",
+          "description": "Quick-view pointer to the most recently attached resource via the AssignedResource junction. Auto-stamped by the booking modals so the SA page shows who's going without a junction hop."
+        },
+        "ServiceTerritoryId": {
+          "apiName": "ServiceTerritoryId",
+          "standard": true,
+          "label": "Service Territory",
+          "type": "Lookup",
+          "referenceTo": "ServiceTerritory",
+          "relationshipName": "ServiceAppointments",
+          "deleteConstraint": "SetNull",
+          "description": "FSL territory the SA is scheduled in. Typically inherited from the parent WorkOrder at creation; drives the Candidates filter in the dispatch modal."
+        },
+        "OwnerId": {
+          "apiName": "OwnerId",
+          "standard": true,
+          "label": "Owner",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "OwnedRecords",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "Record owner."
+        },
+        "CreatedById": {
+          "apiName": "CreatedById",
+          "standard": true,
+          "label": "Created By",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "CreatedRecords",
+          "deleteConstraint": "Restrict",
+          "description": "System audit."
+        },
+        "CreatedDate": {
+          "apiName": "CreatedDate",
+          "standard": true,
+          "label": "Created Date",
+          "type": "DateTime",
+          "description": "System audit."
+        },
+        "LastModifiedById": {
+          "apiName": "LastModifiedById",
+          "standard": true,
+          "label": "Last Modified By",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "ModifiedRecords",
+          "deleteConstraint": "Restrict",
+          "description": "System audit."
+        },
+        "LastModifiedDate": {
+          "apiName": "LastModifiedDate",
+          "standard": true,
+          "label": "Last Modified Date",
+          "type": "DateTime",
+          "description": "System audit."
+        }
+      }
+    },
+    "WorkType": {
+      "apiName": "WorkType",
+      "standard": true,
+      "label": "Work Type",
+      "pluralLabel": "Work Types",
+      "description": "FSL standard Work Type. Defines a template for a kind of field work (rough-in, line set, trim, etc.) — sets estimated duration and default skill requirements on Work Orders and Service Appointments.",
+      "keyPrefix": "08q",
+      "sharingModel": "ReadWrite",
+      "nameField": {
+        "type": "Text",
+        "label": "Work Type Name"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "Work Type Name",
+          "type": "Text",
+          "length": 80,
+          "required": true,
+          "description": "Display name of the work type (e.g. 'Rough-in', 'Line Set')."
+        },
+        "Description": {
+          "apiName": "Description",
+          "standard": true,
+          "label": "Description",
+          "type": "LongTextArea",
+          "length": 32000,
+          "visibleLines": 3,
+          "description": "Extended description of the work type."
+        },
+        "EstimatedDuration": {
+          "apiName": "EstimatedDuration",
+          "standard": true,
+          "label": "Estimated Duration",
+          "type": "Number",
+          "precision": 10,
+          "scale": 2,
+          "description": "Expected duration for this kind of work. Units controlled by DurationType."
+        },
+        "DurationType": {
+          "apiName": "DurationType",
+          "standard": true,
+          "label": "Duration Type",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Minutes",
+              "label": "Minutes",
+              "default": true
+            },
+            {
+              "fullName": "Hours",
+              "label": "Hours",
+              "default": false
+            }
+          ],
+          "description": "Unit for EstimatedDuration."
+        },
+        "IsActive": {
+          "apiName": "IsActive",
+          "standard": true,
+          "label": "Active",
+          "type": "Checkbox",
+          "defaultValue": true,
+          "description": "Whether this work type is available for new appointments."
+        },
+        "OwnerId": {
+          "apiName": "OwnerId",
+          "standard": true,
+          "label": "Owner",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "OwnedRecords",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "Record owner."
+        },
+        "CreatedById": {
+          "apiName": "CreatedById",
+          "standard": true,
+          "label": "Created By",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "CreatedRecords",
+          "deleteConstraint": "Restrict",
+          "description": "System audit."
+        },
+        "CreatedDate": {
+          "apiName": "CreatedDate",
+          "standard": true,
+          "label": "Created Date",
+          "type": "DateTime",
+          "description": "System audit."
+        },
+        "LastModifiedById": {
+          "apiName": "LastModifiedById",
+          "standard": true,
+          "label": "Last Modified By",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "ModifiedRecords",
+          "deleteConstraint": "Restrict",
+          "description": "System audit."
+        },
+        "LastModifiedDate": {
+          "apiName": "LastModifiedDate",
+          "standard": true,
+          "label": "Last Modified Date",
+          "type": "DateTime",
+          "description": "System audit."
+        }
+      }
+    },
+    "PMT_Program__c": {
+      "apiName": "PMT_Program__c",
+      "label": "Program",
+      "pluralLabel": "Programs",
+      "description": "Ported from the Salesforce Labs 'Project Management Tool' (PMT) unmanaged package. A Program is a long-running initiative (e.g. the active new-construction program at a Builder account) that groups related Projects. In WES/Bob's model, Account.Program__c points here so each Builder has one live Program governing their current pipeline.",
+      "keyPrefix": "a06",
+      "sharingModel": "ReadWrite",
+      "nameField": {
+        "type": "Text",
+        "label": "Program Name"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "Program Name",
+          "type": "Text",
+          "length": 80,
+          "required": true,
+          "description": "Display name of the program (e.g. 'KB Home — 2026 New Construction')."
+        },
+        "OwnerId": {
+          "apiName": "OwnerId",
+          "standard": true,
+          "label": "Program Owner",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "OwnedPrograms",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "User accountable for the program."
+        },
+        "Program_Health__c": {
+          "apiName": "Program_Health__c",
+          "label": "Program Health",
+          "type": "Picklist",
+          "restricted": true,
+          "picklistValues": [
+            {
+              "fullName": "Not Started",
+              "label": "Not Started",
+              "default": true
+            },
+            {
+              "fullName": "On Track",
+              "label": "On Track",
+              "default": false
+            },
+            {
+              "fullName": "At risk",
+              "label": "At risk",
+              "default": false
+            },
+            {
+              "fullName": "Late",
+              "label": "Late",
+              "default": false
+            },
+            {
+              "fullName": "On Hold",
+              "label": "On Hold",
+              "default": false
+            },
+            {
+              "fullName": "Completed",
+              "label": "Completed",
+              "default": false
+            },
+            {
+              "fullName": "Closed not Completed",
+              "label": "Closed not Completed",
+              "default": false
+            }
+          ],
+          "description": "Current health of the program. Sourced from the PMT global value set PMT_Status; inlined here per POC convention."
+        },
+        "Program_Health_Icon__c": {
+          "apiName": "Program_Health_Icon__c",
+          "label": "Program Health Icon",
+          "type": "Formula",
+          "returnType": "Text",
+          "length": 255,
+          "formula": "CASE(TEXT(Program_Health__c), 'On Track', 'green', 'At risk', 'yellow', 'Late', 'red', 'On Hold', 'gray', 'Completed', 'blue', 'Closed not Completed', 'gray', 'Not Started', 'gray', 'gray')",
+          "description": "PMT convention — renders a status-color token used by the record page highlights chip. In the managed PMT package this is an IMAGE() formula; the POC renders it as a token."
+        },
+        "Program_Owner__c": {
+          "apiName": "Program_Owner__c",
+          "label": "Program Owner (Formula)",
+          "type": "Formula",
+          "returnType": "Text",
+          "length": 120,
+          "formula": "Owner.FirstName + ' ' + Owner.LastName",
+          "description": "PMT formula — displays the Owner's full name as text. Mirrors the package field; not used for SOQL joins."
+        }
+      },
+      "compactLayout": {
+        "apiName": "PMT_Program_Compact",
+        "label": "Program Compact",
+        "fields": [
+          "Name",
+          "Program_Health__c",
+          "Program_Owner__c"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "All",
+          "label": "All Programs",
+          "columns": [
+            "Name",
+            "Program_Health__c",
+            "Program_Owner__c"
+          ],
+          "filterScope": "Everything",
+          "filters": []
+        }
+      ]
+    },
+    "PMT_Project__c": {
+      "apiName": "PMT_Project__c",
+      "label": "Project",
+      "pluralLabel": "Projects",
+      "description": "Ported from the Salesforce Labs 'Project Management Tool' (PMT) unmanaged package — tight subset (~12 of PMT's 49 fields). Projects are the container under a Program; in WES/Bob's model each home under a Production Builder program gets its own Project, and rough-in/trim/inspection WorkOrders roll up to it via WorkOrder.Project__c. Dropped from PMT: Phase__c/Task__c sub-object chain, all Phase-based rollups, fiscal-year formulas, and long-text documentation fields not used in demo flow.",
+      "keyPrefix": "a07",
+      "sharingModel": "ReadWrite",
+      "nameField": {
+        "type": "Text",
+        "label": "Project Name"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "Project Name",
+          "type": "Text",
+          "length": 80,
+          "required": true,
+          "description": "Display name of the project (e.g. 'Lot 47 — Whispering Pines')."
+        },
+        "OwnerId": {
+          "apiName": "OwnerId",
+          "standard": true,
+          "label": "Project Owner",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "OwnedProjects",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "User accountable for the project."
+        },
+        "Program__c": {
+          "apiName": "Program__c",
+          "label": "Program",
+          "type": "Lookup",
+          "referenceTo": "PMT_Program__c",
+          "relationshipName": "Projects__r",
+          "deleteConstraint": "Restrict",
+          "description": "The Program this Project rolls up to. PMT convention — restricting delete prevents losing the parent linkage."
+        },
+        "Account__c": {
+          "apiName": "Account__c",
+          "label": "Account",
+          "type": "Lookup",
+          "referenceTo": "Account",
+          "relationshipName": "Projects__r",
+          "deleteConstraint": "SetNull",
+          "description": "POC addition (not in stock PMT). Links the project to its account — e.g. the Homeowner account for a specific lot, or a Builder/Commercial account for a retrofit."
+        },
+        "Description__c": {
+          "apiName": "Description__c",
+          "label": "Description",
+          "type": "LongTextArea",
+          "length": 5000,
+          "visibleLines": 5,
+          "description": "Free-form description of the project's scope."
+        },
+        "Initial_Start_Date__c": {
+          "apiName": "Initial_Start_Date__c",
+          "label": "Initial Start Date",
+          "type": "Date",
+          "description": "Planned first day of work."
+        },
+        "Initial_End_Date__c": {
+          "apiName": "Initial_End_Date__c",
+          "label": "Initial End Date",
+          "type": "Date",
+          "description": "Planned last day of work."
+        },
+        "Go_Live_Date__c": {
+          "apiName": "Go_Live_Date__c",
+          "label": "Go Live Date",
+          "type": "Date",
+          "description": "Target date the homeowner occupies / system goes live."
+        },
+        "Release_Date__c": {
+          "apiName": "Release_Date__c",
+          "label": "Release Date",
+          "type": "Date",
+          "description": "Target release / handoff date to the builder or customer."
+        },
+        "Project_Status__c": {
+          "apiName": "Project_Status__c",
+          "label": "Project Status",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "Discovery",
+              "label": "Discovery",
+              "default": false
+            },
+            {
+              "fullName": "Initiate",
+              "label": "Initiate",
+              "default": true
+            },
+            {
+              "fullName": "Execute",
+              "label": "Execute",
+              "default": false
+            },
+            {
+              "fullName": "Transition",
+              "label": "Transition",
+              "default": false
+            },
+            {
+              "fullName": "Completed",
+              "label": "Completed",
+              "default": false
+            }
+          ],
+          "description": "PMT lifecycle stage of the project."
+        },
+        "Project_Health__c": {
+          "apiName": "Project_Health__c",
+          "label": "Project Health",
+          "type": "Picklist",
+          "restricted": true,
+          "picklistValues": [
+            {
+              "fullName": "Not Started",
+              "label": "Not Started",
+              "default": true
+            },
+            {
+              "fullName": "On Track",
+              "label": "On Track",
+              "default": false
+            },
+            {
+              "fullName": "At risk",
+              "label": "At risk",
+              "default": false
+            },
+            {
+              "fullName": "Late",
+              "label": "Late",
+              "default": false
+            },
+            {
+              "fullName": "On Hold",
+              "label": "On Hold",
+              "default": false
+            },
+            {
+              "fullName": "Completed",
+              "label": "Completed",
+              "default": false
+            },
+            {
+              "fullName": "Closed not Completed",
+              "label": "Closed not Completed",
+              "default": false
+            }
+          ],
+          "description": "Current health of the project. Sourced from PMT global value set PMT_Status; inlined per POC convention."
+        },
+        "Level_of_Effort__c": {
+          "apiName": "Level_of_Effort__c",
+          "label": "Level of Effort",
+          "type": "Picklist",
+          "required": true,
+          "restricted": true,
+          "picklistValues": [
+            {
+              "fullName": "Small",
+              "label": "Small",
+              "default": false
+            },
+            {
+              "fullName": "Medium",
+              "label": "Medium",
+              "default": true
+            },
+            {
+              "fullName": "Large",
+              "label": "Large",
+              "default": false
+            }
+          ],
+          "description": "T-shirt sizing of the project effort. PMT convention."
+        },
+        "Path_to_Green__c": {
+          "apiName": "Path_to_Green__c",
+          "label": "Path to Green",
+          "type": "TextArea",
+          "length": 255,
+          "visibleLines": 3,
+          "description": "PM's short note on what's needed to return the project to a green-health state. PMT field (history tracked in the managed package)."
+        },
+        "Health_Comment__c": {
+          "apiName": "Health_Comment__c",
+          "label": "Health Comment",
+          "type": "LongTextArea",
+          "length": 32768,
+          "visibleLines": 5,
+          "description": "Rolling commentary on project health. PMT field (history + feed tracking in the managed package)."
+        },
+        "Opportunity__c": {
+          "apiName": "Opportunity__c",
+          "label": "Opportunity",
+          "type": "Lookup",
+          "referenceTo": "Opportunity",
+          "relationshipName": "Projects__r",
+          "deleteConstraint": "SetNull",
+          "description": "POC addition (not in stock PMT). Back-reference to the Opportunity that spawned this Project on Closed Won. Nullable — projects created manually (or pre-M.3 demo seeds) can leave this blank. Used by the closed-won automation to short-circuit if a project already exists for the Opp."
+        }
+      },
+      "compactLayout": {
+        "apiName": "PMT_Project_Compact",
+        "label": "Project Compact",
+        "fields": [
+          "Name",
+          "Project_Status__c",
+          "Project_Health__c",
+          "Program__c"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "All",
+          "label": "All Projects",
+          "columns": [
+            "Name",
+            "Project_Status__c",
+            "Project_Health__c",
+            "Program__c",
+            "Account__c"
+          ],
+          "filterScope": "Everything",
+          "filters": []
+        }
+      ]
+    },
+    "OperatingHours": {
+      "apiName": "OperatingHours",
+      "standard": true,
+      "label": "Operating Hours",
+      "pluralLabel": "Operating Hours",
+      "description": "A named schedule + time zone. Attached to ServiceTerritory so WO/SA records inherit a reasonable work-day window. POC seed follows the Nebraska crane-rigging sandbox: one record per US time zone.",
+      "keyPrefix": "0Oh",
+      "sharingModel": "ReadWrite",
+      "nameField": {
+        "type": "Text",
+        "label": "Operating Hours Name"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "Operating Hours Name",
+          "type": "Text",
+          "length": 80,
+          "required": true,
+          "description": "Display name (e.g. 'Pacific Daily Hours')."
+        },
+        "TimeZone": {
+          "apiName": "TimeZone",
+          "standard": true,
+          "label": "Time Zone",
+          "type": "Picklist",
+          "picklistValues": [
+            {
+              "fullName": "America/Phoenix",
+              "label": "(GMT-07:00) Arizona (America/Phoenix)",
+              "default": false
+            },
+            {
+              "fullName": "America/Denver",
+              "label": "(GMT-07:00) Mountain Time (America/Denver)",
+              "default": false
+            },
+            {
+              "fullName": "America/Chicago",
+              "label": "(GMT-06:00) Central Time (America/Chicago)",
+              "default": true
+            },
+            {
+              "fullName": "America/New_York",
+              "label": "(GMT-05:00) Eastern Time (America/New_York)",
+              "default": false
+            },
+            {
+              "fullName": "America/Vancouver",
+              "label": "(GMT-08:00) Pacific Time (America/Vancouver)",
+              "default": false
+            }
+          ],
+          "description": "IANA time-zone id for this schedule. Matches the source sandbox verbatim."
+        },
+        "Description": {
+          "apiName": "Description",
+          "standard": true,
+          "label": "Description",
+          "type": "TextArea",
+          "length": 255,
+          "description": "Free-form notes about when this schedule applies."
+        },
+        "OwnerId": {
+          "apiName": "OwnerId",
+          "standard": true,
+          "label": "Owner",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "OwnedOperatingHours",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "Record owner."
+        }
+      },
+      "compactLayout": {
+        "apiName": "OperatingHours_Compact",
+        "label": "Operating Hours Compact",
+        "fields": [
+          "Name",
+          "TimeZone"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "All",
+          "label": "All Operating Hours",
+          "columns": [
+            "Name",
+            "TimeZone",
+            "Description"
+          ],
+          "filterScope": "Everything",
+          "filters": []
+        }
+      ]
+    },
+    "ServiceTerritory": {
+      "apiName": "ServiceTerritory",
+      "standard": true,
+      "label": "Service Territory",
+      "pluralLabel": "Service Territories",
+      "description": "FSL territory. In the source sandbox the 13 records cover 5 US time-zone buckets, 3 Nebraska cities (Omaha/Lincoln/Grand Island), and 5 equipment pools (Cranes/Forklifts/Tractor/Trailer/Trucks). The equipment-pool territories are an artifact of using territories as capacity-scheduling buckets; POC seeds them verbatim and leaves the operational-model fork for a later phase.",
+      "keyPrefix": "0Hh",
+      "sharingModel": "ReadWrite",
+      "nameField": {
+        "type": "Text",
+        "label": "Territory Name"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "Territory Name",
+          "type": "Text",
+          "length": 80,
+          "required": true,
+          "description": "Display name."
+        },
+        "OperatingHoursId": {
+          "apiName": "OperatingHoursId",
+          "standard": true,
+          "label": "Operating Hours",
+          "type": "Lookup",
+          "referenceTo": "OperatingHours",
+          "relationshipName": "ServiceTerritories",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "Schedule this territory runs on. Required by SFDC; WOs/SAs in the territory inherit the TZ."
+        },
+        "ParentTerritoryId": {
+          "apiName": "ParentTerritoryId",
+          "standard": true,
+          "label": "Parent Territory",
+          "type": "Lookup",
+          "referenceTo": "ServiceTerritory",
+          "relationshipName": "ChildServiceTerritories",
+          "deleteConstraint": "SetNull",
+          "description": "Optional hierarchy parent. Used to nest city territories under TZ territories, or equipment pools under an operational parent."
+        },
+        "AccountId": {
+          "apiName": "AccountId",
+          "standard": true,
+          "label": "Account",
+          "type": "Lookup",
+          "referenceTo": "Account",
+          "relationshipName": "ServiceTerritories",
+          "deleteConstraint": "SetNull",
+          "description": "Optional — the account this territory represents (e.g. a commercial customer with its own service zone)."
+        },
+        "IsActive": {
+          "apiName": "IsActive",
+          "standard": true,
+          "label": "Is Active",
+          "type": "Checkbox",
+          "defaultValue": true,
+          "description": "Inactive territories stop appearing in dispatch pickers."
+        },
+        "Description": {
+          "apiName": "Description",
+          "standard": true,
+          "label": "Description",
+          "type": "TextArea",
+          "length": 255,
+          "description": "Free-form notes."
+        },
+        "Street": {
+          "apiName": "Street",
+          "standard": true,
+          "label": "Street",
+          "type": "TextArea",
+          "length": 255,
+          "description": "Territory home-base street."
+        },
+        "City": {
+          "apiName": "City",
+          "standard": true,
+          "label": "City",
+          "type": "Text",
+          "length": 40,
+          "description": "Territory home-base city."
+        },
+        "State": {
+          "apiName": "State",
+          "standard": true,
+          "label": "State/Province",
+          "type": "Text",
+          "length": 80,
+          "description": "Territory home-base state."
+        },
+        "PostalCode": {
+          "apiName": "PostalCode",
+          "standard": true,
+          "label": "Zip/Postal Code",
+          "type": "Text",
+          "length": 20,
+          "description": "Territory home-base zip."
+        },
+        "Country": {
+          "apiName": "Country",
+          "standard": true,
+          "label": "Country",
+          "type": "Text",
+          "length": 80,
+          "description": "Territory home-base country."
+        },
+        "OwnerId": {
+          "apiName": "OwnerId",
+          "standard": true,
+          "label": "Owner",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "OwnedServiceTerritories",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "Record owner."
+        }
+      },
+      "compactLayout": {
+        "apiName": "ServiceTerritory_Compact",
+        "label": "Service Territory Compact",
+        "fields": [
+          "Name",
+          "OperatingHoursId",
+          "City",
+          "State",
+          "IsActive"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "All",
+          "label": "All Territories",
+          "columns": [
+            "Name",
+            "OperatingHoursId",
+            "ParentTerritoryId",
+            "City",
+            "State",
+            "IsActive"
+          ],
+          "filterScope": "Everything",
+          "filters": []
+        }
+      ]
+    },
+    "Skill": {
+      "apiName": "Skill",
+      "standard": true,
+      "label": "Skill",
+      "pluralLabel": "Skills",
+      "description": "An FSL capability token (license, certification, equipment class). Attached to resources via ServiceResourceSkill. POC seeds the 18-entry crane/rigging/heavy-haul catalog from the source sandbox verbatim.",
+      "keyPrefix": "0C5",
+      "sharingModel": "ReadWrite",
+      "nameField": {
+        "type": "Text",
+        "label": "Skill Name"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "Skill Name",
+          "type": "Text",
+          "length": 80,
+          "required": true,
+          "description": "Display name (MasterLabel) — e.g. 'Up to 550T', 'Rigging', 'CDL'."
+        },
+        "DeveloperName": {
+          "apiName": "DeveloperName",
+          "standard": true,
+          "label": "Developer Name",
+          "type": "Text",
+          "length": 40,
+          "required": true,
+          "unique": true,
+          "description": "Metadata-safe name (e.g. 'Cranes_up_to_550T'). Matches the source sandbox DeveloperName column verbatim."
+        },
+        "Description": {
+          "apiName": "Description",
+          "standard": true,
+          "label": "Description",
+          "type": "TextArea",
+          "length": 255,
+          "description": "Free-form notes on what the skill represents."
+        }
+      },
+      "compactLayout": {
+        "apiName": "Skill_Compact",
+        "label": "Skill Compact",
+        "fields": [
+          "Name",
+          "DeveloperName"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "All",
+          "label": "All Skills",
+          "columns": [
+            "Name",
+            "DeveloperName",
+            "Description"
+          ],
+          "filterScope": "Everything",
+          "filters": []
+        }
+      ]
+    },
+    "ServiceResource": {
+      "apiName": "ServiceResource",
+      "standard": true,
+      "label": "Service Resource",
+      "pluralLabel": "Service Resources",
+      "description": "A dispatchable resource — a technician, operator, or piece of equipment. ResourceType 'T' resources are backed by a User via RelatedRecordId. ResourceType 'E' (equipment) resources — e.g. the individual cranes and trucks — stand on their own; they're scheduled like people are.",
+      "keyPrefix": "0Hn",
+      "sharingModel": "ReadWrite",
+      "nameField": {
+        "type": "Text",
+        "label": "Resource Name"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "Resource Name",
+          "type": "Text",
+          "length": 120,
+          "required": true,
+          "description": "Display name."
+        },
+        "RelatedRecordId": {
+          "apiName": "RelatedRecordId",
+          "standard": true,
+          "label": "User",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "ServiceResources",
+          "deleteConstraint": "SetNull",
+          "description": "The User backing this resource. Populated when ResourceType = 'T'; null for equipment resources."
+        },
+        "ResourceType": {
+          "apiName": "ResourceType",
+          "standard": true,
+          "label": "Resource Type",
+          "type": "Picklist",
+          "restricted": true,
+          "picklistValues": [
+            {
+              "fullName": "T",
+              "label": "Technician",
+              "default": true
+            },
+            {
+              "fullName": "E",
+              "label": "Equipment",
+              "default": false
+            }
+          ],
+          "description": "T = technician / operator (people); E = equipment (cranes, trucks)."
+        },
+        "IsActive": {
+          "apiName": "IsActive",
+          "standard": true,
+          "label": "Is Active",
+          "type": "Checkbox",
+          "defaultValue": true,
+          "description": "Inactive resources are hidden from dispatch pickers."
+        },
+        "Description": {
+          "apiName": "Description",
+          "standard": true,
+          "label": "Description",
+          "type": "TextArea",
+          "length": 255,
+          "description": "Free-form notes."
+        },
+        "Location_City__c": {
+          "apiName": "Location_City__c",
+          "standard": false,
+          "label": "Home Base City",
+          "type": "Text",
+          "length": 40,
+          "description": "POC-only — resource's home base city, shown on the Candidates card without an extra User hop."
+        },
+        "Location_State__c": {
+          "apiName": "Location_State__c",
+          "standard": false,
+          "label": "Home Base State",
+          "type": "Text",
+          "length": 40,
+          "description": "POC-only — resource's home base state."
+        },
+        "OwnerId": {
+          "apiName": "OwnerId",
+          "standard": true,
+          "label": "Owner",
+          "type": "Lookup",
+          "referenceTo": "User",
+          "relationshipName": "OwnedServiceResources",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "Record owner."
+        }
+      },
+      "compactLayout": {
+        "apiName": "ServiceResource_Compact",
+        "label": "Service Resource Compact",
+        "fields": [
+          "Name",
+          "ResourceType",
+          "IsActive"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "All",
+          "label": "All Resources",
+          "columns": [
+            "Name",
+            "ResourceType",
+            "RelatedRecordId",
+            "Location_City__c",
+            "Location_State__c",
+            "IsActive"
+          ],
+          "filterScope": "Everything",
+          "filters": []
+        },
+        {
+          "apiName": "Techs",
+          "label": "Technicians",
+          "columns": [
+            "Name",
+            "RelatedRecordId",
+            "Location_City__c",
+            "Location_State__c",
+            "IsActive"
+          ],
+          "filterScope": "Everything",
+          "filters": [
+            {
+              "field": "ResourceType",
+              "operator": "equals",
+              "value": "T"
+            }
+          ]
+        },
+        {
+          "apiName": "Equipment",
+          "label": "Equipment",
+          "columns": [
+            "Name",
+            "Description",
+            "Location_City__c",
+            "Location_State__c",
+            "IsActive"
+          ],
+          "filterScope": "Everything",
+          "filters": [
+            {
+              "field": "ResourceType",
+              "operator": "equals",
+              "value": "E"
+            }
+          ]
+        }
+      ]
+    },
+    "ServiceTerritoryMember": {
+      "apiName": "ServiceTerritoryMember",
+      "standard": true,
+      "label": "Service Territory Member",
+      "pluralLabel": "Service Territory Members",
+      "description": "Junction — a ServiceResource's membership in a ServiceTerritory. A resource can be Primary in one territory and Secondary/Relocation in others.",
+      "keyPrefix": "0Hp",
+      "sharingModel": "ControlledByParent",
+      "nameField": {
+        "type": "AutoNumber",
+        "label": "Territory Member Number"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "Territory Member Number",
+          "type": "AutoNumber",
+          "displayFormat": "TM-{00000}",
+          "startingNumber": 1000,
+          "description": "Auto-generated number."
+        },
+        "ServiceTerritoryId": {
+          "apiName": "ServiceTerritoryId",
+          "standard": true,
+          "label": "Service Territory",
+          "type": "MasterDetail",
+          "referenceTo": "ServiceTerritory",
+          "relationshipName": "ServiceTerritoryMembers",
+          "required": true,
+          "description": "Parent territory."
+        },
+        "ServiceResourceId": {
+          "apiName": "ServiceResourceId",
+          "standard": true,
+          "label": "Service Resource",
+          "type": "Lookup",
+          "referenceTo": "ServiceResource",
+          "relationshipName": "ServiceTerritoryMemberships",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "Member resource."
+        },
+        "TerritoryType": {
+          "apiName": "TerritoryType",
+          "standard": true,
+          "label": "Territory Type",
+          "type": "Picklist",
+          "restricted": true,
+          "picklistValues": [
+            {
+              "fullName": "P",
+              "label": "Primary",
+              "default": true
+            },
+            {
+              "fullName": "S",
+              "label": "Secondary",
+              "default": false
+            },
+            {
+              "fullName": "R",
+              "label": "Relocation",
+              "default": false
+            }
+          ],
+          "description": "Membership role in this territory."
+        },
+        "EffectiveStartDate": {
+          "apiName": "EffectiveStartDate",
+          "standard": true,
+          "label": "Effective Start Date",
+          "type": "DateTime",
+          "description": "When this membership becomes valid."
+        },
+        "EffectiveEndDate": {
+          "apiName": "EffectiveEndDate",
+          "standard": true,
+          "label": "Effective End Date",
+          "type": "DateTime",
+          "description": "When this membership ends."
+        }
+      },
+      "compactLayout": {
+        "apiName": "ServiceTerritoryMember_Compact",
+        "label": "Service Territory Member Compact",
+        "fields": [
+          "Name",
+          "ServiceTerritoryId",
+          "ServiceResourceId",
+          "TerritoryType"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "All",
+          "label": "All Memberships",
+          "columns": [
+            "Name",
+            "ServiceTerritoryId",
+            "ServiceResourceId",
+            "TerritoryType",
+            "EffectiveStartDate"
+          ],
+          "filterScope": "Everything",
+          "filters": []
+        }
+      ]
+    },
+    "ServiceResourceSkill": {
+      "apiName": "ServiceResourceSkill",
+      "standard": true,
+      "label": "Service Resource Skill",
+      "pluralLabel": "Service Resource Skills",
+      "description": "Junction — a ServiceResource's claim on a Skill. SFDC lets a skill also carry a numeric level; POC keeps it boolean (has-it / doesn't) for now.",
+      "keyPrefix": "0Hm",
+      "sharingModel": "ControlledByParent",
+      "nameField": {
+        "type": "AutoNumber",
+        "label": "Resource Skill Number"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "Resource Skill Number",
+          "type": "AutoNumber",
+          "displayFormat": "RS-{00000}",
+          "startingNumber": 1000,
+          "description": "Auto-generated number."
+        },
+        "ServiceResourceId": {
+          "apiName": "ServiceResourceId",
+          "standard": true,
+          "label": "Service Resource",
+          "type": "MasterDetail",
+          "referenceTo": "ServiceResource",
+          "relationshipName": "ServiceResourceSkills",
+          "required": true,
+          "description": "Parent resource."
+        },
+        "SkillId": {
+          "apiName": "SkillId",
+          "standard": true,
+          "label": "Skill",
+          "type": "Lookup",
+          "referenceTo": "Skill",
+          "relationshipName": "ResourceSkills",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "The skill being claimed."
+        },
+        "EffectiveStartDate": {
+          "apiName": "EffectiveStartDate",
+          "standard": true,
+          "label": "Effective Start Date",
+          "type": "DateTime",
+          "description": "When this resource got the skill (cert date, training completion, etc.)."
+        },
+        "EffectiveEndDate": {
+          "apiName": "EffectiveEndDate",
+          "standard": true,
+          "label": "Effective End Date",
+          "type": "DateTime",
+          "description": "When the skill expires (e.g. cert renewal due)."
+        }
+      },
+      "compactLayout": {
+        "apiName": "ServiceResourceSkill_Compact",
+        "label": "Service Resource Skill Compact",
+        "fields": [
+          "Name",
+          "ServiceResourceId",
+          "SkillId"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "All",
+          "label": "All Resource Skills",
+          "columns": [
+            "Name",
+            "ServiceResourceId",
+            "SkillId",
+            "EffectiveStartDate",
+            "EffectiveEndDate"
+          ],
+          "filterScope": "Everything",
+          "filters": []
+        }
+      ]
+    },
+    "AssignedResource": {
+      "apiName": "AssignedResource",
+      "standard": true,
+      "label": "Assigned Resource",
+      "pluralLabel": "Assigned Resources",
+      "description": "Junction between ServiceAppointment and ServiceResource. Supports multi-resource assignments (primary tech + helper, crane + operator pair, etc.). Dispatch reads AssignedResource to list who/what is on the appointment.",
+      "keyPrefix": "05A",
+      "sharingModel": "ControlledByParent",
+      "nameField": {
+        "type": "AutoNumber",
+        "label": "Assigned Resource Number"
+      },
+      "fields": {
+        "Name": {
+          "apiName": "Name",
+          "standard": true,
+          "label": "Assigned Resource Number",
+          "type": "AutoNumber",
+          "displayFormat": "AR-{00000}",
+          "startingNumber": 1000,
+          "description": "Auto-generated number."
+        },
+        "ServiceAppointmentId": {
+          "apiName": "ServiceAppointmentId",
+          "standard": true,
+          "label": "Service Appointment",
+          "type": "MasterDetail",
+          "referenceTo": "ServiceAppointment",
+          "relationshipName": "AssignedResources",
+          "required": true,
+          "description": "Parent SA."
+        },
+        "ServiceResourceId": {
+          "apiName": "ServiceResourceId",
+          "standard": true,
+          "label": "Service Resource",
+          "type": "Lookup",
+          "referenceTo": "ServiceResource",
+          "relationshipName": "AssignedResources",
+          "deleteConstraint": "Restrict",
+          "required": true,
+          "description": "Resource assigned to this appointment."
+        },
+        "ActualTravelTime": {
+          "apiName": "ActualTravelTime",
+          "standard": true,
+          "label": "Actual Travel Time",
+          "type": "Number",
+          "precision": 8,
+          "scale": 2,
+          "description": "Minutes of actual travel to the site."
+        },
+        "EstimatedTravelTime": {
+          "apiName": "EstimatedTravelTime",
+          "standard": true,
+          "label": "Estimated Travel Time",
+          "type": "Number",
+          "precision": 8,
+          "scale": 2,
+          "description": "Dispatch's estimate of travel time in minutes."
+        }
+      },
+      "compactLayout": {
+        "apiName": "AssignedResource_Compact",
+        "label": "Assigned Resource Compact",
+        "fields": [
+          "Name",
+          "ServiceAppointmentId",
+          "ServiceResourceId"
+        ]
+      },
+      "listViews": [
+        {
+          "apiName": "All",
+          "label": "All Assigned Resources",
+          "columns": [
+            "Name",
+            "ServiceAppointmentId",
+            "ServiceResourceId",
+            "EstimatedTravelTime",
+            "ActualTravelTime"
+          ],
+          "filterScope": "Everything",
+          "filters": []
+        }
+      ]
+    }
+  }
+}

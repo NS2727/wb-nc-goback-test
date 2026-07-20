@@ -1,0 +1,165 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `Case-Case Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Case Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "OwnerId"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "CaseNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "Priority"
+            },
+            {
+              "apiName": "ContactId"
+            },
+            {
+              "apiName": "ContactPhone",
+              "readOnly": true
+            },
+            {
+              "apiName": "AccountId",
+              "readOnly": true
+            },
+            {
+              "apiName": "ContactEmail",
+              "readOnly": true
+            },
+            {
+              "apiName": "Type"
+            },
+            {
+              "apiName": "Origin"
+            },
+            {
+              "apiName": "Reason"
+            }
+          ]
+        },
+        {
+          "heading": "Web Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "SuppliedEmail",
+              "readOnly": true
+            },
+            {
+              "apiName": "SuppliedCompany",
+              "readOnly": true
+            },
+            {
+              "apiName": "SuppliedName",
+              "readOnly": true
+            },
+            {
+              "apiName": "SuppliedPhone",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "ClosedDate",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Additional Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Product__c"
+            },
+            {
+              "apiName": "EngineeringReqNumber__c"
+            },
+            {
+              "apiName": "PotentialLiability__c"
+            },
+            {
+              "apiName": "SLAViolation__c"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Description Information",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Subject"
+            },
+            {
+              "apiName": "Description"
+            },
+            {
+              "apiName": "Comments"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "Solution",
+          "columns": [
+            "Issue",
+            "SolutionNumber",
+            "Status",
+            "Users.alias"
+          ]
+        },
+        {
+          "object": "Comments"
+        },
+        {
+          "object": "EntityHistory"
+        }
+      ]
+    }
+  ]
+}

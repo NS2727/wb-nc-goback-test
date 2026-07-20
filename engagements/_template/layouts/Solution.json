@@ -1,0 +1,89 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `Solution-Solution Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Solution Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "SolutionNumber",
+              "readOnly": true
+            },
+            {
+              "apiName": "IsPublished"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "IsPublishedInPublicKb"
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Detail Information",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "SolutionName"
+            },
+            {
+              "apiName": "SolutionNote"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "Case",
+          "columns": [
+            "CaseNumber",
+            "Subject",
+            "Priority",
+            "CreatedDate",
+            "Status",
+            "OwnerName"
+          ]
+        },
+        {
+          "object": "EntityHistory"
+        }
+      ]
+    }
+  ]
+}

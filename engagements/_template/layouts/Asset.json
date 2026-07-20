@@ -1,0 +1,111 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `Asset-Asset Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Asset Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "AccountId"
+            },
+            {
+              "apiName": "Product2Id"
+            },
+            {
+              "apiName": "ContactId"
+            },
+            {
+              "apiName": "ProductCode",
+              "readOnly": true
+            },
+            {
+              "apiName": "IsCompetitorProduct"
+            },
+            {
+              "apiName": "SerialNumber"
+            },
+            {
+              "apiName": "PurchaseDate"
+            },
+            {
+              "apiName": "InstallDate"
+            },
+            {
+              "apiName": "UsageEndDate"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "Quantity"
+            },
+            {
+              "apiName": "Price"
+            }
+          ]
+        },
+        {
+          "heading": "Details",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Description Information",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": [
+        {
+          "object": "Case",
+          "columns": [
+            "CaseNumber",
+            "Name",
+            "Subject",
+            "Priority",
+            "CreatedDate",
+            "Status",
+            "OwnerName"
+          ]
+        }
+      ]
+    }
+  ]
+}

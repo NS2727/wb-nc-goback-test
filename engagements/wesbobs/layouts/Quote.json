@@ -1,0 +1,262 @@
+{
+  "_comment": "T8.G — Removed Create Revision header action per Bobby (D6). Replaced with Sync to Opportunity, which performs the SF-accurate sync flow (replaces OLIs with QLI copies + sets Opp.SyncedQuoteId). Description moved to its own section. Sync label flips to 'Stop Sync' when this Quote is the currently-synced one.",
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "OpportunityId"
+    },
+    {
+      "apiName": "Version__c"
+    },
+    {
+      "apiName": "Quote_Type__c"
+    },
+    {
+      "apiName": "Status"
+    },
+    {
+      "apiName": "GrandTotal"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Generate PDF",
+      "variant": "primary",
+      "handler": "customAction",
+      "name": "openPdf"
+    },
+    {
+      "label": "Email to Builder",
+      "handler": "customAction",
+      "name": "emailBuilder"
+    },
+    {
+      "_comment": "Sync to Opportunity — replaces Create Revision per Bobby (D6). Hidden when this Quote is already the synced one.",
+      "label": "Sync to Opportunity",
+      "handler": "customAction",
+      "name": "syncQuoteToOpp",
+      "showIfNot": "$parentOpp.SyncedQuoteId == Id"
+    },
+    {
+      "_comment": "When this Quote IS the one already synced, label flips to Stop Sync.",
+      "label": "Stop Sync",
+      "handler": "customAction",
+      "name": "syncQuoteToOpp",
+      "showIf": "$parentOpp.SyncedQuoteId == Id"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "blocks": [
+        {
+          "type": "section",
+          "heading": "Details",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "QuoteNumber"
+            },
+            {
+              "apiName": "OpportunityId"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "Version__c"
+            },
+            {
+              "apiName": "Quote_Type__c"
+            },
+            {
+              "apiName": "Markup_Percent__c"
+            },
+            {
+              "apiName": "ExpirationDate"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "heading": "Pricing",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Subtotal"
+            },
+            {
+              "apiName": "Tax"
+            },
+            {
+              "apiName": "GrandTotal"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "T8.K.F — Deposit totals. Required Deposit % editable; Deposit Amount and Balance Due are Formulas (read-only). GrandTotal is already net of negative-priced rebate QLIs (Item E), so deposit math respects rebates automatically.",
+          "heading": "Deposit & Balance Due",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Required_Deposit_Pct__c"
+            },
+            {
+              "apiName": "Deposit_Amount__c",
+              "readOnly": true
+            },
+            {
+              "apiName": "Balance_Due__c",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "Description on its own per Bobby (T8.G) — long-form field, lives below the structured fields.",
+          "heading": "Description",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Description"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "T8.K.G — PDF content fields driving the TitanDocs render. Blank fields fall back to per-brand demo text in PdfPreviewModal. Production - Bid Matrix quotes derive their PDF from the OFP grid, not these fields, so the section is hidden there.",
+          "heading": "PDF Content",
+          "columns": 1,
+          "showIf": "Quote_Type__c != 'Production - Bid Matrix'",
+          "fields": [
+            {
+              "apiName": "Job_Scope_Details__c"
+            },
+            {
+              "apiName": "Options_Available__c"
+            },
+            {
+              "apiName": "Exclusions__c"
+            },
+            {
+              "apiName": "Disclaimers__c"
+            },
+            {
+              "apiName": "PDF_Template__c",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "T8.N Item E+J — surfaces the data captured by the FS Mobile App Create Quote flow. Ships unconditionally; renders empty for non-mobile quotes (round-8 punts conditional sections per plan §J).",
+          "heading": "Mobile Capture",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Quote_Type__c",
+              "readOnly": true
+            },
+            {
+              "apiName": "Work_Order__c",
+              "readOnly": true
+            },
+            {
+              "apiName": "Pricebook2Id",
+              "readOnly": true
+            },
+            {
+              "apiName": "Signature_Captured_At__c",
+              "readOnly": true
+            },
+            {
+              "apiName": "Signature_Captured_By__c",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "_comment": "T8.N Item I+J — base64 PNG signature rendered via SignatureImageRenderer. Empty for non-mobile quotes.",
+          "heading": "Customer Signature",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Customer_Signature_Image__c",
+              "renderer": "SignatureImageRenderer",
+              "readOnly": true
+            }
+          ]
+        }
+      ],
+      "default": true
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "blocks": [
+        {
+          "type": "relatedList",
+          "object": "QuoteLineItem",
+          "relationship": "QuoteId",
+          "label": "Quote Line Items",
+          "fields": [
+            "Name",
+            "Product2Id",
+            "Description",
+            "Quantity",
+            "UnitPrice",
+            "TotalPrice",
+            "Category__c"
+          ],
+          "rowActions": [
+            {
+              "label": "Edit Qty",
+              "handler": "customAction",
+              "name": "editQty"
+            },
+            {
+              "label": "Remove",
+              "handler": "customAction",
+              "name": "removeLine",
+              "danger": true
+            }
+          ],
+          "editableFields": [
+            "Quantity"
+          ],
+          "lockWhen": "$parent.Status in ('Superseded','Accepted','Rejected')",
+          "footer": [
+            {
+              "kind": "sum",
+              "field": "TotalPrice",
+              "label": "Subtotal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "matrix",
+      "label": "Bid Matrix",
+      "showIf": "Quote_Type__c startsWith 'Production'",
+      "customComponents": [
+        {
+          "slot": "tabContent",
+          "name": "BidMatrixView",
+          "salesforceEquivalent": "LWC"
+        }
+      ],
+      "blocks": []
+    }
+  ]
+}

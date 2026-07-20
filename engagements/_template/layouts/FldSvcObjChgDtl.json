@@ -1,0 +1,56 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `FldSvcObjChgDtl-Field Service Object Change Detail Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "FldSvcObjChgId"
+            },
+            {
+              "apiName": "FieldChangedValue"
+            },
+            {
+              "apiName": "FieldChangedName"
+            },
+            {
+              "apiName": "CreatedDate"
+            },
+            {
+              "apiName": "CreatedById"
+            },
+            {
+              "apiName": "LastModifiedDate"
+            },
+            {
+              "apiName": "LastModifiedById"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

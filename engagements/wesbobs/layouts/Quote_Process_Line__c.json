@@ -1,0 +1,69 @@
+{
+  "recordType": "Default",
+  "highlights": [
+    {
+      "apiName": "Role__c"
+    },
+    {
+      "apiName": "Product__c"
+    },
+    {
+      "apiName": "Default_Quantity__c"
+    },
+    {
+      "apiName": "Optional__c"
+    }
+  ],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "delete"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "default": true,
+      "sections": [
+        {
+          "heading": "Process Line",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Quote_Process__c"
+            },
+            {
+              "apiName": "Product__c"
+            },
+            {
+              "apiName": "Role__c"
+            },
+            {
+              "apiName": "Default_Quantity__c"
+            },
+            {
+              "apiName": "Secondary_Formula__c"
+            },
+            {
+              "apiName": "Optional__c"
+            }
+          ]
+        },
+        {
+          "heading": "Note",
+          "columns": 1,
+          "fields": [
+            {
+              "apiName": "Note__c"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `CampaignMember-Campaign Member Page Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Campaign Member Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CampaignId"
+            },
+            {
+              "apiName": "ContactId"
+            },
+            {
+              "apiName": "LeadId"
+            },
+            {
+              "apiName": "Status"
+            },
+            {
+              "apiName": "HasResponded",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "Detail Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CompanyOrAccount",
+              "readOnly": true
+            },
+            {
+              "apiName": "Title",
+              "readOnly": true
+            },
+            {
+              "apiName": "Phone",
+              "readOnly": true
+            },
+            {
+              "apiName": "Email",
+              "readOnly": true
+            }
+          ]
+        },
+        {
+          "heading": "System Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "_comment": "Auto-converted from Salesforce Metadata API layout `InvoiceLine-Invoice Line Layout.layout`. Hand-edit highlights / headerActions / showIf clauses as the engagement matures.",
+  "recordType": "Default",
+  "highlights": [],
+  "headerActions": [
+    {
+      "label": "Edit",
+      "handler": "noop"
+    },
+    {
+      "label": "Delete",
+      "handler": "noop"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "details",
+      "label": "Details",
+      "sections": [
+        {
+          "heading": "Information",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Name"
+            },
+            {
+              "apiName": "InvoiceId"
+            },
+            {
+              "apiName": "InvoiceLineStartDate"
+            },
+            {
+              "apiName": "InvoiceLineEndDate"
+            },
+            {
+              "apiName": "ReferenceEntityItemId"
+            },
+            {
+              "apiName": "ReferenceEntityItemTypeCode"
+            },
+            {
+              "apiName": "ReferenceEntityItemType"
+            },
+            {
+              "apiName": "Type"
+            },
+            {
+              "apiName": "RelatedLineId"
+            },
+            {
+              "apiName": "Description"
+            }
+          ]
+        },
+        {
+          "heading": "InvoiceLineAmountInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "Product2Id"
+            },
+            {
+              "apiName": "Quantity"
+            },
+            {
+              "apiName": "UnitPrice"
+            },
+            {
+              "apiName": "ChargeAmount"
+            },
+            {
+              "apiName": "AdjustmentAmount"
+            },
+            {
+              "apiName": "LineAmount",
+              "readOnly": true
+            },
+            {
+              "apiName": "TaxAmount"
+            }
+          ]
+        },
+        {
+          "heading": "TaxInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "TaxName"
+            },
+            {
+              "apiName": "TaxRate"
+            },
+            {
+              "apiName": "TaxEffectiveDate"
+            },
+            {
+              "apiName": "TaxCode"
+            }
+          ]
+        },
+        {
+          "heading": "SystemInformation",
+          "columns": 2,
+          "fields": [
+            {
+              "apiName": "CreatedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedById",
+              "readOnly": true
+            },
+            {
+              "apiName": "CreatedDate",
+              "readOnly": true
+            },
+            {
+              "apiName": "LastModifiedDate",
+              "readOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "label": "Related",
+      "default": true,
+      "relatedLists": []
+    }
+  ]
+}
